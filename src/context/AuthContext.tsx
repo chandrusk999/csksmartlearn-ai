@@ -556,8 +556,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setAuthError('Sign-in window was closed before completing login.');
       } else if (code === 'auth/popup-blocked') {
         setAuthError('Pop-up was blocked by your browser. Please allow pop-ups for this site and try again.');
+      } else if (code === 'auth/unauthorized-domain') {
+        const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        setAuthError(
+          `Domain "${host}" is not authorized in Firebase Auth. Add it under Firebase Console → Authentication → Settings → Authorized domains.`
+        );
       } else {
-        setAuthError('Google sign-in failed. Please try again.');
+        setAuthError(
+          code
+            ? `Google sign-in failed (${code}). Please try again.`
+            : 'Google sign-in failed. Please try again.'
+        );
       }
       return false;
     } finally {
