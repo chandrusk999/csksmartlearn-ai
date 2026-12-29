@@ -622,10 +622,19 @@ async function startServer() {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
-  app.use((_req: Request, res: Response, next: NextFunction) => {
+  app.use((req: Request, res: Response, next: NextFunction) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-    res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
+    const pathLower = req.path.toLowerCase();
+    if (
+      pathLower.startsWith('/api/') ||
+      pathLower === '/api' ||
+      pathLower.startsWith('/teacher') ||
+      pathLower.startsWith('/admin') ||
+      pathLower.startsWith('/login')
+    ) {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
+    }
     res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), payment=()');
     next();
   });
