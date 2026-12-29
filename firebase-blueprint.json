@@ -1,0 +1,947 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authorized platform user with role-based access control (super_admin, teacher, student).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "teacher", "student"] },
+        "teacherRole": { "type": "string", "enum": ["school_admin", "staff_teacher"] },
+        "assignedClassIds": { "type": "array", "maxItems": 12, "items": { "type": "string" } },
+        "assignedSubjectKeys": { "type": "array", "maxItems": 20, "items": { "type": "string" } },
+        "teacherCode": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "pending", "suspended"] },
+        "schoolId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "schoolAddress": { "type": "string", "maxLength": 300 },
+        "udiseCode": { "type": "string", "maxLength": 24, "pattern": "^[A-Z0-9\\-]*$" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "kn", "kn-en"] },
+        "approvedBy": { "type": "string", "maxLength": 128 },
+        "inviteId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "AuthorizedTeacher": {
+      "title": "AuthorizedTeacher",
+      "description": "Admin-approved teacher email allowlist entry enabling invite-only Teacher Studio access and school-scoped student management.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "teacher"] },
+        "teacherRole": { "type": "string", "enum": ["school_admin", "staff_teacher"] },
+        "assignedClassIds": { "type": "array", "maxItems": 12, "items": { "type": "string" } },
+        "assignedSubjectKeys": { "type": "array", "maxItems": 20, "items": { "type": "string" } },
+        "teacherCode": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "schoolId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "schoolAddress": { "type": "string", "maxLength": 300 },
+        "udiseCode": { "type": "string", "maxLength": 24, "pattern": "^[A-Z0-9\\-]*$" },
+        "approvedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "status", "approvedBy", "createdAt", "updatedAt"]
+    },
+    "School": {
+      "title": "School",
+      "description": "Licensed school institution on SMART LEARN AI with purchase plan duration, expiry, and assigned admin Gmail.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "udiseCode": { "type": "string", "maxLength": 24, "pattern": "^[A-Z0-9\\-]*$" },
+        "address": { "type": "string", "maxLength": 300 },
+        "district": { "type": "string", "maxLength": 100 },
+        "board": { "type": "string", "maxLength": 80 },
+        "defaultLanguage": { "type": "string", "enum": ["en", "kn", "kn-en"] },
+        "adminEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "adminName": { "type": "string", "maxLength": 120 },
+        "planYears": { "type": "integer", "enum": [1, 2, 5] },
+        "subscriptionStart": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "subscriptionEnd": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "subscriptionEndAt": { "type": "string", "format": "date-time" },
+        "subscriptionStatus": { "type": "string", "enum": ["active", "disabled", "revoked"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "defaultLanguage", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SchoolStatus": {
+      "title": "SchoolStatus",
+      "description": "PII-free public license status record (no email/adminName) allowing Student Hub and Firestore rules to enforce school expiry and admin revocation.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "udiseCode": { "type": "string", "maxLength": 24, "pattern": "^[A-Z0-9\\-]*$" },
+        "status": { "type": "string", "enum": ["active", "disabled", "revoked"] },
+        "planYears": { "type": "integer", "enum": [1, 2, 5] },
+        "subscriptionStart": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "subscriptionEnd": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "subscriptionEndAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "status", "updatedAt"]
+    },
+    "AcademicYear": {
+      "title": "AcademicYear",
+      "description": "Academic year cycle (e.g., 2026-2027) with single active year constraint and historical preservation.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "normalizedName": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-z0-9_\\-]+$" },
+        "startDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "endDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "status": { "type": "string", "enum": ["active", "archived", "upcoming"] },
+        "isActive": { "type": "boolean" },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "normalizedName", "startDate", "endDate", "status", "isActive", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "AcademicClass": {
+      "title": "AcademicClass",
+      "description": "Class level (Classes 1 to 7 and expandable) managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "gradeNumber": { "type": "integer" },
+        "slug": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "nameKn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "descriptionEn": { "type": "string", "maxLength": 300 },
+        "descriptionKn": { "type": "string", "maxLength": 300 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gradeNumber", "slug", "nameEn", "nameKn", "isActive", "sortOrder", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Editable subject catalog item with Kannada and English names, icon, and color.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nameKn": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "descriptionEn": { "type": "string", "maxLength": 300 },
+        "descriptionKn": { "type": "string", "maxLength": 300 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "colorKey": { "type": "string", "maxLength": 40 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "nameEn", "nameKn", "isActive", "sortOrder", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ClassSubject": {
+      "title": "ClassSubject",
+      "description": "Per-class configurable assignment mapping a subject to a specific class with custom order.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicYearId": { "type": "string", "maxLength": 128 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "isActive", "sortOrder", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Textbook": {
+      "title": "Textbook",
+      "description": "Detailed textbook metadata linked to class, subject, academic year, and optional future PDF document.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicYearId": { "type": "string", "maxLength": 128 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleKn": { "type": "string", "maxLength": 180 },
+        "board": { "type": "string", "maxLength": 100 },
+        "medium": { "type": "string", "enum": ["English", "Kannada", "Bilingual"] },
+        "publisher": { "type": "string", "maxLength": 120 },
+        "edition": { "type": "string", "maxLength": 60 },
+        "publicationYear": { "type": "integer" },
+        "totalPages": { "type": "integer" },
+        "description": { "type": "string", "maxLength": 800 },
+        "coverImageUrl": { "type": "string", "maxLength": 512 },
+        "sourceDocumentId": { "type": "string", "maxLength": 128 },
+        "storagePath": { "type": "string", "maxLength": 512 },
+        "status": { "type": "string", "enum": ["draft", "published", "indexed", "archived"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "titleEn", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "DocumentRecord": {
+      "title": "DocumentRecord",
+      "description": "Teacher-only uploaded PDF document metadata for Textbooks, LBA documents, Workbooks, Teacher Guides, and Supplementary materials.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "docType": { "type": "string", "enum": ["TEXTBOOK", "LBA", "WORKBOOK", "TEACHER_GUIDE", "SUPPLEMENTARY", "OTHER", "textbook", "lba", "worksheet", "reference"] },
+        "classId": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "academicYearId": { "type": "string", "maxLength": 128 },
+        "medium": { "type": "string", "enum": ["English", "Kannada", "Bilingual"] },
+        "board": { "type": "string", "maxLength": 120 },
+        "publisher": { "type": "string", "maxLength": 140 },
+        "edition": { "type": "string", "maxLength": 80 },
+        "totalPages": { "type": "integer" },
+        "extractedPagesCount": { "type": "integer" },
+        "scannedPagesCount": { "type": "integer" },
+        "extractedImagesCount": { "type": "integer" },
+        "originalFileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "fileSizeBytes": { "type": "integer" },
+        "storagePath": { "type": "string", "maxLength": 512 },
+        "storageBackend": { "type": "string", "enum": ["firebase_storage", "server_vault"] },
+        "processingStatus": { "type": "string", "enum": ["UPLOADED", "VALIDATING", "EXTRACTING_TEXT", "EXTRACTING_IMAGES", "OCR_PENDING", "OCR_RUNNING", "PROCESSING", "COMPLETED", "PARTIALLY_COMPLETED", "FAILED", "CANCELLED"] },
+        "status": { "type": "string", "enum": ["uploaded", "processing", "ready", "archived", "failed"] },
+        "pdfContentType": { "type": "string", "enum": ["SELECTABLE", "SCANNED", "MIXED", "UNKNOWN"] },
+        "ocrStatus": { "type": "string", "enum": ["NOT_REQUIRED", "NOT_CONFIGURED", "OCR_PENDING", "OCR_RUNNING", "COMPLETED", "PARTIALLY_COMPLETED", "FAILED"] },
+        "associatedTextbookId": { "type": "string", "maxLength": 128 },
+        "associatedLbaDocumentId": { "type": "string", "maxLength": 128 },
+        "assessmentType": { "type": "string", "maxLength": 100 },
+        "lbaLanguage": { "type": "string", "maxLength": 60 },
+        "latestJobId": { "type": "string", "maxLength": 128 },
+        "failedPages": { "type": "array", "description": "List of page numbers that failed extraction" },
+        "lastError": { "type": "string", "maxLength": 800 },
+        "uploadedByName": { "type": "string", "maxLength": 120 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docType", "title", "status", "processingStatus", "originalFileName", "storagePath", "storageBackend", "totalPages", "extractedPagesCount", "scannedPagesCount", "extractedImagesCount", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "DocumentPage": {
+      "title": "DocumentPage",
+      "description": "Page-wise extracted text, structured blocks, script detection, and OCR metadata preserving original PDF page numbers.",
+      "type": "object",
+      "properties": {
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pageNumber": { "type": "integer" },
+        "pageType": { "type": "string", "enum": ["SELECTABLE_TEXT", "SCANNED_IMAGE", "MIXED", "EMPTY"] },
+        "processingStatus": { "type": "string", "enum": ["PENDING", "COMPLETED", "FAILED", "OCR_PENDING", "OCR_COMPLETED"] },
+        "ocrStatus": { "type": "string", "enum": ["NOT_REQUIRED", "NOT_CONFIGURED", "OCR_PENDING", "OCR_RUNNING", "COMPLETED", "FAILED"] },
+        "detectedScript": { "type": "string", "enum": ["english", "kannada", "bilingual", "none"] },
+        "rawText": { "type": "string", "maxLength": 40000 },
+        "ocrText": { "type": "string", "maxLength": 40000 },
+        "ocrConfidence": { "type": "number" },
+        "ocrEngine": { "type": "string", "maxLength": 100 },
+        "characterCount": { "type": "integer" },
+        "wordCount": { "type": "integer" },
+        "imageCount": { "type": "integer" },
+        "tablesCount": { "type": "integer" },
+        "questionsCount": { "type": "integer" },
+        "blocks": { "type": "array", "description": "Structured page text blocks retaining sourceDocumentId and pageNumber" },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["documentId", "pageNumber", "pageType", "processingStatus", "ocrStatus", "detectedScript", "rawText", "characterCount", "wordCount", "imageCount", "blocks", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "ExtractedImage": {
+      "title": "ExtractedImage",
+      "description": "Original embedded textbook image extracted from an uploaded PDF with strict source labeling.",
+      "type": "object",
+      "properties": {
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pageNumber": { "type": "integer" },
+        "imageIndex": { "type": "integer" },
+        "storagePath": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "storageBackend": { "type": "string", "enum": ["firebase_storage", "server_vault"] },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "format": { "type": "string", "enum": ["png", "jpeg", "webp"] },
+        "fileSizeBytes": { "type": "integer" },
+        "imageSourceLabel": { "type": "string", "enum": ["ORIGINAL_TEXTBOOK_IMAGE", "AI_GENERATED_IMAGE", "TEACHER_UPLOADED_IMAGE"] },
+        "associatedText": { "type": "string", "maxLength": 600 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "processingStatus": { "type": "string", "enum": ["COMPLETED", "FAILED"] },
+        "classId": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "linkedTextbookId": { "type": "string", "maxLength": 128 },
+        "linkedUnitId": { "type": "string", "maxLength": 128 },
+        "linkedLessonId": { "type": "string", "maxLength": 128 },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["documentId", "pageNumber", "imageIndex", "storagePath", "storageBackend", "width", "height", "format", "fileSizeBytes", "imageSourceLabel", "processingStatus", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "DocumentProcessingJob": {
+      "title": "DocumentProcessingJob",
+      "description": "Batch extraction job checkpoint record supporting retries, cancellation, and failure tracking.",
+      "type": "object",
+      "properties": {
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["UPLOADED", "VALIDATING", "EXTRACTING_TEXT", "EXTRACTING_IMAGES", "OCR_PENDING", "OCR_RUNNING", "PROCESSING", "COMPLETED", "PARTIALLY_COMPLETED", "FAILED", "CANCELLED"] },
+        "totalPages": { "type": "integer" },
+        "batchSize": { "type": "integer" },
+        "lastProcessedPage": { "type": "integer" },
+        "processedPages": { "type": "integer" },
+        "failedPages": { "type": "array", "description": "Page numbers that failed during processing" },
+        "extractedImagesCount": { "type": "integer" },
+        "scannedPagesCount": { "type": "integer" },
+        "ocrServiceStatus": { "type": "string", "enum": ["NOT_CONFIGURED", "CONFIGURED", "RUNNING", "COMPLETED", "FAILED"] },
+        "attemptNumber": { "type": "integer" },
+        "errorLog": { "type": "array", "description": "Bounded error messages captured during extraction" },
+        "summaryMessage": { "type": "string", "maxLength": 600 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["documentId", "status", "totalPages", "batchSize", "lastProcessedPage", "processedPages", "failedPages", "extractedImagesCount", "scannedPagesCount", "ocrServiceStatus", "attemptNumber", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "DocumentRelation": {
+      "title": "DocumentRelation",
+      "description": "Explicit curriculum relationship linking Textbook PDFs, LBA documents, Textbooks, Classes, and Subjects.",
+      "type": "object",
+      "properties": {
+        "relationType": { "type": "string", "enum": ["TEXTBOOK_DOCUMENT", "LBA_TEXTBOOK", "LBA_CLASS_SUBJECT", "SUPPLEMENTARY_TEXTBOOK"] },
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "textbookId": { "type": "string", "maxLength": 128 },
+        "relatedDocumentId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "academicYearId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["relationType", "documentId", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "DocumentReviewLog": {
+      "title": "DocumentReviewLog",
+      "description": "Audit log of teacher metadata corrections, verification actions, and processing retries.",
+      "type": "object",
+      "properties": {
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "enum": ["METADATA_UPDATED", "EXTRACTION_VERIFIED", "RETRY_TRIGGERED", "OCR_TRIGGERED", "IMAGE_LINKED", "RELATION_UPDATED", "PROCESSING_CANCELLED"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["documentId", "action", "summary", "actorUid", "actorName", "createdAt"]
+    },
+    "Unit": {
+      "title": "Unit",
+      "description": "Source-aware textbook unit with page range, origin (manual/ai_generated), and teacher review status.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "textbookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicYearId": { "type": "string", "maxLength": 128 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "unitNumber": { "type": "integer" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleKn": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 800 },
+        "startPage": { "type": "integer" },
+        "endPage": { "type": "integer" },
+        "coverImageUrl": { "type": "string", "maxLength": 512 },
+        "displayOrder": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "sourceDocumentId": { "type": "string", "maxLength": 128 },
+        "origin": { "type": "string", "enum": ["manual", "ai_generated"] },
+        "reviewStatus": { "type": "string", "enum": ["approved", "pending_review", "needs_revision"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "textbookId", "unitNumber", "slug", "title", "titleEn", "displayOrder", "status", "origin", "reviewStatus", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Digital lesson belonging to a unit; visible to students strictly when publicationStatus is published.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "textbookId": { "type": "string", "maxLength": 128 },
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicYearId": { "type": "string", "maxLength": 128 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleKn": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "startPage": { "type": "integer" },
+        "endPage": { "type": "integer" },
+        "lessonSequence": { "type": "integer" },
+        "learningObjectives": { "type": "array", "description": "Up to 12 concise learning objectives" },
+        "originalImages": { "type": "array", "description": "Up to 12 image URLs or storage references" },
+        "contentRef": { "type": "string", "maxLength": 256 },
+        "languageMode": { "type": "string", "enum": ["en", "kn", "kn-en"] },
+        "status": { "type": "string", "enum": ["active", "draft", "published", "archived"] },
+        "publicationStatus": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "origin": { "type": "string", "enum": ["manual", "ai_generated"] },
+        "reviewStatus": { "type": "string", "enum": ["approved", "pending_review", "needs_revision"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "unitId", "slug", "title", "titleEn", "lessonSequence", "languageMode", "status", "publicationStatus", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Interactive learning activity or game linked to a class and subject.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "titleKn": { "type": "string", "maxLength": 160 },
+        "activityType": { "type": "string", "enum": ["interactive", "game", "worksheet", "exploration"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "titleEn", "activityType", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Lesson-Based Assessment (LBA) or practice quiz for a class and subject.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "titleKn": { "type": "string", "maxLength": 160 },
+        "assessmentType": { "type": "string", "enum": ["lba", "quiz", "practice", "unit_test"] },
+        "maxScore": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "titleEn", "assessmentType", "maxScore", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Student enrollment and cross-device resume record protected from unauthorized disclosure.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "resumeCode": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "resumeKeyId": { "type": "string", "minLength": 18, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 80 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "academicYearId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "graduated", "inactive"] },
+        "disabledClassIds": { "type": "array", "description": "Previously promoted class IDs that are disabled for this student (max 12)" },
+        "promotionHistory": { "type": "array", "description": "Bounded history of year-end class promotions (max 12)" },
+        "rollNumber": { "type": "string", "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 24 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "kn", "kn-en"] },
+        "enrolledLessonIds": { "type": "array", "description": "Up to 100 lesson IDs started by this student for safe direct lookup" },
+        "rosterVerified": { "type": "boolean" },
+        "voicePreferences": { "type": "object", "description": "Student preferred TTS language, gender, speed, and volume" },
+        "writingPracticeProgress": { "type": "object", "description": "Class 1 alphabet, word, and sentence writing practice progress" },
+        "firstLoginAt": { "type": "string", "maxLength": 40 },
+        "lastActiveAt": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "classId", "preferredLanguage", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CurriculumAnalysis": {
+      "title": "CurriculumAnalysis",
+      "description": "Teacher-only AI textbook and LBA curriculum analysis state, detected pedagogy, and unit/lesson plan.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicYearId": { "type": "string", "maxLength": 128 },
+        "textbookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceDocumentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceLbaDocumentId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["NOT_STARTED", "ANALYSING", "EXTRACTING_STRUCTURE", "IDENTIFYING_LESSONS", "GENERATING_CONTENT", "GENERATING_ACTIVITIES", "NEEDS_REVIEW", "APPROVED", "PUBLISHED", "FAILED"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "textbookId", "sourceDocumentId", "status", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "LessonLearningPackage": {
+      "title": "LessonLearningPackage",
+      "description": "Structured AI-generated and teacher-reviewed self-learning package containing scenes, questions, vocabulary, grammar, exercises, games, LBA practice, and 30-mark Unit Test.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "textbookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceDocumentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "poetInfo": { "type": "object", "description": "Verified poet introduction metadata for language poems" },
+        "reviewStatus": { "type": "string", "enum": ["pending_review", "needs_revision", "approved"] },
+        "approvalStatus": { "type": "string", "enum": ["draft", "approved"] },
+        "publicationStatus": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "textbookId", "unitId", "lessonId", "sourceDocumentId", "titleEn", "reviewStatus", "approvalStatus", "publicationStatus", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "StudentLearningProgress": {
+      "title": "StudentLearningProgress",
+      "description": "Permanent checkpointed per-lesson progress including scenes, vocabulary, grammar, exercises, games, LBA attempts, and Unit Test unlock state.",
+      "type": "object",
+      "properties": {
+        "studentProfileId": { "type": "string", "minLength": 18, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rollNumber": { "type": "string", "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 24 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "textbookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "currentStage": { "type": "string", "enum": ["scenes", "self_read", "poet_intro", "vocabulary", "classroom_pack", "grammar", "exercises", "games", "question_bank", "lba", "unit_test"] },
+        "selfReadCompletedSegmentIds": { "type": "array", "maxItems": 60, "items": { "type": "string" } },
+        "selfReadLastSegmentId": { "type": "string", "maxLength": 128 },
+        "selfReadLastSentenceIdx": { "type": "integer" },
+        "selfReadCheckResults": { "type": "object" },
+        "selfReadCompleted": { "type": "boolean" },
+        "selfReadCompletedAt": { "type": "string", "maxLength": 40 },
+        "poetIntroCompleted": { "type": "boolean" },
+        "questionBankAttempts": { "type": "object" },
+        "questionBankCompleted": { "type": "boolean" },
+        "overallPercent": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentProfileId", "studentName", "classId", "subjectId", "textbookId", "unitId", "lessonId", "currentStage", "overallPercent", "createdAt", "updatedAt"]
+    },
+    "StudentUnitTestAttempt": {
+      "title": "StudentUnitTestAttempt",
+      "description": "Immutable student 30-mark Unit Test submission with objective auto-scoring and teacher subjective evaluation queue.",
+      "type": "object",
+      "properties": {
+        "studentProfileId": { "type": "string", "minLength": 18, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "totalMarks": { "type": "integer" },
+        "evaluationStatus": { "type": "string", "enum": ["auto_evaluated", "pending_teacher_review", "evaluated"] },
+        "retakeAllowed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentProfileId", "studentName", "classId", "subjectId", "lessonId", "totalMarks", "evaluationStatus", "retakeAllowed", "createdAt", "updatedAt"]
+    },
+    "StudentProgress": {
+      "title": "StudentProgress",
+      "description": "Legacy Step 1 learning progress record for a student on a specific lesson.",
+      "type": "object",
+      "properties": {
+        "studentProfileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "score": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentProfileId", "classId", "subjectId", "lessonId", "status", "createdAt", "updatedAt"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "Platform-level configuration restricted to authorized educators and super admins.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "defaultLanguage": { "type": "string", "enum": ["en", "kn", "kn-en"] },
+        "allowPublicTeacherRegistration": { "type": "boolean" },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "defaultLanguage", "allowPublicTeacherRegistration", "academicYear", "maintenanceMode", "updatedBy", "updatedAt"]
+    },
+    "GeneratedPaper": {
+      "title": "GeneratedPaper",
+      "description": "Teacher-saved Class 1 English worksheet, 20-mark question paper, or 30-mark unit test with metadata, blueprint, and answer key.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "enum": ["class-1"] },
+        "subjectId": { "type": "string", "enum": ["english"] },
+        "paperKind": { "type": "string", "enum": ["worksheet", "paper_20_easy", "paper_20_medium", "paper_20_difficult", "unit_test_30"] },
+        "worksheetMode": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "paperDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "unitNumbers": { "type": "array", "description": "Unit numbers covered (max 12)" },
+        "lessonKeys": { "type": "array", "description": "Lesson keys covered (max 30)" },
+        "lessonTitles": { "type": "array", "description": "Lesson titles covered (max 30)" },
+        "totalMarks": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "paperJson": { "type": "string", "maxLength": 400000 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "paperKind", "title", "academicYear", "paperDate", "unitNumbers", "lessonKeys", "lessonTitles", "totalMarks", "totalQuestions", "paperJson", "createdBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Authorized user accounts and RBAC roles (PII isolated to owner or Super Admin)."
+    },
+    "/authorizedTeachers/{inviteId}": {
+      "schema": { "$ref": "#/entities/AuthorizedTeacher" },
+      "description": "Admin-managed allowlist of authorized teacher emails (no public registration)."
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Licensed school records (contains school admin Gmail PII — restricted to Super Admin and owning school teacher)."
+    },
+    "/schoolStatus/{schoolId}": {
+      "schema": { "$ref": "#/entities/SchoolStatus" },
+      "description": "PII-free school subscription status for Student Hub and Firestore rule expiry checks."
+    },
+    "/academicYears/{academicYearId}": {
+      "schema": { "$ref": "#/entities/AcademicYear" },
+      "description": "Academic year records with single active year support."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/AcademicClass" },
+      "description": "Classes 1 to 7; active classes are publicly readable by Student Learning Hub; Super Admin manages."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Editable subject catalog; active subjects are publicly readable."
+    },
+    "/classSubjects/{assignmentId}": {
+      "schema": { "$ref": "#/entities/ClassSubject" },
+      "description": "Per-class subject assignments controlling which subjects appear in each class."
+    },
+    "/textbooks/{textbookId}": {
+      "schema": { "$ref": "#/entities/Textbook" },
+      "description": "Class/subject textbooks; only published textbooks are readable by students."
+    },
+    "/documents/{documentId}": {
+      "schema": { "$ref": "#/entities/DocumentRecord" },
+      "description": "Teacher-only uploaded PDF and LBA document metadata (never readable by students)."
+    },
+    "/documentPages/{pageDocId}": {
+      "schema": { "$ref": "#/entities/DocumentPage" },
+      "description": "Teacher-only page-wise extracted text, structured blocks, and OCR state."
+    },
+    "/extractedImages/{imageId}": {
+      "schema": { "$ref": "#/entities/ExtractedImage" },
+      "description": "Teacher-only original extracted textbook images with source labeling and page numbers."
+    },
+    "/documentProcessingJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/DocumentProcessingJob" },
+      "description": "Teacher-only batch processing checkpoints, retry state, and failure logs."
+    },
+    "/documentRelations/{relationId}": {
+      "schema": { "$ref": "#/entities/DocumentRelation" },
+      "description": "Teacher-only links connecting Textbooks, Textbook PDFs, and LBA documents."
+    },
+    "/documentReviewLogs/{logId}": {
+      "schema": { "$ref": "#/entities/DocumentReviewLog" },
+      "description": "Teacher-only verification and metadata edit audit log."
+    },
+    "/curriculumAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/CurriculumAnalysis" },
+      "description": "Teacher-only AI textbook and LBA curriculum analysis runs and identified unit/lesson plans."
+    },
+    "/lessonLearningContent/{packageId}": {
+      "schema": { "$ref": "#/entities/LessonLearningPackage" },
+      "description": "Structured lesson learning packages (scenes, questions, vocabulary, grammar, exercises, games, LBA, Unit Test); students read published packages only."
+    },
+    "/units/{unitId}": {
+      "schema": { "$ref": "#/entities/Unit" },
+      "description": "Source-aware textbook units; strictly only published units are readable by students."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Digital lessons; strictly only published lessons are readable by students."
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/Activity" },
+      "description": "Learning activities; strictly only published activities are readable by students."
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "LBA and practice assessments; strictly only published assessments are readable by students."
+    },
+    "/studentProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Student roster and cross-device resume profiles; zero student enumeration, isolated by secret resumeKeyId or Teacher RBAC."
+    },
+    "/studentLearningProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/StudentLearningProgress" },
+      "description": "Permanent checkpointed per-lesson student progress; isolated by secret studentProfileId + lessonId key or Teacher RBAC."
+    },
+    "/studentUnitTestAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/StudentUnitTestAttempt" },
+      "description": "30-mark Unit Test submissions; students can create once and read own attempt, only Teachers can grade or grant retakes."
+    },
+    "/studentProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/StudentProgress" },
+      "description": "Legacy Step 1 per-lesson student progress restricted to authorized teachers and the owning student."
+    },
+    "/systemSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSettings" },
+      "description": "Global platform configuration restricted to authorized educators (read) and super admins (write)."
+    },
+    "/generatedPapers/{paperId}": {
+      "schema": { "$ref": "#/entities/GeneratedPaper" },
+      "description": "Teacher-saved question papers and worksheets scoped to creator and Super Admin."
+    },
+    "/portalSecurityConfig/{configId}": {
+      "schema": {
+        "title": "PortalSecurityConfig",
+        "type": "object",
+        "properties": {
+          "strictPortalLock": { "type": "boolean" },
+          "contentProtectionEnabled": { "type": "boolean" },
+          "watermarkEnabled": { "type": "boolean" },
+          "blockStudentPrinting": { "type": "boolean" },
+          "blockDevToolsShortcuts": { "type": "boolean" },
+          "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["strictPortalLock", "contentProtectionEnabled", "watermarkEnabled", "blockStudentPrinting", "blockDevToolsShortcuts", "updatedBy", "updatedAt"]
+      },
+      "description": "PII-free portal security policy flags readable by the client security shield and strictly writable by Super Admin only."
+    },
+    "/securityAuditLogs/{logId}": {
+      "schema": {
+        "title": "SecurityAuditLog",
+        "type": "object",
+        "properties": {
+          "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "summary": { "type": "string", "minLength": 2, "maxLength": 400 },
+          "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "actorEmail": { "type": "string", "minLength": 3, "maxLength": 254 },
+          "actorRole": { "type": "string", "enum": ["super_admin", "teacher"] },
+          "targetSchoolId": { "type": "string", "maxLength": 128 },
+          "createdAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["action", "summary", "actorUid", "actorEmail", "actorRole", "createdAt"]
+      },
+      "description": "Append-only immutable security audit log readable strictly by Super Admin."
+    },
+    "/schoolTeachers/{teacherKeyId}": {
+      "schema": {
+        "title": "SchoolTeacher",
+        "type": "object",
+        "properties": {
+          "teacherKeyId": { "type": "string", "minLength": 18, "maxLength": 128 },
+          "teacherCode": { "type": "string", "minLength": 8, "maxLength": 32 },
+          "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+          "email": { "type": "string", "maxLength": 254 },
+          "whatsappNumber": { "type": "string", "maxLength": 20 },
+          "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "schoolName": { "type": "string", "minLength": 2, "maxLength": 160 },
+          "udiseCode": { "type": "string", "maxLength": 24 },
+          "assignedClassIds": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "type": "string" } },
+          "assignedSubjectKeys": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "type": "string" } },
+          "status": { "type": "string", "enum": ["active", "suspended"] },
+          "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["teacherKeyId", "teacherCode", "displayName", "schoolId", "schoolName", "assignedClassIds", "assignedSubjectKeys", "status", "createdBy", "createdAt", "updatedAt"]
+      },
+      "description": "School-admin-issued teacher access codes with assigned class and subject scope; isolated per school and secret teacherKeyId."
+    },
+    "/customQuestionBank/{itemId}": {
+      "schema": {
+        "title": "CustomQuestionBankItem",
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "lessonId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "questionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "recordKind": { "type": "string", "enum": ["custom", "override", "tombstone"] },
+          "classNumber": { "type": "integer" },
+          "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "textbook": { "type": "string", "maxLength": 80 },
+          "unit": { "type": "string", "maxLength": 120 },
+          "chapter": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "sceneId": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "sessionNumber": { "type": "integer" },
+          "sessionTitle": { "type": "string", "maxLength": 120 },
+          "category": { "type": "string", "enum": ["oral", "one_mark", "two_marks"] },
+          "questionType": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "questionText": { "type": "string", "minLength": 1, "maxLength": 1200 },
+          "options": { "type": "array", "maxItems": 8, "items": { "type": "string" } },
+          "correctAnswer": { "type": "string", "maxLength": 800 },
+          "markingScheme": { "type": "string", "maxLength": 400 },
+          "teacherGuidance": { "type": "string", "maxLength": 400 },
+          "marks": { "type": "integer" },
+          "textbookPage": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "updatedBy": { "type": "string", "maxLength": 128 },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id", "schoolId", "lessonId", "questionId", "recordKind", "classNumber", "subject", "chapter", "sceneId", "sessionNumber", "category", "questionType", "questionText", "correctAnswer", "marks", "textbookPage", "createdBy", "createdAt", "updatedAt"]
+      },
+      "description": "School-isolated teacher custom questions, edits, and deletions for lesson Question Banks enforcing class-wise max marks rules."
+    },
+    "/teacherActivities/{activityId}": {
+      "schema": {
+        "title": "TeacherActivity",
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "schoolId": { "type": "string", "maxLength": 128 },
+          "classId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "className": { "type": "string", "maxLength": 80 },
+          "subjectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "subjectName": { "type": "string", "maxLength": 100 },
+          "unitId": { "type": "string", "maxLength": 128 },
+          "unitTitle": { "type": "string", "maxLength": 200 },
+          "lessonId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "lessonTitleEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "lessonTitleKn": { "type": "string", "maxLength": 200 },
+          "sessionNumber": { "type": "integer" },
+          "sessionId": { "type": "string", "maxLength": 128 },
+          "sessionTitle": { "type": "string", "maxLength": 180 },
+          "fiveEStage": { "type": "string", "enum": ["all", "engage", "explore", "explain", "elaborate", "evaluate"] },
+          "activityType": { "type": "string", "enum": ["homework", "worksheet", "quiz", "vocabulary_flashcards", "grammar_drill", "reading_comprehension", "interactive_game", "creative_activity", "group_project", "revision_notes", "lba_practice"] },
+          "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+          "titleKn": { "type": "string", "maxLength": 200 },
+          "instructions": { "type": "string", "maxLength": 1200 },
+          "instructionsKn": { "type": "string", "maxLength": 1200 },
+          "difficulty": { "type": "string", "enum": ["easy", "medium", "challenging"] },
+          "assignedDate": { "type": "string", "maxLength": 20 },
+          "dueDate": { "type": "string", "maxLength": 20 },
+          "estimatedMinutes": { "type": "integer" },
+          "teacherNote": { "type": "string", "maxLength": 1000 },
+          "items": { "type": "array", "maxItems": 25 },
+          "status": { "type": "string", "enum": ["draft", "published"] },
+          "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "createdByName": { "type": "string", "maxLength": 120 },
+          "updatedBy": { "type": "string", "maxLength": 128 },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id", "classId", "subjectId", "lessonId", "lessonTitleEn", "sessionNumber", "fiveEStage", "activityType", "title", "difficulty", "estimatedMinutes", "items", "status", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+      },
+      "description": "5E session-wise teacher AI homework, projects, and learning activities shared directly with Student Hub Homework tab."
+    },
+    "/homeworkSubmissions/{submissionId}": {
+      "schema": {
+        "title": "HomeworkSubmission",
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "schoolId": { "type": "string", "maxLength": 128 },
+          "activityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "classId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "subjectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "lessonId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "assignedDate": { "type": "string", "maxLength": 20 },
+          "studentProfileId": { "type": "string", "minLength": 18, "maxLength": 128 },
+          "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "rollNumber": { "type": "string", "maxLength": 40 },
+          "section": { "type": "string", "maxLength": 24 },
+          "answers": { "type": "object" },
+          "completedItemIds": { "type": "array", "maxItems": 30 },
+          "studentNote": { "type": "string", "maxLength": 1200 },
+          "correctCount": { "type": "integer" },
+          "gradableCount": { "type": "integer" },
+          "scorePercent": { "type": "integer" },
+          "status": { "type": "string", "enum": ["submitted", "reviewed"] },
+          "submittedAt": { "type": "string", "maxLength": 40 },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id", "activityId", "classId", "subjectId", "lessonId", "studentProfileId", "studentName", "answers", "completedItemIds", "correctCount", "gradableCount", "scorePercent", "status", "submittedAt", "createdAt", "updatedAt"]
+      },
+      "description": "Student homework submissions linked to published teacherActivities using deterministic secret-key doc IDs (studentProfileId__activityId)."
+    },
+    "/publicMediaUrls/{assetId}": {
+      "schema": {
+        "title": "PublicMediaUrl",
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "localPath": { "type": "string", "maxLength": 240 },
+          "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+          "assetGroup": { "type": "string", "enum": ["textbooks", "lba", "images", "audio", "certificates", "resources"] },
+          "storagePath": { "type": "string", "minLength": 1, "maxLength": 240 },
+          "downloadUrl": { "type": "string", "minLength": 10, "maxLength": 1200 },
+          "contentType": { "type": "string", "minLength": 3, "maxLength": 100 },
+          "sizeBytes": { "type": "integer" },
+          "label": { "type": "string", "maxLength": 160 },
+          "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id", "fileName", "assetGroup", "storagePath", "downloadUrl", "contentType", "sizeBytes", "updatedBy", "updatedAt"]
+      },
+      "description": "PII-free manifest mapping student-facing textbooks, LBA PDFs, audio, and images to Firebase Storage download URLs."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /teacher
+Disallow: /admin
+
+# Update this URL with your real custom domain after deployment
+# Sitemap: https://your-domain.in/sitemap.xml

@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Noto Serif Kannada", serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Serif Kannada", serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Serif Kannada", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #071426;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #132d52;
+  --color-royal-700: #1d4ed8;
+  --color-royal-600: #2563eb;
+  --color-royal-500: #3b82f6;
+  --color-sky-tint: #eff6ff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .student-en {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-weight: 700;
+  }
+
+  .student-kn {
+    font-family: "Noto Serif Kannada", serif !important;
+    font-weight: 700 !important;
+  }
+
+  /* Pure Kannada Subject Mode — Noto Serif Kannada Bold everywhere */
+  .kannada-subject-only,
+  .kannada-subject-only * {
+    font-family: "Noto Serif Kannada", serif;
+    font-weight: 700;
+  }
+
+  .kannada-subject-only h1,
+  .kannada-subject-only h2,
+  .kannada-subject-only h3,
+  .kannada-subject-only h4,
+  .kannada-subject-only .sh-display,
+  .kannada-subject-only .font-extrabold {
+    font-family: "Noto Serif Kannada", serif;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+  /* Student Hub Explorer Theme (scoped strictly to Student Hub routes) */
+  .student-explorer {
+    --sh-navy: #0B3C7D;
+    --sh-royal: #1B5FB0;
+    --sh-sky: #4FC3F7;
+    --sh-sun: #FFC93C;
+    --sh-leaf: #7BD389;
+    --sh-bad: #E4572E;
+    --sh-ink: #1D2B45;
+    --sh-muted: #5B6B85;
+    --sh-bg: #F4F9FF;
+    --sh-card: #FFFFFF;
+    --sh-line: #D9E6F5;
+    font-family: "Nunito", "Noto Serif Kannada", serif, system-ui, sans-serif;
+    color: var(--sh-ink);
+    background-color: var(--sh-bg);
+  }
+
+  .student-explorer h1,
+  .student-explorer h2,
+  .student-explorer h3,
+  .student-explorer .sh-display {
+    font-family: "Baloo 2", "Noto Serif Kannada", serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .student-explorer .sh-card {
+    background: var(--sh-card);
+    border: 1px solid var(--sh-line);
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(11, 60, 125, 0.06);
+  }
+
+  .student-explorer .sh-hero {
+    background: linear-gradient(120deg, #0B3C7D 0%, #1B5FB0 100%);
+    color: #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 12px 28px rgba(11, 60, 125, 0.16);
+  }
+
+  .student-explorer .sh-kn-box {
+    background: #FFF8E1;
+    border: 1px solid #FFE59A;
+    border-radius: 16px;
+  }
+
+  .student-explorer .sh-explain {
+    background: #FFFFFF;
+    border: 1px solid var(--sh-line);
+    border-left: 6px solid var(--sh-leaf);
+    border-radius: 16px;
+  }
+
+  .student-explorer .sh-word-chip {
+    background: #FFFFFF;
+    border: 1px solid var(--sh-line);
+    border-left: 5px solid var(--sh-sky);
+    border-radius: 12px;
+  }
+
+  .student-explorer .sh-ring {
+    background: conic-gradient(#7BD389 calc(var(--sh-p, 0) * 1%), rgba(255, 255, 255, 0.22) 0);
+  }
+
+  @keyframes sh-fall {
+    to {
+      transform: translateY(105vh) rotate(540deg);
+      opacity: 0.9;
+    }
+  }
+
+  .sh-confetti-piece {
+    animation: sh-fall 2.6s linear forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.smartlearn-block-print #root {
+    display: none !important;
+  }
+
+  body.smartlearn-block-print::before {
+    content: "Protected Content — Printing is disabled by the Super Admin.";
+    display: block;
+    margin: 24vh auto;
+    padding: 24px 32px;
+    max-width: 520px;
+    border: 2px solid #0B1F3A;
+    border-radius: 12px;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0B1F3A;
+  }
+}
+
+body.smartlearn-protected {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body.smartlearn-protected img,
+body.smartlearn-protected svg,
+body.smartlearn-protected canvas {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+body.smartlearn-protected input,
+body.smartlearn-protected textarea,
+body.smartlearn-protected select,
+body.smartlearn-protected [contenteditable="true"],
+body.smartlearn-protected [data-allow-copy="true"],
+body.smartlearn-protected .allow-copy {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  user-select: text !important;
+}

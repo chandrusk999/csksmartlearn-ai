@@ -1,0 +1,6 @@
+{
+  "name": "SMART LEARN AI",
+  "description": "Teacher Studio & Student Learning Hub — AI-Powered Digital Learning Platform for Classes 1 to 8 with Kannada and English support.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

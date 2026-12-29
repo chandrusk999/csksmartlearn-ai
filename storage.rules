@@ -1,0 +1,69 @@
+rules_version = '2';
+
+// SMART LEARN AI — Firebase Storage Security Rules
+// Deploy with: firebase deploy --only storage
+// Strictly restricts raw teacher PDFs and extracted original textbook images
+// to verified, active Super Admins and Authorised Teachers.
+// Students and unauthenticated visitors are explicitly denied access.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Global default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isVerifiedUser() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedSuperAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'chandrusk999@gmail.com';
+    }
+
+    function isAuthorizedTeacher() {
+      return isBootstrappedSuperAdmin()
+        || (isVerifiedUser()
+            && firestore.exists(/databases/ai-studio-ac6d83ad-888b-4648-8084-0aaaafe53eb0/documents/users/$(request.auth.uid))
+            && firestore.get(/databases/ai-studio-ac6d83ad-888b-4648-8084-0aaaafe53eb0/documents/users/$(request.auth.uid)).data.role in ['super_admin', 'teacher']
+            && firestore.get(/databases/ai-studio-ac6d83ad-888b-4648-8084-0aaaafe53eb0/documents/users/$(request.auth.uid)).data.status == 'active');
+    }
+
+    // Private teacher-uploaded PDFs (Textbooks, LBA, Workbooks, Teacher Guides)
+    match /teacher-documents/{documentId}/{fileName} {
+      allow read: if isAuthorizedTeacher();
+      allow create, update: if isAuthorizedTeacher()
+        && request.resource.size <= 150 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf';
+      allow delete: if isAuthorizedTeacher();
+    }
+
+    // Original extracted textbook images (Teacher Studio private library)
+    match /extracted-images/{documentId}/{imageFile} {
+      allow read: if isAuthorizedTeacher();
+      allow create, update: if isAuthorizedTeacher()
+        && request.resource.size <= 20 * 1024 * 1024
+        && request.resource.contentType.matches('^image/(png|jpeg|webp)$');
+      allow delete: if isAuthorizedTeacher();
+    }
+
+    // Public student-facing learning assets (Textbooks, LBA PDFs, Landing/Cert Images, Audio)
+    // Read is public so Student Hub & Landing Page load cleanly via Firebase Storage CDN.
+    // Writes and deletes are strictly restricted to the Super Admin.
+    match /public-assets/{assetGroup}/{fileName} {
+      allow read: if true;
+      allow create, update: if isBootstrappedSuperAdmin()
+        && assetGroup in ['textbooks', 'lba', 'images', 'audio', 'certificates', 'resources']
+        && request.resource.size <= 150 * 1024 * 1024
+        && (
+          request.resource.contentType == 'application/pdf'
+          || request.resource.contentType.matches('^image/(png|jpeg|webp|gif)$')
+          || request.resource.contentType.matches('^audio/(mpeg|mp3|wav|ogg|mp4)$')
+        );
+      allow delete: if isBootstrappedSuperAdmin();
+    }
+  }
+}
