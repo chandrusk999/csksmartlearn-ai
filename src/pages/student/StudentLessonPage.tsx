@@ -287,9 +287,10 @@ export function StudentLessonPage() {
   const requestedStage = searchParams.get('stage');
 
   const { language } = useLanguage();
-  const { isAuthorizedTeacher, isSuperAdmin, profile } = useAuth();
+  const { isAuthorizedTeacher, isSuperAdmin, isStaffTeacher, profile } = useAuth();
   const { student, setEntryModalOpen, refreshStudentProfile } = useStudentIdentity();
   const previewMode = requestedPreview && isAuthorizedTeacher;
+  const canInspectAllStages = isSuperAdmin || (isAuthorizedTeacher && !isStaffTeacher);
   const unlockAllTabs = previewMode || isSuperAdmin || isAuthorizedTeacher;
 
   const [pkg, setPkg] = useState<LessonLearningPackage | null>(null);
@@ -535,8 +536,8 @@ export function StudentLessonPage() {
           await Promise.all([
             getLessonLearningPackage(lessonId).catch(() => null),
             getLessonById(lessonId).catch(() => null),
-            listLessonLearningPackages(true).catch(() => [] as LessonLearningPackage[]),
-            listTeacherActivities(true).catch(() => [] as TeacherActivityRecord[]),
+            listLessonLearningPackages(!canInspectAllStages).catch(() => [] as LessonLearningPackage[]),
+            listTeacherActivities(!canInspectAllStages).catch(() => [] as TeacherActivityRecord[]),
           ]);
         if (!alive) return;
 
@@ -576,7 +577,7 @@ export function StudentLessonPage() {
 
         const teacherPkg =
           directTeacherPkg &&
-          (directTeacherPkg.publicationStatus === 'published' || previewMode)
+          (directTeacherPkg.publicationStatus === 'published' || previewMode || canInspectAllStages)
             ? directTeacherPkg
             : allPublishedPkgs.find(
                 (p) =>
@@ -676,7 +677,7 @@ export function StudentLessonPage() {
           if (
             pairedTeacherPkg &&
             pairedTeacherPkg.lbaItems?.length &&
-            (pairedTeacherPkg.publicationStatus === 'published' || isSuperAdmin)
+            (pairedTeacherPkg.publicationStatus === 'published' || canInspectAllStages)
           ) {
             const existingIds = new Set(merged.lbaItems.map((it) => it.id));
             const existingTexts = new Set(
@@ -748,14 +749,18 @@ export function StudentLessonPage() {
           if (curated) {
             setPkg(enrichPkg(curated, teacherPkg));
             setExtraTeacherPkg(
-              teacherPkg && teacherPkg.publicationStatus === 'published'
+              teacherPkg &&
+                (teacherPkg.publicationStatus === 'published' || previewMode || canInspectAllStages)
                 ? enrichPkg(teacherPkg, null)
                 : null
             );
             return;
           }
           setExtraTeacherPkg(null);
-          if (teacherPkg && teacherPkg.publicationStatus === 'published') {
+          if (
+            teacherPkg &&
+            (teacherPkg.publicationStatus === 'published' || previewMode || canInspectAllStages)
+          ) {
             setPkg(enrichPkg(teacherPkg, null));
           } else {
             setPkg(null);
@@ -763,11 +768,16 @@ export function StudentLessonPage() {
           return;
         }
 
-        if (teacherPkg && (teacherPkg.publicationStatus === 'published' || previewMode)) {
+        if (
+          teacherPkg &&
+          (teacherPkg.publicationStatus === 'published' || previewMode || canInspectAllStages)
+        ) {
           const enriched = enrichPkg(teacherPkg, null);
           setPkg(enriched);
           setExtraTeacherPkg(
-            teacherPkg.publicationStatus === 'published' ? enriched : null
+            teacherPkg.publicationStatus === 'published' || previewMode || canInspectAllStages
+              ? enriched
+              : null
           );
         } else {
           setExtraTeacherPkg(null);
@@ -783,6 +793,7 @@ export function StudentLessonPage() {
   }, [
     lessonId,
     previewMode,
+    canInspectAllStages,
     isClass1English,
     isClass1Kannada,
     classSlug,
@@ -853,7 +864,7 @@ export function StudentLessonPage() {
               ? 'poet_intro'
               : null;
 
-    if (previewMode || (!student && isSuperAdmin)) {
+    if (previewMode || (!student && canInspectAllStages)) {
       const dummy = createInitialLessonProgress(
         {
           id: 'preview-teacher',
@@ -954,7 +965,7 @@ export function StudentLessonPage() {
     return () => {
       alive = false;
     };
-  }, [pkg, poetInfo, student?.resumeKeyId, previewMode, isSuperAdmin, requestedStage, isClass1English, isClass1Kannada, extraTeacherPkg, learnReadDisabledForStudent]);
+  }, [pkg, poetInfo, student?.resumeKeyId, previewMode, canInspectAllStages, requestedStage, isClass1English, isClass1Kannada, extraTeacherPkg, learnReadDisabledForStudent]);
 
   useEffect(() => {
     if (learnReadDisabledForStudent && activeStage === 'scenes') {
@@ -2512,21 +2523,30 @@ export function StudentLessonPage() {
     <div className={`space-y-6 ${isKannada ? 'kannada-subject-only' : ''}`}>
       <ConfettiBurst active={celebrating} />
 
-      {previewMode && (
+      {(previewMode || (!student && canInspectAllStages)) && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[#1B5FB0] bg-[#EEF4FF] px-4 py-3 text-xs font-extrabold text-[#0B3C7D]">
           <div className="flex items-center gap-2">
-            <Eye className="h-4 w-4 text-[#1B5FB0]" />
+            <Eye className="h-4 w-4 text-[#1B5FB0] shrink-0" />
             <span>
-              TEACHER PREVIEW MODE — All sequential locks are bypassed for inspection. No student
-              records will be saved.
+              {isSuperAdmin
+                ? 'TEACHER PREVIEW MODE — All stages are unlocked for inspection. No student records will be saved.'
+                : 'SCHOOL ADMIN INSPECTION MODE — View every lesson stage freely & assign classes/subjects to your school staff.'}
             </span>
           </div>
-          <Link
-            to="/teacher/ai-curriculum-studio"
-            className="rounded-xl bg-[#0B3C7D] px-3.5 py-1.5 text-white hover:bg-[#093268]"
-          >
-            Return to AI Curriculum Studio
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to="/teacher/staff"
+              className="rounded-xl border border-[#0B3C7D] bg-white px-3.5 py-1.5 text-[#0B3C7D] hover:bg-sky-50 whitespace-nowrap"
+            >
+              Assign to Staff →
+            </Link>
+            <Link
+              to={isSuperAdmin ? '/teacher/ai-curriculum-studio' : '/teacher/dashboard'}
+              className="rounded-xl bg-[#0B3C7D] px-3.5 py-1.5 text-white hover:bg-[#093268] whitespace-nowrap"
+            >
+              {isSuperAdmin ? 'Return to AI Curriculum Studio' : 'Teacher Studio'}
+            </Link>
+          </div>
         </div>
       )}
 

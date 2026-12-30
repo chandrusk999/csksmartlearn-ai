@@ -42,6 +42,9 @@ import {
   ensureActiveTextbooksPublishedOnce,
   listActiveClasses,
   listActiveSubjectsForClass,
+  listAllLessons,
+  listAllTextbooks,
+  listAllUnits,
   listPublishedLessonsByClass,
   listPublishedTextbooksByClassSubject,
   listPublishedUnitsByClassSubject,
@@ -124,7 +127,8 @@ export function StudentSubjectPage() {
     subjectSlug: string;
   }>();
   const { t, tc, language } = useLanguage();
-  const { isAuthorizedTeacher, isSuperAdmin, firebaseUser } = useAuth();
+  const { isAuthorizedTeacher, isSuperAdmin, isStaffTeacher, firebaseUser } = useAuth();
+  const canInspectAllContent = isSuperAdmin || (isAuthorizedTeacher && !isStaffTeacher);
   const { student } = useStudentIdentity();
   const accessStatus = isAuthorizedTeacher
     ? 'active'
@@ -193,21 +197,54 @@ export function StudentSubjectPage() {
           return;
         }
 
+        const matchClassKey = (cid?: string) =>
+          Boolean(
+            cid &&
+              (cid === classSlug ||
+                (matchedClass?.id && cid === matchedClass.id) ||
+                cid.toLowerCase() === classSlug.toLowerCase())
+          );
+        const matchSubjectKey = (sid?: string) =>
+          Boolean(
+            sid &&
+              (sid === matchedSubject.id ||
+                (matchedSubject.slug && sid === matchedSubject.slug) ||
+                sid.toLowerCase() === subjectSlug.toLowerCase())
+          );
+
         const [pubBooks, pubUnits, pubLessons, pubPackages, pubActs] =
           await Promise.all([
-            listPublishedTextbooksByClassSubject(classSlug, matchedSubject.id).catch(
-              () => [] as Textbook[]
-            ),
-            listPublishedUnitsByClassSubject(classSlug, matchedSubject.id).catch(
-              () => [] as Unit[]
-            ),
-            listPublishedLessonsByClass(classSlug, matchedSubject.id).catch(
-              () => [] as Lesson[]
-            ),
-            listLessonLearningPackages(true).catch(
+            canInspectAllContent
+              ? listAllTextbooks()
+                  .then((rows) =>
+                    rows.filter((b) => matchClassKey(b.classId) && matchSubjectKey(b.subjectId))
+                  )
+                  .catch(() => [] as Textbook[])
+              : listPublishedTextbooksByClassSubject(classSlug, matchedSubject.id).catch(
+                  () => [] as Textbook[]
+                ),
+            canInspectAllContent
+              ? listAllUnits()
+                  .then((rows) =>
+                    rows.filter((u) => matchClassKey(u.classId) && matchSubjectKey(u.subjectId))
+                  )
+                  .catch(() => [] as Unit[])
+              : listPublishedUnitsByClassSubject(classSlug, matchedSubject.id).catch(
+                  () => [] as Unit[]
+                ),
+            canInspectAllContent
+              ? listAllLessons()
+                  .then((rows) =>
+                    rows.filter((l) => matchClassKey(l.classId) && matchSubjectKey(l.subjectId))
+                  )
+                  .catch(() => [] as Lesson[])
+              : listPublishedLessonsByClass(classSlug, matchedSubject.id).catch(
+                  () => [] as Lesson[]
+                ),
+            listLessonLearningPackages(!canInspectAllContent).catch(
               () => [] as LessonLearningPackage[]
             ),
-            listTeacherActivities(true).catch(() => [] as TeacherActivityRecord[]),
+            listTeacherActivities(!canInspectAllContent).catch(() => [] as TeacherActivityRecord[]),
           ]);
 
         if (!active) return;
@@ -264,7 +301,7 @@ export function StudentSubjectPage() {
     return () => {
       active = false;
     };
-  }, [classSlug, subjectSlug, isAuthorizedTeacher, firebaseUser?.uid]);
+  }, [classSlug, subjectSlug, isAuthorizedTeacher, canInspectAllContent, firebaseUser?.uid]);
 
   useEffect(() => {
     let active = true;
