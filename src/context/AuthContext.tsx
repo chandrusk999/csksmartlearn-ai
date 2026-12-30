@@ -394,11 +394,25 @@ async function resolveAuthorizedTeacherProfile(
         if (invite.assignedSubjectKeys) userPayload.assignedSubjectKeys = invite.assignedSubjectKeys;
         if (invite.assignedClassSubjectPairs) userPayload.assignedClassSubjectPairs = invite.assignedClassSubjectPairs;
         if (invite.teacherCode) userPayload.teacherCode = invite.teacherCode;
-        await setDoc(userRef, userPayload);
-        const createdSnap = await getDoc(userRef);
+        try {
+          await setDoc(userRef, userPayload);
+          const createdSnap = await getDoc(userRef);
+          return {
+            profile: createdSnap.data() as UserProfile,
+            denialReason: null,
+          };
+        } catch (createErr: unknown) {
+          const errCode = (createErr as { code?: string })?.code ?? '';
+          return {
+            profile: null,
+            denialReason: `Could not activate your approved account (${email}). Error: ${errCode || 'profile-creation-failed'}. Please ask your Super Admin to check School & Settings.`,
+          };
+        }
+      }
+      if (invite.status === 'suspended' && invite.email.toLowerCase() === email) {
         return {
-          profile: createdSnap.data() as UserProfile,
-          denialReason: null,
+          profile: null,
+          denialReason: `Your account (${email}) is currently suspended. Please ask your Super Admin to activate it in Teacher Studio Settings.`,
         };
       }
     }
@@ -409,7 +423,7 @@ async function resolveAuthorizedTeacherProfile(
   return {
     profile: null,
     denialReason:
-      'Access denied: This account is not authorised for Teacher Studio. Public teacher registration is disabled — please ask your Super Admin to add your email in Teacher Studio Settings.',
+      `Access denied: This account (${email}) is not authorised for Teacher Studio. Public teacher registration is disabled — please ask your Super Admin to add this exact Gmail in Teacher Studio Settings.`,
   };
 }
 
