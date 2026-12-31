@@ -1,4 +1,9 @@
 import { FWE_IMAGES } from './foodWeEatClassroomData';
+import imgFweSweets from '../assets/images/fwe_bb_festive_sweets_1798310291688.jpg';
+import imgFweMatch from '../assets/images/fwe_match_sentences_1798310962150.jpg';
+import imgFweRiddles from '../assets/images/fwe_four_riddle_foods_1798310928267.jpg';
+import imgFweSharing from '../assets/images/fwe_bb_sharing_friend_1798309717313.jpg';
+import imgFweFarmerBees from '../assets/images/fwe_farmer_beehives_honey_1798520418431.jpg';
 import type { UT20Difficulty, UT20Paper, UT20Question } from './twoLittleHandsUnitTest20Data';
 
 export const FWE_UT20_LESSON_META = {
@@ -17,7 +22,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-e-01',
     questionNumber: 1,
-    questionText: 'What did one girl bring with chutney on page 98?',
+    questionText: 'Look at the picture. What did one girl bring with chutney for lunch?',
     questionType: 'picture_mcq',
     marks: 1,
     difficulty: 'easy',
@@ -29,7 +34,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '98',
     imageUrl: FWE_IMAGES.foodWeEat,
     imageAlt: 'Children sharing lunch together',
-    imageCaption: 'Page 98 · The Food we Eat',
+    imageCaption: 'The Food we Eat',
     options: ['Idli', 'Soup', 'Milk', 'Juice'],
   },
   {
@@ -50,7 +55,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-e-03',
     questionNumber: 3,
-    questionText: 'Why did the girl have no lunch on page 99?',
+    questionText: 'Look at the picture. Why did the girl have no lunch?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -60,6 +65,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Kindness',
     sceneId: 'fwe-s2',
     textbookPage: '99',
+    imageUrl: imgFweSharing,
+    imageAlt: 'Two kind boys sharing lunch with a girl',
+    imageCaption: 'Sharing with a Friend',
     options: ['Her mother was sick', 'She was late', 'It rained', 'She forgot her bag'],
   },
   {
@@ -92,7 +100,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '100',
     imageUrl: FWE_IMAGES.grandpaFarm,
     imageAlt: 'A farmer on a green farm with cows',
-    imageCaption: 'Page 100 · Thank you, farmers!',
+    imageCaption: 'Thank you, farmers!',
     options: ['Farmers', 'Pilots', 'Singers', 'Bakers'],
   },
   {
@@ -128,7 +136,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-e-08',
     questionNumber: 8,
-    questionText: 'Which of these is a sweet treat on page 101?',
+    questionText: 'Look at the picture. Which of these is a sweet treat?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -138,6 +146,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Indian Foods',
     sceneId: 'fwe-s4',
     textbookPage: '101',
+    imageUrl: imgFweSweets,
+    imageAlt: 'Indian festive sweets including laddoo and jalebi',
+    imageCaption: 'Festive Sweets',
     options: ['Laddoo', 'Soup', 'Samosa', 'Chutney'],
   },
   {
@@ -203,7 +214,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-e-13',
     questionNumber: 13,
-    questionText: 'Name any 2 foods the children brought on page 98.',
+    questionText: 'Look at the picture. Name any 2 foods the children brought for lunch.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'easy',
@@ -213,6 +224,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Sharing Lunch',
     sceneId: 'fwe-s1',
     textbookPage: '98',
+    imageUrl: FWE_IMAGES.foodWeEat,
+    imageAlt: 'Children sitting in a circle sharing lunch boxes',
+    imageCaption: 'Lunch Box Foods',
   },
   {
     id: 'fwe-ut20-e-14',
@@ -278,7 +292,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-a-02',
     questionNumber: 2,
-    questionText: 'Which word is a Sight word from page 99?',
+    questionText: 'Which of these is a sight word from the lesson?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -293,7 +307,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-a-03',
     questionNumber: 3,
-    questionText: 'Which word is a New word from page 99?',
+    questionText: 'Which of these is a describing/action word from the sharing lunch story?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -368,7 +382,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-a-08',
     questionNumber: 8,
-    questionText: 'Choose the right sentence for four oranges (p. 104):',
+    questionText: 'Look at the picture. Choose the right sentence for four oranges:',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -378,6 +392,9 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'This is / These are',
     sceneId: 'fwe-s6',
     textbookPage: '104',
+    imageUrl: imgFweMatch,
+    imageAlt: 'Picture showing purple cap, brown cow, lunch box, green jeep, and four oranges',
+    imageCaption: 'Look and Choose',
     options: ['These are four oranges.', 'This is four oranges.', 'This is a green jeep.', 'This cow is brown.'],
   },
   {
@@ -427,7 +444,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-a-12',
     questionNumber: 12,
-    questionText: 'Write 2 sentences from page 100 about bees and cows.',
+    questionText: 'Look at the picture. Write 2 sentences about honeybees and cows.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'average',
@@ -437,11 +454,14 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Farm to Plate',
     sceneId: 'fwe-s3',
     textbookPage: '100',
+    imageUrl: imgFweFarmerBees,
+    imageAlt: 'Farmer with beehives, honey, and cows',
+    imageCaption: 'From Farm to Plate',
   },
   {
     id: 'fwe-ut20-a-13',
     questionNumber: 13,
-    questionText: 'Name 2 Indian sweets from page 101.',
+    questionText: 'Look at the picture. Name any 2 Indian sweets.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'average',
@@ -451,6 +471,9 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Indian Foods',
     sceneId: 'fwe-s4',
     textbookPage: '101',
+    imageUrl: imgFweSweets,
+    imageAlt: 'Indian festive sweets',
+    imageCaption: 'Indian Sweets',
   },
   {
     id: 'fwe-ut20-a-14',
@@ -469,7 +492,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-a-15',
     questionNumber: 15,
-    questionText: 'Write 2 sentences from the match task on page 104.',
+    questionText: 'Look at the picture. Write 2 simple sentences about the objects you see (cap, cow, lunch, jeep, or oranges).',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'average',
@@ -479,6 +502,9 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Match',
     sceneId: 'fwe-s6',
     textbookPage: '104',
+    imageUrl: imgFweMatch,
+    imageAlt: 'Pictures of purple cap, brown cow, lunch, green jeep, and four oranges',
+    imageCaption: 'Write About the Pictures',
   },
 ];
 
@@ -621,7 +647,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-d-10',
     questionNumber: 10,
-    questionText: 'Write 2 words from p. 99 Sight words and 2 words from New words.',
+    questionText: 'Write any 2 sight words (e.g., from, for, they, have) and any 2 new words (e.g., share, lunch, smiling) from the lesson.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',
@@ -677,7 +703,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'fwe-ut20-d-14',
     questionNumber: 14,
-    questionText: 'Write all 4 riddle answers from page 105 in order.',
+    questionText: 'Look at the picture. Write the names of all 4 riddle foods shown (orange, coconut, onion, grapes).',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',
@@ -687,6 +713,9 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Food Riddles',
     sceneId: 'fwe-s6',
     textbookPage: '105',
+    imageUrl: imgFweRiddles,
+    imageAlt: 'Four riddle food items: orange, coconut, onion, and grapes',
+    imageCaption: 'Four Food Riddles',
   },
 ];
 

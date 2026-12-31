@@ -935,6 +935,8 @@ export function Unit1Style5EShell({
           title: scene.title,
           titleKn: scene.titleKn,
           pagesLabel: scene.pagesLabel,
+          contentMode: scene.contentMode,
+          pdfUrl,
           coverImageUrl: scene.coverImageUrl,
           keyWords: scene.keyWords,
           readingLines: scene.readingLines,

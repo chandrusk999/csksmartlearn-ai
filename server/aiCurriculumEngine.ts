@@ -3412,30 +3412,32 @@ export async function handleTtsSpeak(req: Request, res: Response): Promise<void>
     }
 
     // Pure positive phonetic accent direction (avoid negative words like "American/British" that bleed into style)
-    const styleDesc =
+    const steadyClause = 'Maintain a steady, balanced classroom volume, calm warm tone, and smooth consistent natural pacing throughout.';
+    const styleDesc = `${
       mode === 'poem'
         ? isKn
           ? speed === 'slow'
-            ? `Joyful, gentle Karnataka Indian ${genderDesc} primary school music teacher singing and reciting a Kannada children’s poem slowly with sweet melodic rhythm, musical lilt, and clear line pauses for young children`
-            : `Joyful, melodic Karnataka Indian ${genderDesc} primary school music teacher singing and reciting a Kannada children’s poem rhythmically like a cheerful classroom song`
+            ? `Joyful, gentle Karnataka Indian ${genderDesc} primary school music teacher reciting a Kannada children’s poem clearly with sweet melodic rhythm and even pauses`
+            : `Joyful, melodic Karnataka Indian ${genderDesc} primary school music teacher reciting a Kannada children’s poem rhythmically like a cheerful classroom song`
           : isHi
             ? speed === 'slow'
-              ? `Joyful, gentle Indian ${genderDesc} primary school music teacher singing and reciting a Hindi children’s poem slowly with sweet melodic rhythm and clear pauses for young children`
-              : `Joyful, melodic Indian ${genderDesc} primary school music teacher singing and reciting a Hindi children’s poem rhythmically like a cheerful classroom song`
+              ? `Joyful, gentle Indian ${genderDesc} primary school music teacher reciting a Hindi children’s poem clearly with sweet melodic rhythm and even pauses`
+              : `Joyful, melodic Indian ${genderDesc} primary school music teacher reciting a Hindi children’s poem rhythmically like a cheerful classroom song`
             : speed === 'slow'
-              ? `Joyful, gentle native South Indian ${genderDesc} primary school teacher from Bengaluru, Karnataka, reciting and softly singing a children’s rhyme slowly in authentic Indian English with soft retroflex t and d, gently rolled r, syllable-timed Indian cadence, sweet melodic rhythm, and clear pauses`
-              : `Joyful, melodic native South Indian ${genderDesc} primary school teacher from Bengaluru, Karnataka, reciting and singing a children’s nursery rhyme in authentic Indian English with soft retroflex t and d, gently rolled r, syllable-timed Indian cadence, and cheerful Indian classroom warmth`
+              ? `Joyful, gentle native South Indian ${genderDesc} primary school teacher from Bengaluru, Karnataka, reciting a children’s rhyme clearly in authentic Indian English with soft retroflex t and d, gently rolled r, and even syllable-timed rhythm`
+              : `Joyful, melodic native South Indian ${genderDesc} primary school teacher from Bengaluru, Karnataka, reciting a children’s nursery rhyme in authentic Indian English with soft retroflex t and d, gently rolled r, and cheerful syllable-timed Indian cadence`
         : isKn
           ? speed === 'slow'
-            ? `Warm, patient Karnataka Indian ${genderDesc} primary school teacher speaking natural Kannada slowly and clearly for young children`
+            ? `Warm, patient Karnataka Indian ${genderDesc} primary school teacher speaking natural Kannada clearly for young children`
             : `Warm, clear Karnataka Indian ${genderDesc} primary school teacher speaking natural Kannada for children`
           : isHi
             ? speed === 'slow'
-              ? `Warm, patient Indian ${genderDesc} primary school teacher speaking natural Hindi slowly and clearly for young children`
+              ? `Warm, patient Indian ${genderDesc} primary school teacher speaking natural Hindi clearly for young children`
               : `Warm, clear Indian ${genderDesc} primary school teacher speaking natural Hindi for children`
             : speed === 'slow'
-              ? `Warm, patient native South Indian ${genderDesc} primary school teacher from Bengaluru, Karnataka, speaking slowly and clearly in authentic Indian English with soft retroflex t and d, gently rolled r, clear syllable-timed Indian rhythm, and gentle classroom kindness`
-              : `Warm, native South Indian ${genderDesc} primary school teacher from Bengaluru, Karnataka, speaking clearly in authentic Indian English with soft retroflex t and d, gently rolled r, clear syllable-timed Indian rhythm, and gentle classroom warmth`;
+              ? `Warm, patient native South Indian ${genderDesc} primary school teacher from Bengaluru, Karnataka, speaking clearly in authentic Indian English with soft retroflex t and d, gently rolled r, and syllable-timed Indian rhythm`
+              : `Warm, native South Indian ${genderDesc} primary school teacher from Bengaluru, Karnataka, speaking clearly in authentic Indian English with soft retroflex t and d, gently rolled r, and clear syllable-timed Indian rhythm`
+    } ${steadyClause}`;
 
     let pending = ttsInFlight.get(cacheKey);
     if (!pending) {

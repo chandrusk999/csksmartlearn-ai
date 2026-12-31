@@ -161,7 +161,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'van-ex1',
         exerciseNumber: '1',
-        sectionTitle: 'ಅಭ್ಯಾಸ ಅ: ಪದಗಳನ್ನು ಹೊಂದಿಸಿ (ಪುಟ 18–19)',
+        sectionTitle: 'ಅಭ್ಯಾಸ ಅ: ಪದಗಳನ್ನು ಹೊಂದಿಸಿ',
         originalInstructions: 'ಪದ್ಯದಲ್ಲಿ ಬಂದಿರುವ ವ್ಯಕ್ತಿಗಳು ಮತ್ತು ಅವರ ಸೇವೆಯನ್ನು ಸರಿಯಾಗಿ ಜೋಡಿಸಿ.',
         originalQuestion: 'ಪ್ರತಿ ಪದವನ್ನು ಅದರ ಸೇವೆಯೊಂದಿಗೆ ಹೊಂದಿಸಿ.',
         interactionType: 'matching',
@@ -182,7 +182,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'van-ex2',
         exerciseNumber: '2',
-        sectionTitle: 'ಅಭ್ಯಾಸ ಆ: ಬಿಟ್ಟ ಸ್ಥಳವನ್ನು ತುಂಬಿರಿ (ಪುಟ 19)',
+        sectionTitle: 'ಅಭ್ಯಾಸ ಆ: ಬಿಟ್ಟ ಸ್ಥಳವನ್ನು ತುಂಬಿರಿ',
         originalInstructions: 'ಪದ್ಯದ ಸಾಲಿನಿಂದ ಸೂಕ್ತ ಪದವನ್ನು ಆರಿಸಿ ತುಂಬಿರಿ.',
         originalQuestion: 'ಬಗೆ ಬಗೆ ರೋಗವ ವಾಸಿ ಮಾಡುವ ____ ಮಾಡುವೆ ವಂದನೆ.',
         interactionType: 'fill_in_blanks',
@@ -198,13 +198,13 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'van-ex3',
         exerciseNumber: '3',
-        sectionTitle: 'ಅಭ್ಯಾಸ ಇ: ಚಿತ್ರ ನೋಡಿ ಉತ್ತರಿಸಿ (ಪುಟ 20)',
-        originalInstructions: 'ಪುಟ 20 ರ ಚಿತ್ರಗಳನ್ನು ನೋಡಿ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ ಹೇಳಿ.',
+        sectionTitle: 'ಅಭ್ಯಾಸ ಇ: ಚಿತ್ರ ನೋಡಿ ಉತ್ತರಿಸಿ',
+        originalInstructions: 'ಚಿತ್ರಗಳನ್ನು ನೋಡಿ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ ಹೇಳಿ.',
         originalQuestion: 'ಚಿತ್ರದಲ್ಲಿ ತರಗತಿಯಲ್ಲಿ ಮಕ್ಕಳಿಗೆ ಪಾಠ ಹೇಳಿಕೊಡುವವರು ಯಾರು?',
         interactionType: 'multiple_choice',
         options: ['ಶಿಕ್ಷಕಿ / ಗುರುಗಳು', 'ಯೋಧರು', 'ವೈದ್ಯರು', 'ಅಂಗಡಿಯವರು'],
         correctAnswer: 'ಶಿಕ್ಷಕಿ / ಗುರುಗಳು',
-        explanation: 'ಪುಟ 20 ರ ಮೂರನೇ ಚಿತ್ರದಲ್ಲಿ ಶಿಕ್ಷಕಿ ಮಕ್ಕಳಿಗೆ ಕಲಿಸುತ್ತಿದ್ದಾರೆ.',
+        explanation: 'ಪಾಠದ ಮೂರನೇ ಚಿತ್ರದಲ್ಲಿ ಶಿಕ್ಷಕಿ ಮಕ್ಕಳಿಗೆ ಕಲಿಸುತ್ತಿದ್ದಾರೆ.',
         explanationKn: 'ಶಿಕ್ಷಕಿ ನಮಗೆ ಶಾಲೆಯಲ್ಲಿ ವಿದ್ಯೆ ಕಲಿಸುತ್ತಾರೆ.',
         sourcePage: 20,
         needsTeacherReview: false,
@@ -213,7 +213,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'van-ex4',
         exerciseNumber: '4',
-        sectionTitle: 'ಮೌಖಿಕ ಅಭ್ಯಾಸ: ಪದ್ಯವನ್ನು ರಾಗವಾಗಿ ಹಾಡಿ (ಪುಟ 17)',
+        sectionTitle: 'ಮೌಖಿಕ ಅಭ್ಯಾಸ: ಪದ್ಯವನ್ನು ರಾಗವಾಗಿ ಹಾಡಿ',
         originalInstructions: 'ಮೈಕ್ ಒತ್ತಿ ವಂದನೆ ಪದ್ಯದ ಸಾಲುಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳಿ.',
         originalQuestion: 'ಗಟ್ಟಿಯಾಗಿ ಹೇಳಿ: "ನಿತ್ಯದಿ ದುಡಿದು ಅನ್ನವ ನೀಡುವ ರೈತಗೆ ಮಾಡುವೆ ವಂದನೆ"',
         interactionType: 'speaking',
@@ -233,7 +233,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'van-ex5',
         exerciseNumber: '5',
-        sectionTitle: 'ಅಭ್ಯಾಸ ಈ: ಪದಗಳ ಅರ್ಥ ಆರಿಸಿ (ಪುಟ 18)',
+        sectionTitle: 'ಅಭ್ಯಾಸ ಈ: ಪದಗಳ ಅರ್ಥ ಆರಿಸಿ',
         originalInstructions: 'ಪದ್ಯದಲ್ಲಿ ಬಂದಿರುವ ಪದಗಳ ಸರಿಯಾದ ಅರ್ಥವನ್ನು ಆರಿಸಿ.',
         originalQuestion: '"ನಿತ್ಯ" ಮತ್ತು "ಮಾಸ" ಪದಗಳ ಅರ್ಥವೇನು? ("ನಿತ್ಯ" ಪದದ ಅರ್ಥ ಆರಿಸಿ)',
         interactionType: 'multiple_choice',
@@ -555,7 +555,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'sah-ex1',
         exerciseNumber: '1',
-        sectionTitle: 'ಅಭ್ಯಾಸ: ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ (ಪುಟ 24)',
+        sectionTitle: 'ಅಭ್ಯಾಸ: ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ',
         originalInstructions: 'ಸಹಕಾರ ಕಥೆಯನ್ನು ಓದಿ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆರಿಸಿ.',
         originalQuestion: 'ರಾಗಿ ಕಾಳು ಸಿಕ್ಕಿದಾಗ ಕೋಳಿ ಏನು ಮಾಡಿತು?',
         interactionType: 'multiple_choice',
@@ -570,7 +570,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'sah-ex2',
         exerciseNumber: '2',
-        sectionTitle: 'ಅಭ್ಯಾಸ: ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ (ಪುಟ 24)',
+        sectionTitle: 'ಅಭ್ಯಾಸ: ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ',
         originalInstructions: 'ಕಥೆಯ ಆಧಾರದ ಮೇಲೆ ಖಾಲಿ ಜಾಗವನ್ನು ತುಂಬಿರಿ.',
         originalQuestion: 'ಗುಬ್ಬಚ್ಚಿ ಮತ್ತು ಪಾರಿವಾಳ ನಾಚಿ ____.',
         interactionType: 'fill_in_blanks',
@@ -586,8 +586,8 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'sah-ex3',
         exerciseNumber: '3',
-        sectionTitle: 'ಬಣ್ಣ ತುಂಬುವ ಚಟುವಟಿಕೆ: ತಾವರೆ, ಬಾಳೆಹಣ್ಣು, ಕ್ಯಾರೆಟ್, ಕುಂಬಳಕಾಯಿ (ಪುಟ 25)',
-        originalInstructions: 'ಪುಟ 25 ರಲ್ಲಿರುವ ತಾವರೆ, ಬಾಳೆಹಣ್ಣು, ಕ್ಯಾರೆಟ್ ಮತ್ತು ಕುಂಬಳಕಾಯಿಯನ್ನು ನೆನಪಿಸಿಕೊಂಡು ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ತುಂಬಿ.',
+        sectionTitle: 'ಬಣ್ಣ ತುಂಬುವ ಚಟುವಟಿಕೆ: ತಾವರೆ, ಬಾಳೆಹಣ್ಣು, ಕ್ಯಾರೆಟ್, ಕುಂಬಳಕಾಯಿ',
+        originalInstructions: 'ಪಾಠದಲ್ಲಿರುವ ತಾವರೆ, ಬಾಳೆಹಣ್ಣು, ಕ್ಯಾರೆಟ್ ಮತ್ತು ಕುಂಬಳಕಾಯಿಯನ್ನು ನೆನಪಿಸಿಕೊಂಡು ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ತುಂಬಿ.',
         originalQuestion: 'ತಾವರೆ, ಬಾಳೆಹಣ್ಣು, ಕ್ಯಾರೆಟ್ ಮತ್ತು ಕುಂಬಳಕಾಯಿಯ ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ಹಾಕಿ!',
         interactionType: 'drawing',
         guideTemplate: 'free',
@@ -601,7 +601,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'sah-ex4',
         exerciseNumber: '4',
-        sectionTitle: 'ಮೌಖಿಕ ಅಭ್ಯಾಸ: ಕಥೆಯನ್ನು ಸ್ವಂತ ಮಾತಿನಲ್ಲಿ ಹೇಳಿ (ಪುಟ 24)',
+        sectionTitle: 'ಮೌಖಿಕ ಅಭ್ಯಾಸ: ಕಥೆಯನ್ನು ಸ್ವಂತ ಮಾತಿನಲ್ಲಿ ಹೇಳಿ',
         originalInstructions: 'ಮೈಕ್ ಒತ್ತಿ ಸಹಕಾರ ಪಾಠದ ಮುಖ್ಯ ವಾಕ್ಯವನ್ನು ಹೇಳಿ.',
         originalQuestion: 'ಗಟ್ಟಿಯಾಗಿ ಹೇಳಿ: "ಒಬ್ಬರಿಗೊಬ್ಬರು ಸಹಾಯ ಮಾಡುವುದೇ ನಿಜವಾದ ಸಹಕಾರ"',
         interactionType: 'speaking',
@@ -643,7 +643,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
         titleKn: 'ಹೂವು, ಹಣ್ಣು, ತರಕಾರಿ ಮತ್ತು ಪಕ್ಷಿ ವಿಂಗಡಣೆ',
         gameType: 'drag_drop_classify',
         category: 'ವರ್ಗೀಕರಣ',
-        sectionLabel: 'ಪುಟ 25 ಆಟ',
+        sectionLabel: 'ಪದ ಆಟ',
         imageUrl: KAN_IMAGES.sparrowFamily,
         instructions: 'ಹೆಸರುಗಳನ್ನು "ಹಕ್ಕಿಗಳು" ಅಥವಾ "ಹೂವು-ಹಣ್ಣು-ತರಕಾರಿ" ಬುಟ್ಟಿಗೆ ಹಾಕಿ!',
         instructionsKn: 'ಪದಗಳನ್ನು ಸರಿಯಾದ ಬುಟ್ಟಿಗೆ ವಿಂಗಡಿಸಿ!',
@@ -684,7 +684,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
         category: 'ಪದ ಜೋಡಣೆ',
         sectionLabel: 'ಜೋಡಿಸಿ ಆಡಿ',
         imageUrl: KAN_IMAGES.sparrowFamily,
-        instructions: 'ಪುಟ 21–25 ರ ಪದಗಳನ್ನು ಜೋಡಿಸಿ ಆಡಿ!',
+        instructions: 'ಪದಗಳನ್ನು ಜೋಡಿಸಿ ಆಡಿ!',
         instructionsKn: 'ಎಡ ಮತ್ತು ಬಲ ಪದಗಳನ್ನು ಜೋಡಿಸಿ!',
         sourcePages: [21, 22, 25],
         pairs: [
@@ -715,7 +715,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
         { prompt: 'ರಾಗಿ ಬಿತ್ತಲು ಕೇಳಿದಾಗ ಗುಬ್ಬಚ್ಚಿ ಏನೆಂದಿತು?', options: ['ನನ್ನಿಂದ ಆಗದು', 'ಈಗಲೇ ಬರುವೆ', 'ಬೇಗ ಕೊಯ್ಯೋಣ', 'ನೀರು ತರುವೆ'], correct: 'ನನ್ನಿಂದ ಆಗದು', page: 22 },
         { prompt: 'ಕೋಳಿಗೆ ಯಾರ ಜೊತೆ ಸೇರಿ ರಾಗಿ ಬಿತ್ತಲು ಸಾಧ್ಯವಾಯಿತು?', options: ['ತನ್ನ ಮರಿಗಳೊಡನೆ', 'ಪಾರಿವಾಳದೊಡನೆ', 'ಗುಬ್ಬಚ್ಚಿಯೊಡನೆ', 'ಬೆಕ್ಕಿನೊಡನೆ'], correct: 'ತನ್ನ ಮರಿಗಳೊಡನೆ', page: 22 },
         { prompt: 'ಕೋಳಿ ಗುಬ್ಬಚ್ಚಿ-ಪಾರಿವಾಳಕ್ಕೆ ರಾಗಿ ಕೊಡುವಾಗ ಏನೆಂದಿತು?', options: ['ಅಯ್ಯೋ ಪಾಪ!', 'ನನ್ನಿಂದ ಆಗದು!', 'ನೀವೇ ಬಿತ್ತಿ!', 'ಬೇಡ ಹೋಗಿ!'], correct: 'ಅಯ್ಯೋ ಪಾಪ!', page: 23 },
-        { prompt: 'ಪುಟ 25 ರಲ್ಲಿ ಬಣ್ಣ ತುಂಬಲು ಇರುವ ಹೂವು ಯಾವುದು?', options: ['ತಾವರೆ', 'ಗುಲಾಬಿ', 'ಮಲ್ಲಿಗೆ', 'ಸೂರ್ಯಕಾಂತಿ'], correct: 'ತಾವರೆ', page: 25 },
+        { prompt: 'ಪಾಠದಲ್ಲಿ ಬಣ್ಣ ತುಂಬಲು ಇರುವ ಹೂವು ಯಾವುದು?', options: ['ತಾವರೆ', 'ಗುಲಾಬಿ', 'ಮಲ್ಲಿಗೆ', 'ಸೂರ್ಯಕಾಂತಿ'], correct: 'ತಾವರೆ', page: 25 },
       ],
       [
         { prompt: 'ತೋಟದಲ್ಲಿ ಕೋಳಿಗೆ ____ ಕಾಳು ಸಿಕ್ಕಿತು.', correct: 'ರಾಗಿ', accepted: ['ರಾಗಿ'], page: 22 },
@@ -870,7 +870,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'oota-ex1',
         exerciseNumber: '1',
-        sectionTitle: 'ಅಭ್ಯಾಸ: ಪ್ರಾಸ ಪದಗಳನ್ನು ಹೊಂದಿಸಿ (ಪುಟ 28)',
+        sectionTitle: 'ಅಭ್ಯಾಸ: ಪ್ರಾಸ ಪದಗಳನ್ನು ಹೊಂದಿಸಿ',
         originalInstructions: 'ಸಂಖ್ಯೆಗಳಿಗೆ ಸರಿಹೊಂದುವ ಪದ್ಯದ ಪ್ರಾಸ ಪದಗಳನ್ನು ಜೋಡಿಸಿ.',
         originalQuestion: 'ಪ್ರತಿ ಸಂಖ್ಯೆಯ ಪದವನ್ನು ಅದರ ಪ್ರಾಸ ಪದದೊಂದಿಗೆ ಹೊಂದಿಸಿ.',
         interactionType: 'matching',
@@ -891,8 +891,8 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'oota-ex2',
         exerciseNumber: '2',
-        sectionTitle: 'ಅಭ್ಯಾಸ: ಚಿತ್ರ ಎಣಿಕೆ ಮತ್ತು ಪದ ಜೋಡಿಸಿ (ಪುಟ 29)',
-        originalInstructions: 'ಪುಟ 29 ರ ಹಣ್ಣು-ತರಕಾರಿ ಸಂಖ್ಯೆಗಳನ್ನು ಹೊಂದಿಸಿ.',
+        sectionTitle: 'ಅಭ್ಯಾಸ: ಚಿತ್ರ ಎಣಿಕೆ ಮತ್ತು ಪದ ಜೋಡಿಸಿ',
+        originalInstructions: 'ಹಣ್ಣು-ತರಕಾರಿ ಸಂಖ್ಯೆಗಳನ್ನು ಹೊಂದಿಸಿ.',
         originalQuestion: 'ಪ್ರತಿ ಸಂಖ್ಯೆಯನ್ನು ಅದರ ಚಿತ್ರದೊಂದಿಗೆ ಜೋಡಿಸಿ.',
         interactionType: 'matching',
         imageUrl: KAN_IMAGES.ootadaAata,
@@ -912,7 +912,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'oota-ex3',
         exerciseNumber: '3',
-        sectionTitle: 'ಚಿತ್ರ ಬಿಡಿಸಿ: ಬಾಳೆಲೆ ಮತ್ತು ಹಣ್ಣುಗಳು (ಪುಟ 29)',
+        sectionTitle: 'ಚಿತ್ರ ಬಿಡಿಸಿ: ಬಾಳೆಲೆ ಮತ್ತು ಹಣ್ಣುಗಳು',
         originalInstructions: 'ಬಾಳೆಲೆಯ ಮೇಲೆ ಇಷ್ಟವಾದ ಊಟ ಅಥವಾ ಸೇಬು-ಮಾವಿನ ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ತುಂಬಿ.',
         originalQuestion: 'ಸೇಬು ಮತ್ತು ಮಾವಿನ ಹಣ್ಣಿನ ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ತುಂಬಿ!',
         interactionType: 'drawing',
@@ -927,7 +927,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'oota-ex4',
         exerciseNumber: '4',
-        sectionTitle: 'ಮೌಖಿಕ ಅಭ್ಯಾಸ: ೧–೧೦ ಎಣಿಸಿ ಹಾಡಿ (ಪುಟ 27)',
+        sectionTitle: 'ಮೌಖಿಕ ಅಭ್ಯಾಸ: ೧–೧೦ ಎಣಿಸಿ ಹಾಡಿ',
         originalInstructions: 'ಮೈಕ್ ಒತ್ತಿ ಊಟದ ಆಟ ಪದ್ಯವನ್ನು ಲಯಬದ್ಧವಾಗಿ ಹೇಳಿ.',
         originalQuestion: 'ಗಟ್ಟಿಯಾಗಿ ಹಾಡಿ: "ಒಂದು ಎರಡು ಬಾಳೆಲೆ ಹರಡು, ಮೂರು ನಾಲ್ಕು ಅನ್ನ ಹಾಕು"',
         interactionType: 'speaking',
@@ -948,8 +948,8 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'oota-ex5',
         exerciseNumber: '5',
-        sectionTitle: 'ಪಾಠಪೂರ್ವ ಅಂಕಿ ಎಣಿಕೆ ಮತ್ತು ಬೆರಳುಗಳು (ಪುಟ 26)',
-        originalInstructions: 'ಪುಟ 26 ರ ಚಿತ್ರಗಳಂತೆ ೧ ಮೂಗು, ೨ ಕಣ್ಣು, ೩ ಎಲೆ, ೪ ಹೂ, ೫ ಬೆರಳುಗಳನ್ನು ಎಣಿಸಿ ಉತ್ತರಿಸಿ.',
+        sectionTitle: 'ಪಾಠಪೂರ್ವ ಅಂಕಿ ಎಣಿಕೆ ಮತ್ತು ಬೆರಳುಗಳು',
+        originalInstructions: 'ಚಿತ್ರಗಳಂತೆ ೧ ಮೂಗು, ೨ ಕಣ್ಣು, ೩ ಎಲೆ, ೪ ಹೂ, ೫ ಬೆರಳುಗಳನ್ನು ಎಣಿಸಿ ಉತ್ತರಿಸಿ.',
         originalQuestion: 'ನಮ್ಮ ಒಂದು ಕೈಯಲ್ಲಿ ಎಷ್ಟು ಬೆರಳುಗಳಿವೆ?',
         interactionType: 'multiple_choice',
         options: ['೫ (ಐದು)', '೨ (ಎರಡು)', '೩ (ಮೂರು)', '೪ (ನಾಲ್ಕು)'],
@@ -1057,8 +1057,8 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       [
         { prompt: 'ಒಂದು ಎರಡು ಆದ ಮೇಲೆ ಏನು ಮಾಡಬೇಕು?', options: ['ಬಾಳೆಲೆ ಹರಡು', 'ಎಲೆ ಮುದಿರೆತ್ತು', 'ಬೇಳೆ ಸಾರು', 'ಪಲ್ಯಕೆ ದಂಟು'], correct: 'ಬಾಳೆಲೆ ಹರಡು', page: 27 },
         { prompt: '"ಆರು" ಪದದ ಪ್ರಾಸ ಪದ ಯಾವುದು?', options: ['ಸಾರು', 'ಹರಡು', 'ದಂಟು', 'ಎತ್ತು'], correct: 'ಸಾರು', page: 28 },
-        { prompt: 'ಪುಟ 26 ರಲ್ಲಿ ೨ ಸಂಖ್ಯೆಯ ದೇಹದ ಭಾಗ ಯಾವುದು?', options: ['ಕಣ್ಣುಗಳು', 'ಮೂಗು', 'ಎಲೆಗಳು', 'ಬೆರಳುಗಳು'], correct: 'ಕಣ್ಣುಗಳು', page: 26 },
-        { prompt: 'ಪುಟ 29 ರಲ್ಲಿ ೩ ಸಂಖ್ಯೆಯ ಹಣ್ಣು ಯಾವುದು?', options: ['ಬಾಳೆಹಣ್ಣು', 'ಮಾವು', 'ಸೇಬು', 'ಬೆಂಡೆಕಾಯಿ'], correct: 'ಬಾಳೆಹಣ್ಣು', page: 29 },
+        { prompt: 'ಪಾಠದಲ್ಲಿ ೨ ಸಂಖ್ಯೆಯ ದೇಹದ ಭಾಗ ಯಾವುದು?', options: ['ಕಣ್ಣುಗಳು', 'ಮೂಗು', 'ಎಲೆಗಳು', 'ಬೆರಳುಗಳು'], correct: 'ಕಣ್ಣುಗಳು', page: 26 },
+        { prompt: 'ಪಾಠದಲ್ಲಿ ೩ ಸಂಖ್ಯೆಯ ಹಣ್ಣು ಯಾವುದು?', options: ['ಬಾಳೆಹಣ್ಣು', 'ಮಾವು', 'ಸೇಬು', 'ಬೆಂಡೆಕಾಯಿ'], correct: 'ಬಾಳೆಹಣ್ಣು', page: 29 },
         { prompt: '"ಊಟದ ಆಟ" ಪದ್ಯದ ಕವಿ ಯಾರು?', options: ['ಜಿ.ಪಿ. ರಾಜರತ್ನಂ', 'ಎಲ್.ಕೆ. ಕಂಬಾರ', 'ನೀ.ರೇ. ಹಿರೇಮಠ', 'ಕೆಮ್ಮೂರು ದೊಡ್ಡಣ್ಣ ಶೆಟ್ಟಿ'], correct: 'ಜಿ.ಪಿ. ರಾಜರತ್ನಂ', page: 27 },
       ],
       [
@@ -1070,7 +1070,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       [
         { prompt: 'ಪದ್ಯದಲ್ಲಿ ಒಂದರಿಂದ ಹತ್ತರವರೆಗೆ ಅಂಕಿಗಳು ಬಂದಿವೆ.', correct: 'ಸರಿ', page: 27 },
         { prompt: '"ಹತ್ತು" ಪದಕ್ಕೆ ಪ್ರಾಸ ಪದ "ದಂಟು" ಆಗಿದೆ.', correct: 'ತಪ್ಪು', page: 28 },
-        { prompt: 'ಪುಟ 29 ರಲ್ಲಿ ೧ ಮಾವಿನ ಹಣ್ಣು ಇದೆ.', correct: 'ಸರಿ', page: 29 },
+        { prompt: 'ಪಾಠದಲ್ಲಿ ೧ ಮಾವಿನ ಹಣ್ಣು ಇದೆ.', correct: 'ಸರಿ', page: 29 },
       ],
       [
         { prompt: 'ಊಟದ ಆಟ ಪದ್ಯದಲ್ಲಿ ಬರುವ ಆಹಾರ ಪದಾರ್ಥಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ.', hint: 'ಅನ್ನ, ಬೇಳೆ ಸಾರು, ದಂಟು ಪಲ್ಯ.', page: 27 },
@@ -1211,7 +1211,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'hoo-ex1',
         exerciseNumber: '1',
-        sectionTitle: 'ಅಭ್ಯಾಸ: ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ (ಪುಟ 33)',
+        sectionTitle: 'ಅಭ್ಯಾಸ: ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ',
         originalInstructions: 'ಪಾಠವನ್ನು ಓದಿ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆರಿಸಿ.',
         originalQuestion: 'ಅಜ್ಜಿ ಏಕೆ ಹೂದೋಟದಲ್ಲಿ ನಡೆದಾಡುತ್ತಾರೆ?',
         interactionType: 'multiple_choice',
@@ -1226,7 +1226,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'hoo-ex2',
         exerciseNumber: '2',
-        sectionTitle: 'ಅಭ್ಯಾಸ: ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ (ಪುಟ 33)',
+        sectionTitle: 'ಅಭ್ಯಾಸ: ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ',
         originalInstructions: 'ಸೂಕ್ತ ಪದ ಆರಿಸಿ ತುಂಬಿರಿ.',
         originalQuestion: 'ಚಿಕ್ಕಂದಿನಿಂದಲೇ ____ ಅಭ್ಯಾಸ ಬೆಳೆಸಿಕೊಳ್ಳಬೇಕು.',
         interactionType: 'fill_in_blanks',
@@ -1242,8 +1242,8 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'hoo-ex3',
         exerciseNumber: '3',
-        sectionTitle: 'ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ತುಂಬಿ (ಪುಟ 30)',
-        originalInstructions: 'ಪುಟ 30 ರಲ್ಲಿರುವ ಹಕ್ಕಿ, ಮೀನು ಮತ್ತು ಕುಂಬಳಕಾಯಿ ಹಾಗೂ ನಿಮ್ಮ ನೆಚ್ಚಿನ ಹೂವಿನ ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ತುಂಬಿ.',
+        sectionTitle: 'ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ತುಂಬಿ',
+        originalInstructions: 'ಪಾಠದಲ್ಲಿರುವ ಹಕ್ಕಿ, ಮೀನು ಮತ್ತು ಕುಂಬಳಕಾಯಿ ಹಾಗೂ ನಿಮ್ಮ ನೆಚ್ಚಿನ ಹೂವಿನ ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ತುಂಬಿ.',
         originalQuestion: 'ಸುಂದರ ಹೂವು ಅಥವಾ ಹಕ್ಕಿಯ ಚಿತ್ರ ಬಿಡಿಸಿ ಬಣ್ಣ ತುಂಬಿ!',
         interactionType: 'drawing',
         guideTemplate: 'free',
@@ -1257,7 +1257,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'hoo-ex4',
         exerciseNumber: '4',
-        sectionTitle: 'ಮೌಖಿಕ ಅಭ್ಯಾಸ: ವಾಕ್ಯ ಮತ್ತು ಹೂಗಳ ಹೆಸರು ಓದಿ (ಪುಟ 34–35)',
+        sectionTitle: 'ಮೌಖಿಕ ಅಭ್ಯಾಸ: ವಾಕ್ಯ ಮತ್ತು ಹೂಗಳ ಹೆಸರು ಓದಿ',
         originalInstructions: 'ಮೈಕ್ ಒತ್ತಿ ವಾಕ್ಯಗಳು ಮತ್ತು ೬ ಹೂವುಗಳ ಹೆಸರನ್ನು ಗಟ್ಟಿಯಾಗಿ ಹೇಳಿ.',
         originalQuestion: 'ಗಟ್ಟಿಯಾಗಿ ಓದಿ: "ದಿನಾಲೂ ಸ್ನಾನ, ಹಲವಾರು ಮನೆಗಳು, ಸುಮಾ ಜಾಣೆ"',
         interactionType: 'speaking',
@@ -1277,8 +1277,8 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
       {
         id: 'hoo-ex5',
         exerciseNumber: '5',
-        sectionTitle: 'ಚಿತ್ರ ಪದ ಅಭ್ಯಾಸ: ಹೂದೋಟದ ಆರು ಹೂವುಗಳು (ಪುಟ 35)',
-        originalInstructions: 'ಪುಟ 35 ರಲ್ಲಿರುವ ಗುಲಾಬಿ, ಚೆಂಡು ಹೂವು, ದಾಸವಾಳ, ಮಲ್ಲಿಗೆ, ಸೂರ್ಯಕಾಂತಿ, ಕನಕಾಂಬರ ಹೂವುಗಳನ್ನು ಗುರುತಿಸಿ.',
+        sectionTitle: 'ಚಿತ್ರ ಪದ ಅಭ್ಯಾಸ: ಹೂದೋಟದ ಆರು ಹೂವುಗಳು',
+        originalInstructions: 'ಪಾಠದಲ್ಲಿರುವ ಗುಲಾಬಿ, ಚೆಂಡು ಹೂವು, ದಾಸವಾಳ, ಮಲ್ಲಿಗೆ, ಸೂರ್ಯಕಾಂತಿ, ಕನಕಾಂಬರ ಹೂವುಗಳನ್ನು ಗುರುತಿಸಿ.',
         originalQuestion: 'ಸೂರ್ಯನ ಕಡೆಗೆ ಮುಖ ಮಾಡುವ ಹಳದಿ ಹೂವು ಯಾವುದು?',
         interactionType: 'picture_identification',
         visualKey: 'flower',
@@ -1317,19 +1317,19 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
         titleKn: 'ಹೂವುಗಳು ಮತ್ತು ಇತರ ಪದಗಳ ವಿಂಗಡಣೆ',
         gameType: 'drag_drop_classify',
         category: 'ವರ್ಗೀಕರಣ',
-        sectionLabel: 'ಪುಟ 35 ಆಟ',
+        sectionLabel: 'ಪದ ಆಟ',
         imageUrl: KAN_IMAGES.butterfliesMonkeys,
-        instructions: '"ಹೂವುಗಳ ಹೆಸರು" ಮತ್ತು "ಪುಟ 30 ರ ಚಿತ್ರಗಳು" ಗುಂಪುಗಳಿಗೆ ಹಾಕಿ!',
+        instructions: '"ಹೂವುಗಳ ಹೆಸರು" ಮತ್ತು "ಇತರೆ ಚಿತ್ರಗಳು" ಗುಂಪುಗಳಿಗೆ ಹಾಕಿ!',
         instructionsKn: 'ಸರಿಯಾದ ಗುಂಪಿಗೆ ವಿಂಗಡಿಸಿ ಆಡಿ!',
         sourcePages: [30, 35],
-        categories: ['ಹೂವುಗಳ ಹೆಸರು', 'ಪುಟ 30 ರ ಚಿತ್ರಗಳು'],
+        categories: ['ಹೂವುಗಳ ಹೆಸರು', 'ಇತರೆ ಚಿತ್ರಗಳು'],
         classifyItems: [
           { item: 'ಗುಲಾಬಿ', category: 'ಹೂವುಗಳ ಹೆಸರು', visualKey: 'flower' },
           { item: 'ದಾಸವಾಳ', category: 'ಹೂವುಗಳ ಹೆಸರು', visualKey: 'flower' },
           { item: 'ಸೂರ್ಯಕಾಂತಿ', category: 'ಹೂವುಗಳ ಹೆಸರು', visualKey: 'flower' },
-          { item: 'ಹಕ್ಕಿ', category: 'ಪುಟ 30 ರ ಚಿತ್ರಗಳು', visualKey: 'bird' },
-          { item: 'ಮೀನು', category: 'ಪುಟ 30 ರ ಚಿತ್ರಗಳು', visualKey: 'fish' },
-          { item: 'ಕುಂಬಳಕಾಯಿ', category: 'ಪುಟ 30 ರ ಚಿತ್ರಗಳು' },
+          { item: 'ಹಕ್ಕಿ', category: 'ಇತರೆ ಚಿತ್ರಗಳು', visualKey: 'bird' },
+          { item: 'ಮೀನು', category: 'ಇತರೆ ಚಿತ್ರಗಳು', visualKey: 'fish' },
+          { item: 'ಕುಂಬಳಕಾಯಿ', category: 'ಇತರೆ ಚಿತ್ರಗಳು' },
         ],
       },
       {
@@ -1375,7 +1375,7 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
             explanation: 'ಚಿಕ್ಕಂದಿನಿಂದಲೇ ಒಳ್ಳೆಯ ಅಭ್ಯಾಸ ಬೆಳೆಸಿಕೊಳ್ಳಬೇಕು.',
           },
           {
-            prompt: 'ಪುಟ 35 ರಲ್ಲಿರುವ ಆರು ಹೂಗಳಲ್ಲಿ ಸೇರಿರುವುದು ಯಾವುದು?',
+            prompt: 'ಪಾಠದಲ್ಲಿರುವ ಆರು ಹೂಗಳಲ್ಲಿ ಸೇರಿರುವುದು ಯಾವುದು?',
             options: ['ಕನಕಾಂಬರ', 'ಬೆಂಡೆಕಾಯಿ', 'ಕ್ಯಾರೆಟ್', 'ಮೀನು'],
             correctAnswer: 'ಕನಕಾಂಬರ',
             explanation: 'ಗುಲಾಬಿ, ಚೆಂಡು ಹೂವು, ದಾಸವಾಳ, ಮಲ್ಲಿಗೆ, ಸೂರ್ಯಕಾಂತಿ, ಕನಕಾಂಬರ.',
@@ -1401,8 +1401,8 @@ export const CLASS_1_KANNADA_PART_1A: CuratedKannadaBlueprint[] = [
         { prompt: 'ಅಜ್ಜಿ ಪ್ರತಿದಿನ ಎಲ್ಲಿ ನಡೆದಾಡುತ್ತಾರೆ?', options: ['ಹೂದೋಟದಲ್ಲಿ', 'ಶಾಲೆಯಲ್ಲಿ', 'ಕಾಡಿನಲ್ಲಿ', 'ಅಂಗಡಿಯಲ್ಲಿ'], correct: 'ಹೂದೋಟದಲ್ಲಿ', page: 31 },
         { prompt: 'ನಡೆಯುವುದು ದೇಹಕ್ಕೆ ಏನು ನೀಡುತ್ತದೆ?', options: ['ಒಳ್ಳೆಯ ವ್ಯಾಯಾಮ', 'ನಿದ್ದೆ', 'ಹಸಿವು ಮಾತ್ರ', 'ಭಯ'], correct: 'ಒಳ್ಳೆಯ ವ್ಯಾಯಾಮ', page: 31 },
         { prompt: '"ನಡೆಯುವುದು ದೇಹಕ್ಕೆ ಒಳ್ಳೆಯ ವ್ಯಾಯಾಮ" ಎಂದು ಯಾರು ಹೇಳಿದರು?', options: ['ಅಜ್ಜಿ', 'ಸುಮಾ', 'ಶಿಕ್ಷಕಿ', 'ವೈದ್ಯ'], correct: 'ಅಜ್ಜಿ', page: 31 },
-        { prompt: 'ಪುಟ 34 ರ ಓದುವ ವಾಕ್ಯದ ಪ್ರಕಾರ "ಜಾಣೆ" ಯಾರು?', options: ['ಸುಮಾ', 'ರಜನಿ', 'ವೀಣಾ', 'ಆಶಾ'], correct: 'ಸುಮಾ', page: 34 },
-        { prompt: 'ಪುಟ 30 ರಲ್ಲಿ ಬಣ್ಣ ತುಂಬಲು ಇರುವ ಜಲಚರ ಯಾವುದು?', options: ['ಮೀನು', 'ಕೋಳಿ', 'ಮೊಲ', 'ನಾಯಿ'], correct: 'ಮೀನು', page: 30 },
+        { prompt: 'ಪಾಠದ ವಾಕ್ಯದ ಪ್ರಕಾರ "ಜಾಣೆ" ಯಾರು?', options: ['ಸುಮಾ', 'ರಜನಿ', 'ವೀಣಾ', 'ಆಶಾ'], correct: 'ಸುಮಾ', page: 34 },
+        { prompt: 'ಪಾಠದಲ್ಲಿ ಬಣ್ಣ ತುಂಬಲು ಇರುವ ಜಲಚರ ಯಾವುದು?', options: ['ಮೀನು', 'ಕೋಳಿ', 'ಮೊಲ', 'ನಾಯಿ'], correct: 'ಮೀನು', page: 30 },
       ],
       [
         { prompt: 'ವ್ಯಾಯಾಮವು ನಮ್ಮ ____ ಅಗತ್ಯ.', correct: 'ಆರೋಗ್ಯಕ್ಕೆ', accepted: ['ಆರೋಗ್ಯಕ್ಕೆ', 'ಆರೋಗ್ಯ'], page: 31 },

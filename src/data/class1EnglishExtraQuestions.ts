@@ -1881,7 +1881,7 @@ export const ENGLISH_SCENE_EXTRA_QUESTIONS: Record<string, SceneQuestion[]> = {
   'food-scene-2': [
     enMcq(
       'food-s2-q3',
-      'What do we make from milk according to the "Let us read" passage?',
+      'What do we make from milk?',
       'ಪಾಠದ ಪ್ರಕಾರ ನಾವು ಹಾಲಿನಿಂದ ಏನನ್ನು ತಯಾರಿಸುತ್ತೇವೆ?',
       ['Curds and butter', 'Toys and books', 'Paper boats', 'Caps'],
       'Curds and butter',

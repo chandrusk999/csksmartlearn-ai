@@ -29,7 +29,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '75',
     imageUrl: FARM_IMAGES.grandpaFarm,
     imageAlt: 'Grandpa on a sunny farm with animals',
-    imageCaption: 'Page 75 · A Farm',
+    imageCaption: 'A Farm',
     options: ['Grandpa', 'Doctor', 'Pilot', 'King'],
   },
   {
@@ -65,7 +65,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'farm-ut20-e-04',
     questionNumber: 4,
-    questionText: 'Which bird is in the page 76 Farm Help Box?',
+    questionText: 'Look at the picture. Which bird is seen near the farm?',
     questionType: 'picture_mcq',
     marks: 1,
     difficulty: 'easy',
@@ -77,7 +77,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '76',
     imageUrl: FARM_IMAGES.farmPond,
     imageAlt: 'Animals and birds on Grandpa farm',
-    imageCaption: 'Page 76 · Farm Help Box',
+    imageCaption: 'Farm Animals and Birds',
     options: ['Sparrow', 'Lion', 'Tiger', 'Elephant'],
   },
   {
@@ -140,7 +140,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '80',
     imageUrl: FARM_IMAGES.natureBirds,
     imageAlt: 'Colourful birds near trees',
-    imageCaption: 'Page 80 · Birds',
+    imageCaption: 'Birds',
     options: ['Black', 'Green', 'Red', 'Pink'],
   },
   {
@@ -242,7 +242,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'farm-ut20-e-15',
     questionNumber: 15,
-    questionText: 'Write any two farm animals from the Help Box (p. 76).',
+    questionText: 'Look at the picture. Write the names of any two farm animals you can see.',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'easy',
@@ -252,6 +252,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Farm Animals',
     sceneId: 'farm-s2',
     textbookPage: '76',
+    imageUrl: FARM_IMAGES.grandpaFarm,
+    imageAlt: 'Farm animals with Grandpa on the farm',
+    imageCaption: 'Grandpa’s Farm',
   },
   {
     id: 'farm-ut20-e-16',

@@ -1,4 +1,13 @@
 import { FWP_IMAGES } from './funWithPicturesClassroomData';
+import imgFwpFruitChaat from '../assets/images/fwp_fruit_chaat_circle_1798473551303.jpg';
+import imgFwpStall from '../assets/images/fwp_stall_positions_p90_1798473551185.jpg';
+import imgFwpFatherOrange from '../assets/images/fwp_father_buying_orange_1798520418690.jpg';
+import imgFwpPeas from '../assets/images/fwp_vocab_peas_1798685836971.jpg';
+import imgFwpMarigolds from '../assets/images/fwp_s7_single_marigolds.jpg';
+import imgFwpPotatoes from '../assets/images/fwp_s7_single_potatoes.jpg';
+import imgFwpTomatoes from '../assets/images/fwp_s7_single_tomatoes.jpg';
+import imgFwpCabbage from '../assets/images/fwp_s7_single_cabbage.jpg';
+import imgFwpVegBaskets from '../assets/images/fwp_veg_baskets_grid_1798520417316.jpg';
 import type { UT20Difficulty, UT20Paper, UT20Question } from './twoLittleHandsUnitTest20Data';
 
 export const FWP_UT20_LESSON_META = {
@@ -17,7 +26,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-e-01',
     questionNumber: 1,
-    questionText: 'Which of these is a RED fruit shown on page 84?',
+    questionText: 'Look at the picture. Which of these is a RED fruit?',
     questionType: 'picture_mcq',
     marks: 1,
     difficulty: 'easy',
@@ -29,7 +38,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '84',
     imageUrl: FWP_IMAGES.funWithPictures,
     imageAlt: 'Fruits and vegetables basket picture',
-    imageCaption: 'Page 84 · Fun with Pictures',
+    imageCaption: 'Fun with Pictures',
     options: ['Apple', 'Banana', 'Cauliflower', 'Brinjal'],
   },
   {
@@ -62,7 +71,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '86',
     imageUrl: FWP_IMAGES.fruitMarket,
     imageAlt: 'Colourful fruit stall with mangoes and apples',
-    imageCaption: 'Page 86 · Fruits for All',
+    imageCaption: 'Fruits for All',
     options: ['Five', 'Two', 'Three', 'Six'],
   },
   {
@@ -158,7 +167,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-e-10',
     questionNumber: 10,
-    questionText: 'What colour goes with "brinjal" on page 94?',
+    questionText: 'What colour goes with "brinjal"?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -173,7 +182,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-e-11',
     questionNumber: 11,
-    questionText: 'Complete: "Is this a cabbage? _____, it is."',
+    questionText: 'Look at the picture. Complete: "Is this a cabbage? _____, it is."',
     questionType: 'fill_blank',
     marks: 1,
     difficulty: 'easy',
@@ -183,6 +192,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Yes / No Questions',
     sceneId: 'fwp-s7',
     textbookPage: '97',
+    imageUrl: imgFwpCabbage,
+    imageAlt: 'One fresh green cabbage',
+    imageCaption: 'Is this a cabbage?',
     options: ['Yes', 'No', 'They', 'Are'],
   },
   {
@@ -200,7 +212,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '97',
     imageUrl: FWP_IMAGES.healthyFood,
     imageAlt: 'Healthy fresh fruits and vegetables',
-    imageCaption: 'Page 97 · Healthy Pledge',
+    imageCaption: 'Healthy Habits',
     options: ['True', 'False'],
   },
   {
@@ -224,7 +236,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-e-14',
     questionNumber: 14,
-    questionText: 'Match each vegetable with its colour from page 94.',
+    questionText: 'Match each vegetable with its colour.',
     questionType: 'match_two',
     marks: 2,
     difficulty: 'easy',
@@ -256,7 +268,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-e-16',
     questionNumber: 16,
-    questionText: 'Write the two small words to circle in the poem on page 87.',
+    questionText: 'Write any two small sight words used in the poem "Fruits for All" (e.g., for, on).',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'easy',
@@ -289,7 +301,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-a-02',
     questionNumber: 2,
-    questionText: 'Which dish do children prepare with their teacher on page 87?',
+    questionText: 'Look at the picture. Which dish do children prepare with their teacher?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -299,6 +311,9 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Sharing Circle',
     sceneId: 'fwp-s3',
     textbookPage: '87',
+    imageUrl: imgFwpFruitChaat,
+    imageAlt: 'Children preparing fruit chaat together with their teacher',
+    imageCaption: 'Fruit Chaat Activity',
     options: ['Fruit chaat', 'Pizza', 'Noodles', 'Cake'],
   },
   {
@@ -359,12 +374,15 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Positions',
     sceneId: 'fwp-s4',
     textbookPage: '90',
+    imageUrl: imgFwpStall,
+    imageAlt: 'Fruit stall showing watermelon, apples, oranges, and pineapples',
+    imageCaption: 'At the Fruit Stall',
     options: ['Oranges', 'Pineapples', 'Carrots', 'Onions'],
   },
   {
     id: 'fwp-ut20-a-07',
     questionNumber: 7,
-    questionText: 'In the page 93 picture story, who took the child to the market?',
+    questionText: 'Look at the picture. In the market story, who took the child to the market?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -374,12 +392,15 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Story',
     sceneId: 'fwp-s5',
     textbookPage: '93',
+    imageUrl: imgFwpFatherOrange,
+    imageAlt: 'Father buying an orange for the child at the market',
+    imageCaption: 'Visit to the Market',
     options: ['Father', 'Uncle', 'Doctor', 'Pilot'],
   },
   {
     id: 'fwp-ut20-a-08',
     questionNumber: 8,
-    questionText: 'Choose the matching colour from page 94: ______ potato.',
+    questionText: 'Choose the matching colour word: ______ potato.',
     questionType: 'fill_blank',
     marks: 1,
     difficulty: 'average',
@@ -394,7 +415,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-a-09',
     questionNumber: 9,
-    questionText: 'Are these roses? (shows marigolds) No, they are not. These are ______.',
+    questionText: 'Look at the picture. Are these roses? No, they are not. These are ______.',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -404,12 +425,15 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Yes / No Questions',
     sceneId: 'fwp-s7',
     textbookPage: '96',
+    imageUrl: imgFwpMarigolds,
+    imageAlt: 'Bright orange marigold flowers',
+    imageCaption: 'Are these roses?',
     options: ['marigolds', 'jasmine', 'tomatoes', 'oranges'],
   },
   {
     id: 'fwp-ut20-a-10',
     questionNumber: 10,
-    questionText: 'Are these pumpkins? (shows potatoes) No, they are not. These are ______.',
+    questionText: 'Look at the picture. Are these pumpkins? No, they are not. These are ______.',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -419,6 +443,9 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Yes / No Questions',
     sceneId: 'fwp-s7',
     textbookPage: '97',
+    imageUrl: imgFwpPotatoes,
+    imageAlt: 'Fresh brown potatoes',
+    imageCaption: 'Are these pumpkins?',
     options: ['potatoes', 'onions', 'carrots', 'apples'],
   },
   {
@@ -442,7 +469,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-a-12',
     questionNumber: 12,
-    questionText: 'Write the two vegetables bought for dinner in the page 93 story.',
+    questionText: 'Write the two vegetables bought for dinner in the market picture story.',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'average',
@@ -452,11 +479,14 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Story',
     sceneId: 'fwp-s5',
     textbookPage: '93',
+    imageUrl: imgFwpVegBaskets,
+    imageAlt: 'Baskets of vegetables including potatoes and onions',
+    imageCaption: 'Vegetables for Dinner',
   },
   {
     id: 'fwp-ut20-a-13',
     questionNumber: 13,
-    questionText: 'Match the food with its colour phrase from page 94.',
+    questionText: 'Match the food with its colour.',
     questionType: 'match_two',
     marks: 2,
     difficulty: 'average',
@@ -536,7 +566,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-d-03',
     questionNumber: 3,
-    questionText: 'Which fruit on page 92 is big, green, and spiky on the outside?',
+    questionText: 'Which fruit is big, green, and spiky on the outside?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'difficult',
@@ -551,7 +581,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-d-04',
     questionNumber: 4,
-    questionText: 'Which vegetable grows inside a green pod on page 92?',
+    questionText: 'Look at the picture. Which vegetable grows inside a green pod?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'difficult',
@@ -561,6 +591,9 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Read Aloud',
     sceneId: 'fwp-s5',
     textbookPage: '92',
+    imageUrl: imgFwpPeas,
+    imageAlt: 'Green peas inside a pod',
+    imageCaption: 'Identify the Vegetable',
     options: ['Peas', 'Onion', 'Potato', 'Mango'],
   },
   {
@@ -596,7 +629,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-d-07',
     questionNumber: 7,
-    questionText: 'In the picture story (p. 93), which fruit did the father buy for the child?',
+    questionText: 'Look at the picture. In the market story, which fruit did the father buy for the child?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'difficult',
@@ -606,12 +639,15 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Story',
     sceneId: 'fwp-s5',
     textbookPage: '93',
+    imageUrl: imgFwpFatherOrange,
+    imageAlt: 'Father buying an orange for the child',
+    imageCaption: 'Visit to the Market',
     options: ['an orange', 'a mango', 'a banana', 'a grape'],
   },
   {
     id: 'fwp-ut20-d-08',
     questionNumber: 8,
-    questionText: 'Which word is in the page 90 Sight Words box?',
+    questionText: 'Which of these is a position word (sight word) from the fruit stall lesson?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'difficult',
@@ -626,7 +662,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-d-09',
     questionNumber: 9,
-    questionText: 'Complete: Are these potatoes? (shows tomatoes) _____, they are not. These are _____.',
+    questionText: 'Look at the picture. Complete: Are these potatoes? _____, they are not. These are _____.',
     questionType: 'two_blanks',
     marks: 2,
     difficulty: 'difficult',
@@ -636,11 +672,14 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Yes / No Questions',
     sceneId: 'fwp-s7',
     textbookPage: '96',
+    imageUrl: imgFwpTomatoes,
+    imageAlt: 'Fresh red tomatoes',
+    imageCaption: 'Are these potatoes?',
   },
   {
     id: 'fwp-ut20-d-10',
     questionNumber: 10,
-    questionText: 'Complete the p. 93 sentence: Today, my _____ took me to the _____.',
+    questionText: 'Complete the sentence from the market story: Today, my _____ took me to the _____.',
     questionType: 'two_blanks',
     marks: 2,
     difficulty: 'difficult',
@@ -686,7 +725,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-d-13',
     questionNumber: 13,
-    questionText: 'Write the two healthy lines from the bottom of page 97.',
+    questionText: 'Write two simple healthy-eating sentences about vegetables.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',
@@ -700,7 +739,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'fwp-ut20-d-14',
     questionNumber: 14,
-    questionText: 'Write two simple sentences using colour + food words from page 94.',
+    questionText: 'Write two simple sentences using a colour word and a fruit/vegetable name (e.g., yellow mango, purple brinjal).',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',

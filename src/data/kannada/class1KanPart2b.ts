@@ -142,7 +142,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'mol-ex1',
         exerciseNumber: '1',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ (ಪುಟ 56)',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ',
         originalInstructions: 'ಪದ್ಯದ ಆಧಾರದ ಮೇಲೆ ಪ್ರಶ್ನೆಗಳಿಗೆ ಸರಿಯಾದ ಉತ್ತರ ಆರಿಸಿ.',
         originalQuestion: 'ಮೊಲದ ಬಾಲ ಮತ್ತು ಕಿವಿ ಹೇಗಿವೆ?',
         interactionType: 'multiple_choice',
@@ -158,8 +158,8 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'mol-ex2',
         exerciseNumber: '2',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಹೊಂದಿಸಿ ಬರೆಯಿರಿ (ಪುಟ 57)',
-        originalInstructions: 'ಪುಟ 57 ರಲ್ಲಿ ಕೊಟ್ಟಿರುವ ನಾಲ್ಕು ಜೋಡಿಗಳನ್ನು ಸರಿಯಾಗಿ ಹೊಂದಿಸಿ.',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಹೊಂದಿಸಿ ಬರೆಯಿರಿ',
+        originalInstructions: 'ಪಾಠದಲ್ಲಿ ಕೊಟ್ಟಿರುವ ನಾಲ್ಕು ಜೋಡಿಗಳನ್ನು ಸರಿಯಾಗಿ ಹೊಂದಿಸಿ.',
         originalQuestion: 'ಪದ್ಯದ ಸಾಲುಗಳು ಮತ್ತು ಜೋಡಿಗಳನ್ನು ಹೊಂದಿಸಿ.',
         interactionType: 'matching',
         imageUrl: KAN_IMAGES.molaSigadi,
@@ -169,7 +169,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
           { left: 'ಗಿಡದ ಚಿಗುರು', right: 'ಸೊಗಸಿನೂಟ' },
           { left: 'ಗಿಡ್ಡ ಬಾಲ', right: 'ದೊಡ್ಡ ಕಿವಿಯು', visualKey: 'ears' },
         ],
-        explanation: 'ಪುಟ 57 ರ ಎಲ್ಲಾ ೪ ಜೋಡಿಗಳನ್ನು ಸರಿಯಾಗಿ ಹೊಂದಿಸಿದಿರಿ!',
+        explanation: 'ಪಾಠದ ಎಲ್ಲಾ ೪ ಜೋಡಿಗಳನ್ನು ಸರಿಯಾಗಿ ಹೊಂದಿಸಿದಿರಿ!',
         explanationKn: 'ಅತ್ಯುತ್ತಮ!',
         sourcePage: 57,
         needsTeacherReview: false,
@@ -178,13 +178,13 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'mol-ex3',
         exerciseNumber: '3',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಮೊಲದ ಭಾಗಗಳನ್ನು ಹೆಸರಿಸಿ (ಪುಟ 57)',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಮೊಲದ ಭಾಗಗಳನ್ನು ಹೆಸರಿಸಿ',
         originalInstructions: 'ಮೊಲದ ಚಿತ್ರದಲ್ಲಿ ಕಾಣುವ ೩ ಪ್ರಮುಖ ಭಾಗಗಳನ್ನು ಗುರುತಿಸಿ.',
         originalQuestion: 'ಮೊಲದ ಚಿತ್ರದ ಅಂಗಗಳು ಯಾವುವು?',
         interactionType: 'multiple_choice',
         options: ['ಮೊಲ, ಕಿವಿ, ಬಾಲ', 'ಕೊಕ್ಕು, ರೆಕ್ಕೆ, ಕಾಲು', 'ದಂತ, ಸೊಂಡಿಲು, ಬಾಲ', 'ಮೀನು, ಈಜುರೆಕ್ಕೆ, ಬಾಲ'],
         correctAnswer: 'ಮೊಲ, ಕಿವಿ, ಬಾಲ',
-        explanation: 'ಪುಟ 57 ರ ಅಭ್ಯಾಸದಲ್ಲಿರುವ ಹೆಸರುಗಳು: ಮೊಲ, ಕಿವಿ, ಬಾಲ!',
+        explanation: 'ಅಭ್ಯಾಸದ ಲ್ಲಿರುವ ಹೆಸರುಗಳು: ಮೊಲ, ಕಿವಿ, ಬಾಲ!',
         explanationKn: 'ಸರಿ ಉತ್ತರ: ಮೊಲ, ಕಿವಿ, ಬಾಲ.',
         sourcePage: 57,
         needsTeacherReview: false,
@@ -227,9 +227,9 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'mol-ex6',
         exerciseNumber: '6',
-        sectionTitle: 'ಪಾಠಪೂರ್ವ ಚಿತ್ರಗಳು: ಸಾಕು ಪ್ರಾಣಿ ಮತ್ತು ಪಕ್ಷಿಗಳು (ಪುಟ 54)',
-        originalInstructions: 'ಪುಟ 54 ರಲ್ಲಿರುವ ೧೨ ಸಾಕು ಪ್ರಾಣಿ-ಪಕ್ಷಿಗಳನ್ನು ಗುರುತಿಸಿ (ಮೊಲ, ಹಸು, ಕುದುರೆ, ಪಾರಿವಾಳ, ಗಿಳಿ, ಕೋಳಿ, ಕುರಿ, ನಾಯಿ...).',
-        originalQuestion: 'ಪುಟ 54 ರ ಚಿತ್ರಗಳಲ್ಲಿ ಆಕಾಶದಲ್ಲಿ ಹಾರುವ ಪಕ್ಷಿಗಳು ಯಾವುವು?',
+        sectionTitle: 'ಪಾಠಪೂರ್ವ ಚಿತ್ರಗಳು: ಸಾಕು ಪ್ರಾಣಿ ಮತ್ತು ಪಕ್ಷಿಗಳು',
+        originalInstructions: 'ಪಾಠದಲ್ಲಿರುವ ೧೨ ಸಾಕು ಪ್ರಾಣಿ-ಪಕ್ಷಿಗಳನ್ನು ಗುರುತಿಸಿ (ಮೊಲ, ಹಸು, ಕುದುರೆ, ಪಾರಿವಾಳ, ಗಿಳಿ, ಕೋಳಿ, ಕುರಿ, ನಾಯಿ...).',
+        originalQuestion: 'ಚಿತ್ರಗಳಲ್ಲಿ ಆಕಾಶದಲ್ಲಿ ಹಾರುವ ಪಕ್ಷಿಗಳು ಯಾವುವು?',
         interactionType: 'picture_identification',
         visualKey: 'parrot',
         options: ['ಪಾರಿವಾಳ ಮತ್ತು ಗಿಳಿ', 'ಮೊಲ ಮತ್ತು ಹಸು', 'ಕುರಿ ಮತ್ತು ಮೇಕೆ', 'ಕುದುರೆ ಮತ್ತು ಕೋಣ'],
@@ -244,13 +244,13 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
     interactiveGames: [
       {
         id: 'mol-game-1',
-        title: 'ಪುಟ 54: ಸಾಕು ಪ್ರಾಣಿಗಳು vs ಪಕ್ಷಿಗಳು ವಿಂಗಡಣೆ',
-        titleKn: 'ಪುಟ 54: ಸಾಕು ಪ್ರಾಣಿಗಳು vs ಪಕ್ಷಿಗಳು ವಿಂಗಡಣೆ',
+        title: 'ಸಾಕು ಪ್ರಾಣಿಗಳು vs ಪಕ್ಷಿಗಳು ವಿಂಗಡಣೆ',
+        titleKn: 'ಸಾಕು ಪ್ರಾಣಿಗಳು vs ಪಕ್ಷಿಗಳು ವಿಂಗಡಣೆ',
         gameType: 'drag_drop_classify',
         category: 'ವರ್ಗೀಕರಣ',
-        sectionLabel: 'ಪುಟ 54 ಅಭ್ಯಾಸ',
+        sectionLabel: 'ಅಭ್ಯಾಸ',
         imageUrl: KAN_IMAGES.molaSigadi,
-        instructions: 'ಪುಟ 54 ರಲ್ಲಿರುವ ಚಿತ್ರಗಳನ್ನು "ಪ್ರಾಣಿಗಳು" ಮತ್ತು "ಪಕ್ಷಿಗಳು" ಗುಂಪಿಗೆ ಹಾಕಿ!',
+        instructions: 'ಪಾಠದಲ್ಲಿರುವ ಚಿತ್ರಗಳನ್ನು "ಪ್ರಾಣಿಗಳು" ಮತ್ತು "ಪಕ್ಷಿಗಳು" ಗುಂಪಿಗೆ ಹಾಕಿ!',
         instructionsKn: 'ಸರಿಯಾದ ಗುಂಪಿಗೆ ಹಾಕಿ ಆಡಿ!',
         sourcePages: [54],
         categories: ['ಪ್ರಾಣಿಗಳು', 'ಪಕ್ಷಿಗಳು'],
@@ -269,9 +269,9 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
         titleKn: 'ಮೊಲದ ಮರಿ ಪದ ಕಟ್ಟೋಣ (ಮೊಲ, ಕಿವಿ, ಬಾಲ)',
         gameType: 'jumbled_words',
         category: 'ಪದ ರಚನೆ',
-        sectionLabel: 'ಪುಟ 57 ಪದಗಳು',
+        sectionLabel: 'ಪದಗಳು',
         imageUrl: KAN_IMAGES.molaSigadi,
-        instructions: 'ಅಕ್ಷರ ಒತ್ತಿ ಪುಟ 57 ರ ಪದಗಳನ್ನು ರಚಿಸಿ!',
+        instructions: 'ಅಕ್ಷರ ಒತ್ತಿ ಪದಗಳನ್ನು ರಚಿಸಿ!',
         instructionsKn: 'ಸರಿಯಾದ ಅಕ್ಷರಗಳನ್ನು ಆರಿಸಿ ಪದ ಮಾಡಿ!',
         sourcePages: [55, 57],
         wordItems: [
@@ -283,11 +283,11 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       },
       {
         id: 'mol-game-3',
-        title: 'ಪುಟ 57 ರ ಪದ್ಯ ಸಾಲುಗಳ ಜೋಡಣೆ ಆಟ',
-        titleKn: 'ಪುಟ 57 ರ ಪದ್ಯ ಸಾಲುಗಳ ಜೋಡಣೆ ಆಟ',
+        title: 'ಪದ್ಯ ಸಾಲುಗಳ ಜೋಡಣೆ ಆಟ',
+        titleKn: 'ಪದ್ಯ ಸಾಲುಗಳ ಜೋಡಣೆ ಆಟ',
         gameType: 'matching_challenge',
         category: 'ಪದ್ಯದ ಜೋಡಣೆ',
-        sectionLabel: 'ಪುಟ 57 ಅಭ್ಯಾಸ',
+        sectionLabel: 'ಅಭ್ಯಾಸ',
         imageUrl: KAN_IMAGES.molaSigadi,
         instructions: 'ಪದ್ಯದ ಅರ್ಧ ಸಾಲುಗಳನ್ನು ಪೂರ್ಣ ಸಾಲುಗಳೊಂದಿಗೆ ಜೋಡಿಸಿ!',
         instructionsKn: 'ಸರಿಯಾದ ಜೋಡಿ ಆರಿಸಿ ಆಡಿ!',
@@ -317,7 +317,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
         { prompt: 'ಮಗು ಮೊಲದ ಮರಿಯನ್ನು ಹೇಗೆ ನೆಗೆದು ಬರಲು ಕರೆಯುತ್ತದೆ?', options: ['ಚುಪುಕೆ ಚುಪುಕೆ ನೆಗೆದು ಬಾರೆ', 'ಜೋರಾಗಿ ಕೂಗಿ ಬಾರೆ', 'ನಿಧಾನವಾಗಿ ತೆವಳಿ ಬಾರೆ', 'ಓಡಿ ಮಲಗು'], correct: 'ಚುಪುಕೆ ಚುಪುಕೆ ನೆಗೆದು ಬಾರೆ', page: 55 },
         { prompt: 'ಮೊಲದ ಮರಿಗೆ ನಿತ್ಯ ಸೊಗಸಿನೂಟ ಯಾವುದು?', options: ['ಗಿಡದ ಚಿಗುರು', 'ಸಿಹಿ ಹಣ್ಣು', 'ರಾಗಿ ಕಾಳು', 'ಹಾಲು'], correct: 'ಗಿಡದ ಚಿಗುರು', page: 55 },
         { prompt: 'ಮೊಲದ ಬಾಲ ಮತ್ತು ಕಿವಿಗಳು ಹೇಗಿವೆ?', options: ['ಗಿಡ್ಡ ಬಾಲ, ದೊಡ್ಡ ಕಿವಿ', 'ದೊಡ್ಡ ಬಾಲ, ಗಿಡ್ಡ ಕಿವಿ', 'ಉದ್ದ ಬಾಲ, ಸಣ್ಣ ಕಿವಿ', 'ಕಿವಿಯೇ ಇಲ್ಲ'], correct: 'ಗಿಡ್ಡ ಬಾಲ, ದೊಡ್ಡ ಕಿವಿ', page: 56 },
-        { prompt: 'ಪುಟ 54 ರಲ್ಲಿರುವ ಪಕ್ಷಿ ಯಾವುದು?', options: ['ಪಾರಿವಾಳ ಮತ್ತು ಗಿಳಿ', 'ಹಸು ಮತ್ತು ಕೋಣ', 'ಕುದುರೆ ಮತ್ತು ಕುರಿ', 'ನಾಯಿ ಮತ್ತು ಮೇಕೆ'], correct: 'ಪಾರಿವಾಳ ಮತ್ತು ಗಿಳಿ', page: 54 },
+        { prompt: 'ಪಾಠದಲ್ಲಿರುವ ಪಕ್ಷಿ ಯಾವುದು?', options: ['ಪಾರಿವಾಳ ಮತ್ತು ಗಿಳಿ', 'ಹಸು ಮತ್ತು ಕೋಣ', 'ಕುದುರೆ ಮತ್ತು ಕುರಿ', 'ನಾಯಿ ಮತ್ತು ಮೇಕೆ'], correct: 'ಪಾರಿವಾಳ ಮತ್ತು ಗಿಳಿ', page: 54 },
         { prompt: '"ಮೊಲದ ಮರಿ" ಪದ್ಯದ ಕವಿ ಯಾರು?', options: ['ಕೆಮ್ಮೂರು ದೊಡ್ಡಣ್ಣ ಶೆಟ್ಟಿ', 'ವಿದ್ಯಾಸಾಗರ ಕುಕ್ಕುಂದಾ', 'ಎಲ್.ಕೆ. ಕಂಬಾರ', 'ಜಿ.ಪಿ. ರಾಜರತ್ನಂ'], correct: 'ಕೆಮ್ಮೂರು ದೊಡ್ಡಣ್ಣ ಶೆಟ್ಟಿ', page: 56 },
       ],
       [
@@ -332,7 +332,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
         { prompt: 'ಮಗು ಮೊಲಕ್ಕೆ ಮುದ್ದು ಮುದ್ದು ಮಾತು ಕಲಿಸಿ ಪ್ರೀತಿಯಿಂದ ಸಲಹುತ್ತೇನೆ ಎನ್ನುತ್ತದೆ.', correct: 'ಸರಿ', page: 56 },
       ],
       [
-        { prompt: 'ಪುಟ 54 ರ ಚಿತ್ರಗಳಲ್ಲಿ ಕಾಣುವ 4 ಸಾಕು ಪ್ರಾಣಿಗಳ ಹೆಸರು ಬರೆಯಿರಿ.', hint: 'ಮೊಲ, ಹಸು, ಕುದುರೆ, ಕುರಿ (ಅಥವಾ ನಾಯಿ, ಕೋಣ, ಮೇಕೆ, ಟಗರು).', page: 54 },
+        { prompt: 'ಪಾಠದ ಚಿತ್ರಗಳಲ್ಲಿ ಕಾಣುವ 4 ಸಾಕು ಪ್ರಾಣಿಗಳ ಹೆಸರು ಬರೆಯಿರಿ.', hint: 'ಮೊಲ, ಹಸು, ಕುದುರೆ, ಕುರಿ (ಅಥವಾ ನಾಯಿ, ಕೋಣ, ಮೇಕೆ, ಟಗರು).', page: 54 },
         { prompt: 'ಮೊಲದ ಮರಿ ಪದ್ಯದಲ್ಲಿ ಕವಿ ಮಗುವಿನ ಪ್ರೀತಿಯನ್ನು ಹೇಗೆ ತೋರಿಸಿದ್ದಾರೆ?', hint: 'ಆಡೊ ಕಂದಾ ಎಂದು ಕರೆದು, ಮುದ್ದು ಮಾತು ಕಲಿಸಿ ಪ್ರೀತಿಯಿಂದ ಸಲಹುವೆ ಎನ್ನುತ್ತದೆ.', page: 56 },
       ]
     ),
@@ -456,7 +456,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
         sourceExamples: ['ಅಣ್ಣ ಶಂಕರಪ್ಪ – ಚಿಕ್ಕಪ್ಪ ಮಹಾದೇವ', 'ಬನ್ನಿ ಚಿಕ್ಕಪ್ಪ, ಬನ್ನಿ', 'ನಮಸ್ಕಾರ'],
         sourcePage: 60,
         practiceQuestions: [
-          { id: 'sha-g1-q1', prompt: '"ಬನ್ನಿ ಚಿಕ್ಕಪ್ಪ, ಬನ್ನಿ" — ಈ ಮಾತನ್ನು ಯಾರು ಯಾರಿಗೆ ಹೇಳಿದರು?', options: ['ವೀಣಾ ಚಿಕ್ಕಪ್ಪ ಮಹಾದೇವರಿಗೆ ಹೇಳಿದಳು', 'ಮಹಾದೇವ ವೀಣಾಳಿಗೆ ಹೇಳಿದರು', 'ಶಂಕರಪ್ಪ ಗೆಳೆಯರಿಗೆ ಹೇಳಿದರು', 'ಚಿಕ್ಕಮ್ಮ ತಮ್ಮನಿಗೆ ಹೇಳಿದರು'], correctAnswer: 'ವೀಣಾ ಚಿಕ್ಕಪ್ಪ ಮಹಾದೇವರಿಗೆ ಹೇಳಿದಳು', explanation: 'ಪುಟ 60 ರ ಪ್ರಶ್ನೆ: ವೀಣಾ ಚಿಕ್ಕಪ್ಪನಿಗೆ ಹೇಳಿದಳು.' },
+          { id: 'sha-g1-q1', prompt: '"ಬನ್ನಿ ಚಿಕ್ಕಪ್ಪ, ಬನ್ನಿ" — ಈ ಮಾತನ್ನು ಯಾರು ಯಾರಿಗೆ ಹೇಳಿದರು?', options: ['ವೀಣಾ ಚಿಕ್ಕಪ್ಪ ಮಹಾದೇವರಿಗೆ ಹೇಳಿದಳು', 'ಮಹಾದೇವ ವೀಣಾಳಿಗೆ ಹೇಳಿದರು', 'ಶಂಕರಪ್ಪ ಗೆಳೆಯರಿಗೆ ಹೇಳಿದರು', 'ಚಿಕ್ಕಮ್ಮ ತಮ್ಮನಿಗೆ ಹೇಳಿದರು'], correctAnswer: 'ವೀಣಾ ಚಿಕ್ಕಪ್ಪ ಮಹಾದೇವರಿಗೆ ಹೇಳಿದಳು', explanation: 'ವೀಣಾ ಚಿಕ್ಕಪ್ಪನಿಗೆ ಹೇಳಿದಳು.' },
         ],
       },
     ],
@@ -464,8 +464,8 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'sha-ex1',
         exerciseNumber: '1',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ (ಪುಟ 59–60)',
-        originalInstructions: 'ಪುಟ 59–60 ರಲ್ಲಿರುವ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ',
+        originalInstructions: 'ಪಾಠದಲ್ಲಿರುವ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.',
         originalQuestion: 'ಚಿಕ್ಕಪ್ಪ ಮಹಾದೇವ ಬಂದಾಗ ವೀಣಾ ಏನು ಮಾಡಿದಳು?',
         interactionType: 'multiple_choice',
         imageUrl: KAN_IMAGES.politeNamaste,
@@ -480,7 +480,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'sha-ex2',
         exerciseNumber: '2',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಯಾರು ಯಾರಿಗೆ ಹೇಳಿದರು? (ಪುಟ 60)',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಯಾರು ಯಾರಿಗೆ ಹೇಳಿದರು?',
         originalInstructions: 'ಈ ಮಾತನ್ನು ಯಾರು ಯಾರಿಗೆ ಹೇಳಿದರು ಎಂಬುದನ್ನು ಬರೆಯಿರಿ/ಆರಿಸಿ.',
         originalQuestion: '"ಬನ್ನಿ ಚಿಕ್ಕಪ್ಪ ಬನ್ನಿ" — ಯಾರು ಯಾರಿಗೆ ಹೇಳಿದರು?',
         interactionType: 'multiple_choice',
@@ -495,7 +495,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'sha-ex3',
         exerciseNumber: '3',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ (ಪುಟ 61)',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ',
         originalInstructions: 'ಸೂಕ್ತ ಪದವನ್ನು ಆರಿಸಿ ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ.',
         originalQuestion: 'ಮಹಾದೇವ ಅಣ್ಣ ಶಂಕರಪ್ಪನವರನ್ನು ____ ಆಮಂತ್ರಿಸಿದರು.',
         interactionType: 'fill_in_blanks',
@@ -744,7 +744,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'kai-ex1',
         exerciseNumber: '1',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ (ಪುಟ 63)',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ',
         originalInstructions: 'ಪಾಠದ ಆಧಾರದ ಮೇಲೆ ಉತ್ತರ ಆರಿಸಿ.',
         originalQuestion: 'ಕೊಳಕು ಕೈಯಿಂದ ತಿಂದರೆ ಏನಾಗುತ್ತದೆ?',
         interactionType: 'multiple_choice',
@@ -760,8 +760,8 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'kai-ex2',
         exerciseNumber: '2',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ದಿನವೂ ತೊಳೆಯುವ ಅಂಗಗಳು (ಪುಟ 64)',
-        originalInstructions: 'ಪುಟ 64 ರ ಪಟ್ಟಿಯಲ್ಲಿ ನಾವು ದಿನವೂ ತೊಳೆಯುವ ಅಂಗಗಳನ್ನು ಆರಿಸಿ.',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ದಿನವೂ ತೊಳೆಯುವ ಅಂಗಗಳು',
+        originalInstructions: 'ಪಟ್ಟಿಯಲ್ಲಿ ನಾವು ದಿನವೂ ತೊಳೆಯುವ ಅಂಗಗಳನ್ನು ಆರಿಸಿ.',
         originalQuestion: 'ನಾವು ಪ್ರತಿದಿನ ತೊಳೆಯುವ ಅಂಗಗಳ ಜೋಡಿ ಯಾವುದು?',
         interactionType: 'multiple_choice',
         options: ['ಕೈ, ಕಾಲು, ಮುಖ, ಹಲ್ಲು', 'ಹೃದಯ, ಶ್ವಾಸಕೋಶ', 'ಜಠರ, ರಕ್ತನಾಳ', 'ಯಕೃತ್ತು, ಮೆದುಳು'],
@@ -775,8 +775,8 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'kai-ex3',
         exerciseNumber: '3',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ (ಪುಟ 65)',
-        originalInstructions: 'ಪುಟ 65 ರ ಬಿಟ್ಟ ಸ್ಥಳಗಳನ್ನು ಸರಿಯಾದ ಪದದಿಂದ ತುಂಬಿರಿ.',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ',
+        originalInstructions: 'ಬಿಟ್ಟ ಸ್ಥಳಗಳನ್ನು ಸರಿಯಾದ ಪದದಿಂದ ತುಂಬಿರಿ.',
         originalQuestion: 'ಹೊರಗಿನ ವಸ್ತುಗಳನ್ನು ಮುಟ್ಟಿದಾಗ ಕಣ್ಣಿಗೆ ಕಾಣದ ____ ಕೈಗೆ ಸೇರುತ್ತವೆ.',
         interactionType: 'fill_in_blanks',
         wordBank: ['ರೋಗಾಣುಗಳು', 'ಹೂವುಗಳು', 'ಮುತ್ತುಗಳು', 'ಪುಸ್ತಕಗಳು'],
@@ -807,13 +807,13 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
     interactiveGames: [
       {
         id: 'kai-game-1',
-        title: 'ಪುಟ 64: ದಿನವೂ ತೊಳೆಯುವ ಹೊರಗಿನ ಅಂಗ vs ಒಳಗಿನ ಅಂಗ',
-        titleKn: 'ಪುಟ 64: ದಿನವೂ ತೊಳೆಯುವ ಹೊರಗಿನ ಅಂಗ vs ಒಳಗಿನ ಅಂಗ',
+        title: 'ದಿನವೂ ತೊಳೆಯುವ ಹೊರಗಿನ ಅಂಗ vs ಒಳಗಿನ ಅಂಗ',
+        titleKn: 'ದಿನವೂ ತೊಳೆಯುವ ಹೊರಗಿನ ಅಂಗ vs ಒಳಗಿನ ಅಂಗ',
         gameType: 'drag_drop_classify',
         category: 'ದೇಹದ ಅರಿವು',
-        sectionLabel: 'ಪುಟ 64 ಅಭ್ಯಾಸ',
+        sectionLabel: 'ಅಭ್ಯಾಸ',
         imageUrl: KAN_IMAGES.washingHands,
-        instructions: 'ಪುಟ 64 ರಲ್ಲಿರುವ ಅಂಗಗಳನ್ನು "ದಿನವೂ ತೊಳೆಯುವ ಹೊರಗಿನ ಅಂಗ" ಅಥವಾ "ದೇಹದ ಒಳಗಿನ ಅಂಗ" ಬುಟ್ಟಿಗೆ ಹಾಕಿ!',
+        instructions: 'ಪಾಠದಲ್ಲಿರುವ ಅಂಗಗಳನ್ನು "ದಿನವೂ ತೊಳೆಯುವ ಹೊರಗಿನ ಅಂಗ" ಅಥವಾ "ದೇಹದ ಒಳಗಿನ ಅಂಗ" ಬುಟ್ಟಿಗೆ ಹಾಕಿ!',
         instructionsKn: 'ಸರಿಯಾದ ಗುಂಪಿಗೆ ಹಾಕಿ ಆಡಿ!',
         sourcePages: [64],
         categories: ['ತೊಳೆಯುವ ಹೊರಗಿನ ಅಂಗ', 'ಒಳಗಿನ ಅಂಗ'],
@@ -876,7 +876,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
         { prompt: 'ಶಾಲೆಯಿಂದ ಬಂದ ಉದಯ ಮತ್ತು ಆಶಾ ಎಲ್ಲಿಗೆ ಬಂದರು?', options: ['ಮನೆಗೆ', 'ಅಂಗಡಿಗೆ', 'ಕಾಡಿಗೆ', 'ಪೇಟೆಗೆ'], correct: 'ಮನೆಗೆ', page: 62 },
         { prompt: 'ಹೊರಗಿನ ವಸ್ತುಗಳನ್ನು ಮುಟ್ಟಿದಾಗ ಕಣ್ಣಿಗೆ ಕಾಣದ ಏನು ಕೈಗೆ ಸೇರುತ್ತವೆ?', options: ['ರೋಗಾಣುಗಳು', 'ಮೀನುಗಳು', 'ಬಣ್ಣಗಳು', 'ಹೂವುಗಳು'], correct: 'ರೋಗಾಣುಗಳು', page: 62 },
         { prompt: 'ಕೈಕಾಲು–ಮುಖ ತೊಳೆದ ನಂತರ ಆಶಾ ಮತ್ತು ಉದಯ ಏನು ಸೇವಿಸಿದರು?', options: ['ತಿಂಡಿ ಮತ್ತು ಹಾಲು', 'ಒಣ ಹುಲ್ಲು', 'ಸಿಗಡಿ ಮೀನು', 'ಉಪ್ಪು ನೀರು'], correct: 'ತಿಂಡಿ ಮತ್ತು ಹಾಲು', page: 63 },
-        { prompt: 'ಪುಟ 64 ರ ಪ್ರಕಾರ ನಾವು ದಿನವೂ ತೊಳೆಯುವ ಹೊರಗಿನ ಅಂಗ ಯಾವುದು?', options: ['ಕೈ, ಕಾಲು, ಬಾಯಿ, ಮುಖ', 'ಹೃದಯ', 'ಶ್ವಾಸಕೋಶ', 'ಜಠರ'], correct: 'ಕೈ, ಕಾಲು, ಬಾಯಿ, ಮುಖ', page: 64 },
+        { prompt: 'ಪಾಠದ ಪ್ರಕಾರ ನಾವು ದಿನವೂ ತೊಳೆಯುವ ಹೊರಗಿನ ಅಂಗ ಯಾವುದು?', options: ['ಕೈ, ಕಾಲು, ಬಾಯಿ, ಮುಖ', 'ಹೃದಯ', 'ಶ್ವಾಸಕೋಶ', 'ಜಠರ'], correct: 'ಕೈ, ಕಾಲು, ಬಾಯಿ, ಮುಖ', page: 64 },
         { prompt: 'ಕೊಳಕು ಕೈಯಿಂದ ತಿಂದರೆ ಏನಾಗುತ್ತದೆ?', options: ['ಆರೋಗ್ಯ ಕೆಡುತ್ತದೆ', 'ನಿದ್ದೆ ಬರುತ್ತದೆ', 'ಮಳೆ ಬರುತ್ತದೆ', 'ಹಾಡು ಬರುತ್ತದೆ'], correct: 'ಆರೋಗ್ಯ ಕೆಡುತ್ತದೆ', page: 62 },
       ],
       [
@@ -892,7 +892,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       ],
       [
         { prompt: 'ಹೊರಗಿನಿಂದ ಬಂದ ತಕ್ಷಣ ಏಕೆ ಕೈಕಾಲು ತೊಳೆಯಬೇಕು?', hint: 'ಹೊರಗಿನ ವಸ್ತು ಮುಟ್ಟಿದಾಗ ಕಣ್ಣಿಗೆ ಕಾಣದ ರೋಗಾಣುಗಳು ಸೇರುವುದರಿಂದ ಆರೋಗ್ಯ ಕಾಪಾಡಲು ಕೈ ತೊಳೆಯಬೇಕು.', page: 62 },
-        { prompt: 'ಪುಟ 64 ರಲ್ಲಿರುವ ದಿನವೂ ತೊಳೆಯುವ 5 ಹೊರಗಿನ ಅಂಗಗಳನ್ನು ಬರೆಯಿರಿ.', hint: 'ಕೈ, ಕಾಲು, ಮುಖ, ಬಾಯಿ, ಹಲ್ಲು (ಮತ್ತು ಕಣ್ಣು, ಮೂಗು, ಮೈ).', page: 64 },
+        { prompt: 'ಪಾಠದಲ್ಲಿರುವ ದಿನವೂ ತೊಳೆಯುವ 5 ಹೊರಗಿನ ಅಂಗಗಳನ್ನು ಬರೆಯಿರಿ.', hint: 'ಕೈ, ಕಾಲು, ಮುಖ, ಬಾಯಿ, ಹಲ್ಲು (ಮತ್ತು ಕಣ್ಣು, ಮೂಗು, ಮೈ).', page: 64 },
       ]
     ),
   },
@@ -1015,7 +1015,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
         sourceExamples: ['ಕಡಲು – ಸಮುದ್ರ', 'ಬೆಸ್ತ – ಮೀನು ಹಿಡಿಯುವವನು', 'ಮಗು – ನಗು', 'ಕಚ್ಚು – ಬಿಚ್ಚು'],
         sourcePage: 69,
         practiceQuestions: [
-          { id: 'sig-g1-q1', prompt: '"ಮಗು" ಪದಕ್ಕೆ ಸರಿಹೊಂದುವ ಪ್ರಾಸ ಪದ ಯಾವುದು?', options: ['ನಗು', 'ಮೀನು', 'ಹೇಳು', 'ಚಾಪೆ'], correctAnswer: 'ನಗು', explanation: 'ಮಗು – ನಗು (ಪುಟ 69).' },
+          { id: 'sig-g1-q1', prompt: '"ಮಗು" ಪದಕ್ಕೆ ಸರಿಹೊಂದುವ ಪ್ರಾಸ ಪದ ಯಾವುದು?', options: ['ನಗು', 'ಮೀನು', 'ಹೇಳು', 'ಚಾಪೆ'], correctAnswer: 'ನಗು', explanation: 'ಮಗು – ನಗು.' },
         ],
       },
     ],
@@ -1023,8 +1023,8 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'sig-ex1',
         exerciseNumber: '1',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಪದಗಳ ಅರ್ಥ ಹೊಂದಿಸಿ (ಪುಟ 68)',
-        originalInstructions: 'ಪುಟ 68 ರಲ್ಲಿರುವ ಪದಗಳನ್ನು ಅವುಗಳ ಸರಿಯಾದ ಅರ್ಥದೊಂದಿಗೆ ಜೋಡಿಸಿ.',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಪದಗಳ ಅರ್ಥ ಹೊಂದಿಸಿ',
+        originalInstructions: 'ಪಾಠದಲ್ಲಿರುವ ಪದಗಳನ್ನು ಅವುಗಳ ಸರಿಯಾದ ಅರ್ಥದೊಂದಿಗೆ ಜೋಡಿಸಿ.',
         originalQuestion: 'ಕಡಲು, ಬೆಸ್ತ, ಪೇಟೆ ಪದಗಳ ಅರ್ಥವನ್ನು ಹೊಂದಿಸಿ.',
         interactionType: 'matching',
         imageUrl: KAN_IMAGES.molaSigadi,
@@ -1034,7 +1034,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
           { left: 'ಪೇಟೆ', right: 'ಮಾರುವ ಜಾಗ', visualKey: 'basket' },
           { left: 'ಸಿಗಡಿ', right: 'ಒಂದು ಬಗೆಯ ಮೀನು', visualKey: 'fish' },
         ],
-        explanation: 'ಪುಟ 68 ರ ಎಲ್ಲಾ ಶಬ್ದಾರ್ಥಗಳನ್ನು ಸರಿಯಾಗಿ ಜೋಡಿಸಿದಿರಿ!',
+        explanation: 'ಪಾಠದ ಎಲ್ಲಾ ಶಬ್ದಾರ್ಥಗಳನ್ನು ಸರಿಯಾಗಿ ಜೋಡಿಸಿದಿರಿ!',
         explanationKn: 'ಭೇಷ್! ಬಹಳ ಚೆನ್ನಾಗಿದೆ.',
         sourcePage: 68,
         needsTeacherReview: false,
@@ -1043,8 +1043,8 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'sig-ex2',
         exerciseNumber: '2',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಪ್ರಾಸ ಪದಗಳನ್ನು ಹೊಂದಿಸಿ (ಪುಟ 69)',
-        originalInstructions: 'ಪುಟ 69 ರ ಪ್ರಾಸ ಪದಗಳನ್ನು ಜೋಡಿಸಿ.',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಪ್ರಾಸ ಪದಗಳನ್ನು ಹೊಂದಿಸಿ',
+        originalInstructions: 'ಪ್ರಾಸ ಪದಗಳನ್ನು ಜೋಡಿಸಿ.',
         originalQuestion: 'ಪ್ರಾಸ ಪದಗಳ ಸರಿಯಾದ ಜೋಡಿಗಳನ್ನು ಆರಿಸಿ.',
         interactionType: 'matching',
         matchPairs: [
@@ -1062,7 +1062,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'sig-ex3',
         exerciseNumber: '3',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ (ಪುಟ 68 & 70)',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ',
         originalInstructions: 'ಸೂಕ್ತ ಪದವನ್ನು ಆರಿಸಿ ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ.',
         originalQuestion: 'ಮಗುವು ಅಳು ನಿಲ್ಲಿಸಲು ಅಜ್ಜಿ ಅಡ್ಡವಿದ್ದ ____ ಮಡಚಿದಳು.',
         interactionType: 'fill_in_blanks',
@@ -1078,7 +1078,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'sig-ex4',
         exerciseNumber: '4',
-        sectionTitle: 'ಮೌಖಿಕ ಅಭ್ಯಾಸ: ಸರಪಳಿ ಕಥೆಯನ್ನು ಹಂತ-ಹಂತವಾಗಿ ಹೇಳಿ (ಪುಟ 69)',
+        sectionTitle: 'ಮೌಖಿಕ ಅಭ್ಯಾಸ: ಸರಪಳಿ ಕಥೆಯನ್ನು ಹಂತ-ಹಂತವಾಗಿ ಹೇಳಿ',
         originalInstructions: 'ಮೈಕ್ ಒತ್ತಿ ಕಥೆಯ ಸರಪಳಿಯನ್ನು ಗಟ್ಟಿಯಾಗಿ ಹೇಳಿ.',
         originalQuestion: 'ಹೇಳಿ: "ಅಜ್ಜಿ ಚಾಪೆ ಮಡಚಿದಳು, ಇರುವೆ ಹೋಯಿತು, ಮಗು ಅಳು ನಿಲ್ಲಿಸಿತು, ತಾಯಿ ಕರು ಬಿಚ್ಚಿದಳು, ಕರು ಹುಲ್ಲು ತಿಂದಿತು, ಸಿಗಡಿ ಒಣಗಿತು!"',
         interactionType: 'speaking',
@@ -1097,8 +1097,8 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       {
         id: 'sig-ex5',
         exerciseNumber: '5',
-        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಕಥೆಯ ಪ್ರಶ್ನೋತ್ತರ ಮತ್ತು ಸಂದೇಶ (ಪುಟ 70)',
-        originalInstructions: 'ಪುಟ 70 ರ ಅಭ್ಯಾಸದ ಪ್ರಶ್ನೆಗಳನ್ನು ಓದಿ ಸರಿಯಾದ ಉತ್ತರ ಆರಿಸಿ.',
+        sectionTitle: 'ಪಠ್ಯಪುಸ್ತಕ ಅಭ್ಯಾಸ: ಕಥೆಯ ಪ್ರಶ್ನೋತ್ತರ ಮತ್ತು ಸಂದೇಶ',
+        originalInstructions: 'ಅಭ್ಯಾಸದ ಪ್ರಶ್ನೆಗಳನ್ನು ಓದಿ ಸರಿಯಾದ ಉತ್ತರ ಆರಿಸಿ.',
         originalQuestion: 'ಸಿಗಡಿ ಯಾಕೆ ಒಣಗಲಿಲ್ಲ ಕಥೆಯ ಕೊನೆಯಲ್ಲಿ ಬಿಸಿಲು ಜಗುಲಿಯ ಮೇಲೆ ಬೀಳಲು ಕಾರಣವೇನು?',
         interactionType: 'multiple_choice',
         options: [
@@ -1108,7 +1108,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
           'ಬೆಸ್ತ ನಿದ್ದೆ ಮಾಡಿದನು',
         ],
         correctAnswer: 'ಕರು ಹಸಿರಾದ ಹುಲ್ಲನ್ನು ತಿಂದಿತು',
-        explanation: 'ಅಜ್ಜಿ ಚಾಪೆ ಮಡಚಿದಳು → ಇರುವೆ ಹೋಯಿತು → ಮಗು ನಕ್ಕಿತು → ಕರು ಹುಲ್ಲು ತಿಂದಿತು → ಬಿಸಿಲು ಬಿದ್ದು ಸಿಗಡಿ ಒಣಗಿತು (ಪುಟ 70).',
+        explanation: 'ಅಜ್ಜಿ ಚಾಪೆ ಮಡಚಿದಳು → ಇರುವೆ ಹೋಯಿತು → ಮಗು ನಕ್ಕಿತು → ಕರು ಹುಲ್ಲು ತಿಂದಿತು → ಬಿಸಿಲು ಬಿದ್ದು ಸಿಗಡಿ ಒಣಗಿತು.',
         explanationKn: 'ಸರಿ ಉತ್ತರ: ಕರು ಹುಲ್ಲು ತಿಂದಿತು!',
         sourcePage: 70,
         needsTeacherReview: false,
@@ -1188,7 +1188,7 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
         { prompt: 'ಕಡಲ ದಡದ ಗುಡಿಸಲಲ್ಲಿ ಅಜ್ಜಿ ಏನನ್ನು ಒಣಗಲು ಹಾಕಿದ್ದಳು?', options: ['ಸಿಗಡಿ ಮೀನು', 'ಮಾವಿನ ಕಾಯಿ', 'ಬಾಳೆಹಣ್ಣು', 'ಪುಸ್ತಕ'], correct: 'ಸಿಗಡಿ ಮೀನು', page: 66 },
         { prompt: 'ಸಿಗಡಿಗೆ ಬಿಸಿಲು ಬೀಳದಂತೆ ಯಾವುದು ಅಡ್ಡವಾಗಿ ನಿಂತಿತ್ತು?', options: ['ಹುಲ್ಲು', 'ಚಾಪೆ', 'ಕಾಗೆ', 'ದೋಣಿ'], correct: 'ಹುಲ್ಲು', page: 66 },
         { prompt: 'ಮಗುವು ಯಾಕೆ ಅಳುತ್ತಿತ್ತು?', options: ['ಇರುವೆ ಕಚ್ಚಿದ್ದರಿಂದ', 'ಕರು ಒದ್ದಿದ್ದರಿಂದ', 'ಬಿಸಿಲು ಬಂದಿದ್ದರಿಂದ', 'ಕಾಗೆ ಕೂಗಿದ್ದರಿಂದ'], correct: 'ಇರುವೆ ಕಚ್ಚಿದ್ದರಿಂದ', page: 67 },
-        { prompt: 'ಪುಟ 68 ರ ಪ್ರಕಾರ "ಬೆಸ್ತ" ಎಂದರೆ ಯಾರು?', options: ['ಮೀನು ಹಿಡಿಯುವವನು', 'ರೈತ', 'ವೈದ್ಯ', 'ಅಂಗಡಿಯವನು'], correct: 'ಮೀನು ಹಿಡಿಯುವವನು', page: 68 },
+        { prompt: 'ಪಾಠದ ಪ್ರಕಾರ "ಬೆಸ್ತ" ಎಂದರೆ ಯಾರು?', options: ['ಮೀನು ಹಿಡಿಯುವವನು', 'ರೈತ', 'ವೈದ್ಯ', 'ಅಂಗಡಿಯವನು'], correct: 'ಮೀನು ಹಿಡಿಯುವವನು', page: 68 },
         { prompt: '"ಸಿಗಡಿ ಯಾಕೆ ಒಣಗಲಿಲ್ಲ?" ಕಥೆಯ ಲೇಖಕರು ಯಾರು?', options: ['ಪಂಜೆ ಮಂಗೇಶರಾಯರು', 'ಎಲ್.ಕೆ. ಕಂಬಾರ', 'ನೀ.ರೇ. ಹಿರೇಮಠ', 'ವಿದ್ಯಾಸಾಗರ ಕುಕ್ಕುಂದಾ'], correct: 'ಪಂಜೆ ಮಂಗೇಶರಾಯರು', page: 67 },
       ],
       [
@@ -1200,11 +1200,11 @@ export const CLASS_1_KANNADA_PART_2B: CuratedKannadaBlueprint[] = [
       [
         { prompt: '"ಕಡಲು" ಎಂದರೆ "ಸಮುದ್ರ" ಎಂದು ಅರ್ಥ.', correct: 'ಸರಿ', page: 68 },
         { prompt: 'ಕರು ಹುಲ್ಲು ತಿಂದ ನಂತರ ಸಿಗಡಿ ಒಣಗಲಿಲ್ಲ.', correct: 'ತಪ್ಪು', page: 67 },
-        { prompt: 'ಪುಟ 69 ರಲ್ಲಿ "ಕೇಳು – ಹೇಳು" ಮತ್ತು "ಕಚ್ಚು – ಬಿಚ್ಚು" ಪ್ರಾಸ ಪದಗಳಿವೆ.', correct: 'ಸರಿ', page: 69 },
+        { prompt: 'ಪಾಠದಲ್ಲಿ "ಕೇಳು – ಹೇಳು" ಮತ್ತು "ಕಚ್ಚು – ಬಿಚ್ಚು" ಪ್ರಾಸ ಪದಗಳಿವೆ.', correct: 'ಸರಿ', page: 69 },
       ],
       [
         { prompt: 'ಸಿಗಡಿ ಒಣಗಲು ಅಜ್ಜಿ ಏನು ಮಾಡಿದಳು? ಕ್ರಮವಾಗಿ ಬರೆಯಿರಿ.', hint: 'ಅಜ್ಜಿ ಚಾಪೆ ಮಡಚಿದಳು, ಇರುವೆ ಹೋಯಿತು, ಮಗು ಅಳು ನಿಲ್ಲಿಸಿತು, ತಾಯಿ ಕರು ಬಿಚ್ಚಿದಳು, ಕರು ಹುಲ್ಲು ತಿಂದಿತು, ಸಿಗಡಿ ಒಣಗಿತು.', page: 67 },
-        { prompt: 'ಪುಟ 68 ರ ಶಬ್ದಾರ್ಥ ಬರೆಯಿರಿ: ಕಡಲು, ಬೆಸ್ತ, ಪೇಟೆ.', hint: 'ಕಡಲು = ಸಮುದ್ರ, ಬೆಸ್ತ = ಮೀನು ಹಿಡಿಯುವವನು, ಪೇಟೆ = ಮಾರುವ ಜಾಗ.', page: 68 },
+        { prompt: 'ಶಬ್ದಾರ್ಥ ಬರೆಯಿರಿ: ಕಡಲು, ಬೆಸ್ತ, ಪೇಟೆ.', hint: 'ಕಡಲು = ಸಮುದ್ರ, ಬೆಸ್ತ = ಮೀನು ಹಿಡಿಯುವವನು, ಪೇಟೆ = ಮಾರುವ ಜಾಗ.', page: 68 },
       ]
     ),
   },

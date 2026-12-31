@@ -2,6 +2,10 @@ import type {
   Class1QBQuestion,
   TLHSessionMeta,
 } from './twoLittleHandsQuestionBankData';
+import imgCapAlphabetMmZz from '../assets/images/cap_s5_mm_zz_words_1798359471787.jpg';
+import imgCapAnimalHomes from '../assets/images/cap_bb_animal_homes_1798309655822.jpg';
+import imgCapParkTree from '../assets/images/cap_park_tree_plane_clean_1798311011952.jpg';
+import imgCapButterflies from '../assets/images/c1_eng_butterflies_monkeys_1797429751696.jpg';
 
 export const CAP_LESSON_META = {
   classNumber: 1,
@@ -170,7 +174,9 @@ export const CAP_SELLER_BASE_QUESTIONS: Class1QBQuestion[] = [
     sessionTitle: 'Colour, Write & Aa–Zz Alphabet',
     category: 'one_mark',
     questionType: 'identify',
-    questionText: 'In the Aa–Zz strip (page 61), which word is shown for "Qq"?',
+    questionText: 'Look at the alphabet picture chart. Which word is shown for the letter "Qq"?',
+    imageUrl: imgCapAlphabetMmZz,
+    imageCaption: 'Alphabet picture chart (Mm–Zz)',
     options: ['Quill', 'Queen', 'Quilt', 'Queue'],
     correctAnswer: 'Quill',
     markingScheme: '1 mark for Quill.',
@@ -238,7 +244,9 @@ export const CAP_SELLER_BASE_QUESTIONS: Class1QBQuestion[] = [
     sessionTitle: 'Explore Nature & Animal Homes',
     category: 'one_mark',
     questionType: 'mcq',
-    questionText: 'Where does a bee live (page 74)?',
+    questionText: 'Look at the animal homes picture. Where does a bee live?',
+    imageUrl: imgCapAnimalHomes,
+    imageCaption: 'Animals and their homes',
     options: ['Beehive', 'Burrow', 'Web', 'Cave'],
     correctAnswer: 'Beehive',
     markingScheme: '1 mark for Beehive.',
@@ -267,7 +275,7 @@ export const CAP_SELLER_BASE_QUESTIONS: Class1QBQuestion[] = [
     sessionTitle: 'Talk About Caps & c/m/b Sounds',
     category: 'two_marks',
     questionType: 'two_words',
-    questionText: 'Write two words starting with /k/ (c) from page 57.',
+    questionText: 'Write any two words starting with the /k/ sound (letter "c").',
     correctAnswer: 'car, can (accept cat, cow, cap, coat)',
     markingScheme: '1 mark each.',
     marks: 2,
@@ -280,7 +288,9 @@ export const CAP_SELLER_BASE_QUESTIONS: Class1QBQuestion[] = [
     sessionTitle: 'Butterflies Poem & Say and Clap',
     category: 'two_marks',
     questionType: 'two_examples',
-    questionText: 'Write one thing you see on the tree and one thing in the sky (page 64).',
+    questionText: 'Look at the park picture. Write one thing you see on the tree and one thing in the sky.',
+    imageUrl: imgCapParkTree,
+    imageCaption: 'Park scene — tree and sky',
     correctAnswer: 'On the tree: monkey / bird / nest. In the sky: aeroplane / birds.',
     markingScheme: '1 mark each.',
     marks: 2,
@@ -319,7 +329,7 @@ export const CAP_SELLER_BASE_QUESTIONS: Class1QBQuestion[] = [
     sessionTitle: "'-at' Words, Actions & Mask",
     category: 'two_marks',
     questionType: 'two_words',
-    questionText: 'Make any two words by adding one letter before "at" (page 71).',
+    questionText: 'Make any two rhyming words by adding one letter before "at" (for example: b + at = bat).',
     correctAnswer: 'Bat, Cat (accept Mat, Fat, Rat, Hat)',
     markingScheme: '1 mark each.',
     marks: 2,
@@ -434,7 +444,9 @@ export const CAP_SELLER_BASE_QUESTIONS: Class1QBQuestion[] = [
   makeQ({
     id: 'cap-qb-1m-ex7', sceneId: 'cap-s6', sessionNumber: 6, sessionTitle: 'Butterflies Poem & Say and Clap',
     category: 'one_mark', questionType: 'mcq',
-    questionText: 'Which insect flutters up and down in the poem on page 63?',
+    questionText: 'Which colourful insect flutters up and down in the "Butterflies" poem?',
+    imageUrl: imgCapButterflies,
+    imageCaption: 'Butterflies fluttering in the garden',
     options: ['Butterflies', 'Ants', 'Snakes', 'Bees'],
     correctAnswer: 'Butterflies', marks: 1, textbookPage: '63',
   }),

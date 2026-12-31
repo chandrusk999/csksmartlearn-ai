@@ -1,4 +1,8 @@
 import { CAP_SELLER_IMAGES } from './universalBigBookImageMap';
+import imgCapHomes from '../assets/images/cap_bb_animal_homes_1798309655822.jpg';
+import imgCapPark from '../assets/images/cap_park_tree_plane_clean_1798311011952.jpg';
+import imgCapRatBox from '../assets/images/cap_bb_rat_in_box_1798310290103.jpg';
+import imgCapMasks from '../assets/images/cap_bb_hurray_masks_1798309656818.jpg';
 import type { UT20Difficulty, UT20Paper, UT20Question } from './twoLittleHandsUnitTest20Data';
 
 export const CAP_UT20_LESSON_META = {
@@ -29,7 +33,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '54',
     imageUrl: CAP_SELLER_IMAGES.carryingBasket,
     imageAlt: 'Cap-seller carrying a basket of colourful caps on his head',
-    imageCaption: 'Page 54 · The Cap-seller',
+    imageCaption: 'The Cap-seller',
     options: ['A basket of caps', 'A pot of milk', 'A box of toys', 'A bag of fruits'],
   },
   {
@@ -80,7 +84,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '55',
     imageUrl: CAP_SELLER_IMAGES.emptyBasket,
     imageAlt: 'Cap-seller surprised by the empty basket',
-    imageCaption: 'Page 55 · Empty basket',
+    imageCaption: 'Empty basket',
     options: ['It was empty', 'It had fish', 'It had apples', 'It was full'],
   },
   {
@@ -101,7 +105,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-e-06',
     questionNumber: 6,
-    questionText: 'In the poem "Butterflies" (page 63), what is the opposite of "up"?',
+    questionText: 'In the poem "Butterflies", what is the opposite of "up"?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -130,7 +134,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-e-08',
     questionNumber: 8,
-    questionText: 'Where did the little rat hide FIRST (page 68)?',
+    questionText: 'Look at the picture. Where did the little rat hide FIRST?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -142,7 +146,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '68',
     imageUrl: CAP_SELLER_IMAGES.ratHatCat,
     imageAlt: 'Little rat hiding in a hat near a cat',
-    imageCaption: 'Page 68 · Catch me if you can',
+    imageCaption: 'Catch me if you can',
     options: ['In a hat', 'In a pond', 'On a tree', 'In a cave'],
   },
   {
@@ -162,7 +166,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-e-10',
     questionNumber: 10,
-    questionText: 'Which word has the letter "p" in it (page 66)?',
+    questionText: 'Which word has the letter "p" in it?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -192,7 +196,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-e-12',
     questionNumber: 12,
-    questionText: 'Where does a spider live (page 74)?',
+    questionText: 'Where does a spider live?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -202,12 +206,15 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Animal Homes',
     sceneId: 'cap-s10',
     textbookPage: '74',
+    imageUrl: imgCapHomes,
+    imageAlt: 'Animals and their homes',
+    imageCaption: 'Animal Homes',
     options: ['Web', 'Burrow', 'Cave', 'Anthill'],
   },
   {
     id: 'cap-ut20-e-13',
     questionNumber: 13,
-    questionText: 'Match the animal with its home (page 74).',
+    questionText: 'Match the animal with its home.',
     questionType: 'match_two',
     marks: 2,
     difficulty: 'easy',
@@ -226,7 +233,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-e-14',
     questionNumber: 14,
-    questionText: 'Write two "-at" words from page 71.',
+    questionText: 'Write any two "-at" family words (e.g., cat, hat, mat, rat, bat).',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'easy',
@@ -242,7 +249,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-e-15',
     questionNumber: 15,
-    questionText: 'Write two words starting with "c" (/k/) from page 57.',
+    questionText: 'Write any two words starting with the letter "c" (/k/ sound).',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'easy',
@@ -275,18 +282,18 @@ const EASY_QUESTIONS: UT20Question[] = [
 
 // B. AVERAGE MODE – 20 MARKS (8 × 1 Mark + 6 × 2 Marks = 20 Marks)
 const AVERAGE_QUESTIONS: UT20Question[] = [
-  { id: 'cap-ut20-a-01', questionNumber: 1, questionText: 'How did the cap-seller feel at the end of the story (page 56)?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: 'Happy', acceptedAnswers: ['happy'], markingScheme: '1 mark for Happy.', lessonTopic: 'Cap-seller Story', sceneId: 'cap-s2', textbookPage: '56', options: ['Happy', 'Sad', 'Afraid', 'Sleepy'] },
+  { id: 'cap-ut20-a-01', questionNumber: 1, questionText: 'Look at the picture. How did the cap-seller feel at the end of the story?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: 'Happy', acceptedAnswers: ['happy'], markingScheme: '1 mark for Happy.', lessonTopic: 'Cap-seller Story', sceneId: 'cap-s2', textbookPage: '56', imageUrl: CAP_SELLER_IMAGES.happyWalking, imageAlt: 'Happy cap-seller walking with his basket of caps', imageCaption: 'Happy Ending', options: ['Happy', 'Sad', 'Afraid', 'Sleepy'] },
   { id: 'cap-ut20-a-02', questionNumber: 2, questionText: 'Odd one out (starting sound): mat, man, pan, mango.', questionType: 'odd_one_out', marks: 1, difficulty: 'average', correctAnswer: 'pan', acceptedAnswers: ['pan'], markingScheme: '1 mark for pan.', lessonTopic: 'First Sounds', sceneId: 'cap-s3', textbookPage: '57', options: ['mat', 'man', 'pan', 'mango'] },
-  { id: 'cap-ut20-a-03', questionNumber: 3, questionText: 'In the Aa–Zz strip (page 60), which word stands for "Ii"?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: 'Inkpot', acceptedAnswers: ['inkpot'], markingScheme: '1 mark for Inkpot.', lessonTopic: 'Aa–Zz Strip', sceneId: 'cap-s5', textbookPage: '60', options: ['Inkpot', 'Ice', 'Iron', 'Igloo'] },
-  { id: 'cap-ut20-a-04', questionNumber: 4, questionText: 'How many claps for "Butterflies, butterflies, up, up, up" (page 65)?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: '5', acceptedAnswers: ['5', 'five'], markingScheme: '1 mark for 5.', lessonTopic: 'Say and Clap', sceneId: 'cap-s6', textbookPage: '65', options: ['5', '3', '2', '6'] },
-  { id: 'cap-ut20-a-05', questionNumber: 5, questionText: 'Which word has the letter "p" in the middle (page 66)?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: 'apple', acceptedAnswers: ['apple'], markingScheme: '1 mark for apple.', lessonTopic: 'Find p', sceneId: 'cap-s7', textbookPage: '66', options: ['apple', 'top', 'put', 'fan'] },
-  { id: 'cap-ut20-a-06', questionNumber: 6, questionText: 'Which word starts with the same sound as "sand" (page 67)?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: 'socks', acceptedAnswers: ['socks'], markingScheme: '1 mark for socks.', lessonTopic: 'Initial Sounds', sceneId: 'cap-s7', textbookPage: '67', options: ['socks', 'hide', 'rat', 'dog'] },
-  { id: 'cap-ut20-a-07', questionNumber: 7, questionText: 'Why could the cat not catch the rat inside the box (page 70)?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: 'The lid did not open', acceptedAnswers: ['lid did not open', 'the lid did not open'], markingScheme: '1 mark.', lessonTopic: 'Catch Me If You Can', sceneId: 'cap-s8', textbookPage: '70', options: ['The lid did not open', 'The box broke', 'The rat flew', 'The cat slept'] },
+  { id: 'cap-ut20-a-03', questionNumber: 3, questionText: 'In the alphabet chart, which picture word stands for "Ii"?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: 'Inkpot', acceptedAnswers: ['inkpot'], markingScheme: '1 mark for Inkpot.', lessonTopic: 'Aa–Zz Strip', sceneId: 'cap-s5', textbookPage: '60', options: ['Inkpot', 'Ice', 'Iron', 'Igloo'] },
+  { id: 'cap-ut20-a-04', questionNumber: 4, questionText: 'How many words (claps) are in "Butterflies, butterflies, up, up, up"?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: '5', acceptedAnswers: ['5', 'five'], markingScheme: '1 mark for 5.', lessonTopic: 'Say and Clap', sceneId: 'cap-s6', textbookPage: '65', options: ['5', '3', '2', '6'] },
+  { id: 'cap-ut20-a-05', questionNumber: 5, questionText: 'Which word has the letter "p" in the middle?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: 'apple', acceptedAnswers: ['apple'], markingScheme: '1 mark for apple.', lessonTopic: 'Find p', sceneId: 'cap-s7', textbookPage: '66', options: ['apple', 'top', 'put', 'fan'] },
+  { id: 'cap-ut20-a-06', questionNumber: 6, questionText: 'Which word starts with the same sound as "sand"?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: 'socks', acceptedAnswers: ['socks'], markingScheme: '1 mark for socks.', lessonTopic: 'Initial Sounds', sceneId: 'cap-s7', textbookPage: '67', options: ['socks', 'hide', 'rat', 'dog'] },
+  { id: 'cap-ut20-a-07', questionNumber: 7, questionText: 'Look at the picture. Why could the cat not catch the rat inside the box?', questionType: 'mcq', marks: 1, difficulty: 'average', correctAnswer: 'The lid did not open', acceptedAnswers: ['lid did not open', 'the lid did not open'], markingScheme: '1 mark.', lessonTopic: 'Catch Me If You Can', sceneId: 'cap-s8', textbookPage: '70', imageUrl: imgCapRatBox, imageAlt: 'Rat safe inside a closed box with lid', imageCaption: 'Safe inside the box', options: ['The lid did not open', 'The box broke', 'The rat flew', 'The cat slept'] },
   { id: 'cap-ut20-a-08', questionNumber: 8, questionText: 'True or False: "open" and "close" are opposite actions.', questionType: 'true_false', marks: 1, difficulty: 'average', correctAnswer: 'True', acceptedAnswers: ['true'], markingScheme: '1 mark.', lessonTopic: 'Actions', sceneId: 'cap-s9', textbookPage: '72', options: ['True', 'False'] },
   {
     id: 'cap-ut20-a-09',
     questionNumber: 9,
-    questionText: 'Match each starting sound pair (page 67).',
+    questionText: 'Match each starting sound pair.',
     questionType: 'match_two',
     marks: 2,
     difficulty: 'average',
@@ -305,7 +312,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-a-10',
     questionNumber: 10,
-    questionText: 'Write two things you see on the tree or in the sky (page 64).',
+    questionText: 'Look at the picture. Write two things you see on the tree or in the sky.',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'average',
@@ -316,12 +323,15 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Talk',
     sceneId: 'cap-s6',
     textbookPage: '64',
+    imageUrl: imgCapPark,
+    imageAlt: 'Tree and sky scene with birds, monkeys, and aeroplane',
+    imageCaption: 'Look and Name',
     blankLabels: ['On tree', 'In sky'],
   },
   {
     id: 'cap-ut20-a-11',
     questionNumber: 11,
-    questionText: 'Split "monkey" and "basket" into two syllables (page 67).',
+    questionText: 'Split "monkey" and "basket" into two syllables.',
     questionType: 'two_blanks',
     marks: 2,
     difficulty: 'average',
@@ -337,7 +347,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-a-12',
     questionNumber: 12,
-    questionText: 'Write two words starting with "b" (/b/) from page 57.',
+    questionText: 'Write any two words starting with the letter "b" (/b/ sound).',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'average',
@@ -353,7 +363,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-a-13',
     questionNumber: 13,
-    questionText: 'Match the insect with its home (page 74).',
+    questionText: 'Match the insect with its home.',
     questionType: 'match_two',
     marks: 2,
     difficulty: 'average',
@@ -427,7 +437,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-d-07',
     questionNumber: 7,
-    questionText: 'Write two opposite word pairs from "Butterflies" (page 63).',
+    questionText: 'Write two opposite word pairs from the poem "Butterflies".',
     questionType: 'two_blanks',
     marks: 2,
     difficulty: 'difficult',
@@ -443,7 +453,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-d-08',
     questionNumber: 8,
-    questionText: 'Match the word to its first sound (page 67).',
+    questionText: 'Match the word to its first sound.',
     questionType: 'match_two',
     marks: 2,
     difficulty: 'difficult',
@@ -462,7 +472,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-d-09',
     questionNumber: 9,
-    questionText: 'Write the words for "F + at" and "R + at" (page 71).',
+    questionText: 'Write the words formed by joining "F + at" and "R + at".',
     questionType: 'two_blanks',
     marks: 2,
     difficulty: 'difficult',
@@ -478,7 +488,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'cap-ut20-d-10',
     questionNumber: 10,
-    questionText: 'Write the first two steps to make a cat mask safely (page 72).',
+    questionText: 'Write the first two steps to make a cat mask safely.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',
@@ -489,11 +499,14 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Mask Craft',
     sceneId: 'cap-s9',
     textbookPage: '72',
+    imageUrl: imgCapMasks,
+    imageAlt: 'Children wearing paper animal masks',
+    imageCaption: 'Paper Animal Masks',
   },
   {
     id: 'cap-ut20-d-11',
     questionNumber: 11,
-    questionText: 'Match the animal with its home (page 74).',
+    questionText: 'Match the animal with its home.',
     questionType: 'match_two',
     marks: 2,
     difficulty: 'difficult',

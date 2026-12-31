@@ -3,6 +3,8 @@ import imgPtCaughtFishAlive from '../assets/images/pt_caught_fish_alive_17983108
 import imgFiveMonkeys from '../assets/images/pt_bb_five_monkeys_1798121139699.jpg';
 import imgBumpKnee from '../assets/images/pt_four_monkeys_bump_knee_1798342567075.jpg';
 import imgPictureTime from '../assets/images/c1_eng_picture_time_1797426819167.jpg';
+import imgSixAnimals from '../assets/images/pt_six_animals_collage_1798310888079.jpg';
+import imgDotFish from '../assets/images/pt_dot_to_dot_fish_1798310885461.jpg';
 import type { UT20Difficulty, UT20Paper, UT20Question } from './twoLittleHandsUnitTest20Data';
 
 export const PT_UT20_LESSON_META = {
@@ -21,7 +23,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-e-01',
     questionNumber: 1,
-    questionText: 'Look at the picture. What animal is hanging on the tree branch in Picture Time (page 47)?',
+    questionText: 'Look at the picture. What animal is hanging on the tree branch?',
     questionType: 'picture_mcq',
     marks: 1,
     difficulty: 'easy',
@@ -33,7 +35,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '47',
     imageUrl: imgPictureTimeNature,
     imageAlt: 'Animals around a big forest tree',
-    imageCaption: 'Picture Time (Page 47)',
+    imageCaption: 'Picture Time',
     options: ['Monkey', 'Fish', 'Frog', 'Duck'],
   },
   {
@@ -51,7 +53,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '48',
     imageUrl: imgPtCaughtFishAlive,
     imageAlt: 'Little girl gently holding a live fish above the pond',
-    imageCaption: 'Fun with Numbers (Page 48)',
+    imageCaption: 'Fun with Numbers',
     options: ['A fish', 'A lion', 'A owl', 'A deer'],
   },
   {
@@ -71,7 +73,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-e-04',
     questionNumber: 4,
-    questionText: 'How many snakes are on the branch in Picture Time (page 47)?',
+    questionText: 'Look at the picture. How many snakes are on the tree branch?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -81,6 +83,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Time',
     sceneId: 'pt-s1',
     textbookPage: '47',
+    imageUrl: imgPictureTimeNature,
+    imageAlt: 'Forest tree scene with two snakes on a branch',
+    imageCaption: 'Count the Snakes',
     options: ['Two', 'Five', 'One', 'Ten'],
   },
   {
@@ -98,7 +103,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '50',
     imageUrl: imgFiveMonkeys,
     imageAlt: 'Five little monkeys jumping on a mango tree',
-    imageCaption: 'Five Little Monkeys (Page 50)',
+    imageCaption: 'Five Little Monkeys',
     options: ['Five', 'Two', 'One', 'Eight'],
   },
   {
@@ -133,7 +138,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-e-08',
     questionNumber: 8,
-    questionText: 'In the "Let us draw" fish dots (page 49), which letter comes first?',
+    questionText: 'Look at the dot-to-dot fish picture. Which letter comes first when joining a to z?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -143,6 +148,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Connect a–z',
     sceneId: 'pt-s3',
     textbookPage: '49',
+    imageUrl: imgDotFish,
+    imageAlt: 'Dot-to-dot fish puzzle from a to z',
+    imageCaption: 'Connect the Dots (a–z)',
     options: ['a', 'm', 'p', 'z'],
   },
   {
@@ -177,7 +185,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-e-11',
     questionNumber: 11,
-    questionText: 'Which of these is a Sight Word on page 51?',
+    questionText: 'Which of these is a sight word from the lesson (each, is, and)?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -192,7 +200,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-e-12',
     questionNumber: 12,
-    questionText: 'Which animal on page 53 has a long trunk?',
+    questionText: 'Look at the picture. Which animal has a long trunk?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -202,6 +210,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Match Animals',
     sceneId: 'pt-s8',
     textbookPage: '53',
+    imageUrl: imgSixAnimals,
+    imageAlt: 'Six animals including lion, monkey, fish, elephant, frog, and rabbit',
+    imageCaption: 'Identify the Animal',
     options: ['Elephant', 'Rabbit', 'Frog', 'Fish'],
   },
   {
@@ -242,7 +253,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-e-15',
     questionNumber: 15,
-    questionText: 'Write two Sight Words from page 51.',
+    questionText: 'Write any two sight words from the lesson (e.g., each, is, and).',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'easy',
@@ -258,7 +269,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-e-16',
     questionNumber: 16,
-    questionText: 'Name any two animals listed on page 53 ("Match the animals").',
+    questionText: 'Look at the picture. Name any two animals you can see.',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'easy',
@@ -269,9 +280,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Match Animals',
     sceneId: 'pt-s8',
     textbookPage: '53',
-    imageUrl: imgPictureTime,
-    imageAlt: 'Animals around a pond and tree',
-    imageCaption: 'Animals from Picture Time',
+    imageUrl: imgSixAnimals,
+    imageAlt: 'Six animals: lion, monkey, fish, elephant, frog, and rabbit',
+    imageCaption: 'Animals Around Us',
     blankLabels: ['Animal 1', 'Animal 2'],
   },
 ];
@@ -281,7 +292,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-a-01',
     questionNumber: 1,
-    questionText: 'Look at the picture. Which bird is inside the tree hollow on page 47?',
+    questionText: 'Look at the picture. Which bird is inside the tree hollow?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -291,6 +302,9 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Time',
     sceneId: 'pt-s1',
     textbookPage: '47',
+    imageUrl: imgPictureTimeNature,
+    imageAlt: 'Forest tree scene with an owl inside the hollow',
+    imageCaption: 'Look inside the tree',
     options: ['Owl', 'Leopard', 'Squirrel', 'Donkey'],
   },
   {
@@ -438,7 +452,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-a-11',
     questionNumber: 11,
-    questionText: 'Write two birds found in the Picture Time scene (page 47).',
+    questionText: 'Look at the picture. Write any two birds you can see.',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'average',
@@ -449,12 +463,15 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Time',
     sceneId: 'pt-s1',
     textbookPage: '47',
+    imageUrl: imgPictureTimeNature,
+    imageAlt: 'Nature scene showing owl, hen, and chicks',
+    imageCaption: 'Birds in Picture Time',
     blankLabels: ['Bird 1', 'Bird 2'],
   },
   {
     id: 'pt-ut20-a-12',
     questionNumber: 12,
-    questionText: 'Write two action words from the Green New Words box on page 51.',
+    questionText: 'Write any two action words from "Five Little Monkeys" (e.g., fell, bumped, holding).',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'average',
@@ -580,7 +597,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-d-06',
     questionNumber: 6,
-    questionText: 'Write two animals seen in pairs (two each) on page 47.',
+    questionText: 'Look at the picture. Write two animals seen in pairs (two each).',
     questionType: 'two_words',
     marks: 2,
     difficulty: 'difficult',
@@ -591,6 +608,9 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Time',
     sceneId: 'pt-s1',
     textbookPage: '47',
+    imageUrl: imgPictureTimeNature,
+    imageAlt: 'Picture Time scene showing pairs of snakes, donkeys, and deer',
+    imageCaption: 'Find the Pairs',
     blankLabels: ['Animal 1', 'Animal 2'],
   },
   {
@@ -630,7 +650,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-d-09',
     questionNumber: 9,
-    questionText: 'Write all 4 letters from the page 52 help box? Give any two: m + en = ___, h + en = ___.',
+    questionText: 'Join the letters with "-en" to make two rhyming words: m + en = ___, h + en = ___.',
     questionType: 'two_blanks',
     marks: 2,
     difficulty: 'difficult',
@@ -661,7 +681,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'pt-ut20-d-11',
     questionNumber: 11,
-    questionText: 'Match the animal name to its clue on page 53.',
+    questionText: 'Match each animal name to its clue.',
     questionType: 'match_two',
     marks: 2,
     difficulty: 'difficult',

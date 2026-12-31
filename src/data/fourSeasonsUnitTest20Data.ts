@@ -1,4 +1,10 @@
 import { TFS_IMAGES } from './fourSeasonsClassroomData';
+import imgTfsUmbrella from '../assets/images/tfs_bb_crow_umbrella_1798309741341.jpg';
+import imgTfsMonsoon from '../assets/images/tfs_monsoon_hunt_1798310963617.jpg';
+import imgTfsClothes from '../assets/images/tfs_bb_season_clothes_1798310293354.jpg';
+import imgTfsPrithvi from '../assets/images/tfs_prithvi_shimla_wint_1798520419676.jpg';
+import imgTfsBrinda from '../assets/images/tfs_brinda_hyderabad_sum_1798520418015.jpg';
+import imgTfsPaperHat from '../assets/images/tfs_bb_paper_hat_1798309745015.jpg';
 import type { UT20Difficulty, UT20Paper, UT20Question } from './twoLittleHandsUnitTest20Data';
 
 export const TFS_UT20_LESSON_META = {
@@ -29,7 +35,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '106',
     imageUrl: TFS_IMAGES.fourSeasons,
     imageAlt: 'Four seasons scene with spring flowers',
-    imageCaption: 'Page 106 · Spring',
+    imageCaption: 'Spring Season',
     options: ['Spring', 'Winter', 'Monsoon', 'Night'],
   },
   {
@@ -95,7 +101,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'tfs-ut20-e-06',
     questionNumber: 6,
-    questionText: 'What colour is the girl’s umbrella on page 108?',
+    questionText: 'Look at the picture. What colour is the girl’s umbrella?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -105,12 +111,15 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Story',
     sceneId: 'tfs-s2',
     textbookPage: '108',
+    imageUrl: imgTfsUmbrella,
+    imageAlt: 'The crow and the purple umbrella story',
+    imageCaption: 'The Crow and the Umbrella',
     options: ['Purple', 'Black', 'White', 'Orange'],
   },
   {
     id: 'tfs-ut20-e-07',
     questionNumber: 7,
-    questionText: 'Which bird takes the umbrella away on page 108?',
+    questionText: 'Look at the picture. Which bird takes the umbrella away?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -120,6 +129,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Story',
     sceneId: 'tfs-s2',
     textbookPage: '108',
+    imageUrl: imgTfsUmbrella,
+    imageAlt: 'A crow flying away with the purple umbrella',
+    imageCaption: 'The Crow and the Umbrella',
     options: ['Crow', 'Duck', 'Hen', 'Peacock'],
   },
   {
@@ -140,7 +152,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'tfs-ut20-e-09',
     questionNumber: 9,
-    questionText: 'Where has Prithvi gone on page 110?',
+    questionText: 'Look at the picture. Where has Prithvi gone for winter?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -150,12 +162,15 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Winter in Shimla',
     sceneId: 'tfs-s4',
     textbookPage: '110',
+    imageUrl: imgTfsPrithvi,
+    imageAlt: 'Prithvi in warm winter clothes in snowy Shimla',
+    imageCaption: 'Winter in Shimla',
     options: ['Shimla', 'Hyderabad', 'Chennai', 'Mysuru'],
   },
   {
     id: 'tfs-ut20-e-10',
     questionNumber: 10,
-    questionText: 'Which item from page 111 do we wear on our head?',
+    questionText: 'Look at the picture. Which clothing item do we wear on our head?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -165,6 +180,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Clothes',
     sceneId: 'tfs-s5',
     textbookPage: '111',
+    imageUrl: imgTfsClothes,
+    imageAlt: 'Different clothes for all seasons',
+    imageCaption: 'Clothes We Wear',
     options: ['cap', 'pants', 'sari', 'shirt'],
   },
   {
@@ -228,7 +246,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'tfs-ut20-e-15',
     questionNumber: 15,
-    questionText: 'Name any two clothes shown on page 111.',
+    questionText: 'Look at the picture. Name any two clothes you can see.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'easy',
@@ -238,11 +256,14 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Clothes',
     sceneId: 'tfs-s5',
     textbookPage: '111',
+    imageUrl: imgTfsClothes,
+    imageAlt: 'Different clothes shown for seasons',
+    imageCaption: 'Clothes We Wear',
   },
   {
     id: 'tfs-ut20-e-16',
     questionNumber: 16,
-    questionText: 'Write two words for Summer from page 114.',
+    questionText: 'Write any two words related to Summer (e.g., hot, holidays, sun, cotton).',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'easy',
@@ -252,6 +273,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Word Bank',
     sceneId: 'tfs-s6',
     textbookPage: '114',
+    imageUrl: imgTfsBrinda,
+    imageAlt: 'Summer in Hyderabad with Brinda and her family',
+    imageCaption: 'Summer Days',
   },
 ];
 
@@ -314,15 +338,15 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Monsoon Hunt',
     sceneId: 'tfs-s4',
     textbookPage: '110',
-    imageUrl: TFS_IMAGES.anandiRainbow,
-    imageAlt: 'Rainy season picture',
-    imageCaption: 'Page 110 · Monsoon Picture Hunt',
+    imageUrl: imgTfsMonsoon,
+    imageAlt: 'Monsoon picture scene with puddles, umbrella, cat, and boat',
+    imageCaption: 'Monsoon Picture Hunt',
     options: ['Cat', 'Cow', 'Goat', 'Duck'],
   },
   {
     id: 'tfs-ut20-a-05',
     questionNumber: 5,
-    questionText: 'Which word is NOT in the monsoon picture on page 110?',
+    questionText: 'Look at the monsoon picture. Which word is NOT seen in the picture?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -332,6 +356,9 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Monsoon Hunt',
     sceneId: 'tfs-s4',
     textbookPage: '110',
+    imageUrl: imgTfsMonsoon,
+    imageAlt: 'Monsoon scene showing puddle, umbrella, boat, and sun',
+    imageCaption: 'Monsoon Picture Scene',
     options: ['roses', 'umbrella', 'boat', 'sun'],
   },
   {
@@ -381,7 +408,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'tfs-ut20-a-09',
     questionNumber: 9,
-    questionText: 'Which word belongs to the "Winter" box on page 114?',
+    questionText: 'Which word belongs to the "Winter" season?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -396,7 +423,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'tfs-ut20-a-10',
     questionNumber: 10,
-    questionText: 'Which word belongs to the "Spring" box on page 114?',
+    questionText: 'Which word belongs to the "Spring" season?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -411,7 +438,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'tfs-ut20-a-11',
     questionNumber: 11,
-    questionText: 'Write all four season names from pages 106–107.',
+    questionText: 'Look at the picture. Write the names of all four seasons.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'average',
@@ -421,6 +448,9 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'The Four Seasons',
     sceneId: 'tfs-s1',
     textbookPage: '106–107',
+    imageUrl: TFS_IMAGES.fourSeasons,
+    imageAlt: 'The four seasons: spring, summer, monsoon, and winter',
+    imageCaption: 'The Four Seasons',
   },
   {
     id: 'tfs-ut20-a-12',
@@ -453,7 +483,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'tfs-ut20-a-14',
     questionNumber: 14,
-    questionText: 'Write any 2 words seen in the monsoon picture on page 110.',
+    questionText: 'Look at the monsoon picture. Write any 2 things you can see.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'average',
@@ -463,11 +493,14 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Monsoon Hunt',
     sceneId: 'tfs-s4',
     textbookPage: '110',
+    imageUrl: imgTfsMonsoon,
+    imageAlt: 'Monsoon picture with umbrella, puddle, boat, and cat',
+    imageCaption: 'Monsoon Scene',
   },
   {
     id: 'tfs-ut20-a-15',
     questionNumber: 15,
-    questionText: 'Write 1 word for Monsoon and 1 word for Spring from page 114.',
+    questionText: 'Write 1 word related to Monsoon and 1 word related to Spring.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'average',
@@ -515,7 +548,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'tfs-ut20-d-03',
     questionNumber: 3,
-    questionText: 'Which traditional South Indian outfit is pictured on page 111?',
+    questionText: 'Look at the picture. Which traditional South Indian men’s outfit is shown (dhoti/lungi with shoulder cloth)?',
     questionType: 'fill_blank',
     marks: 1,
     difficulty: 'difficult',
@@ -525,6 +558,9 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Clothes',
     sceneId: 'tfs-s5',
     textbookPage: '111',
+    imageUrl: imgTfsClothes,
+    imageAlt: 'Traditional and everyday Indian clothes',
+    imageCaption: 'Clothes of India',
   },
   {
     id: 'tfs-ut20-d-04',
@@ -615,7 +651,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'tfs-ut20-d-10',
     questionNumber: 10,
-    questionText: 'Tell the 4-picture umbrella story (p. 108) in two short sentences.',
+    questionText: 'Look at the picture story. Tell the umbrella story in two short sentences.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',
@@ -625,6 +661,9 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Picture Story',
     sceneId: 'tfs-s2',
     textbookPage: '108',
+    imageUrl: imgTfsUmbrella,
+    imageAlt: 'Four-picture story of the crow and the purple umbrella',
+    imageCaption: 'The Crow and the Umbrella Story',
   },
   {
     id: 'tfs-ut20-d-11',
@@ -643,7 +682,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'tfs-ut20-d-12',
     questionNumber: 12,
-    questionText: 'List all 3 words from page 110 that are NOT in the monsoon picture.',
+    questionText: 'Look at the monsoon picture. Write 3 words that are NOT in the picture (e.g., pot, roses, mat).',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',
@@ -653,11 +692,14 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Monsoon Hunt',
     sceneId: 'tfs-s4',
     textbookPage: '110',
+    imageUrl: imgTfsMonsoon,
+    imageAlt: 'Monsoon scene showing umbrella, puddle, boat, and cat',
+    imageCaption: 'Monsoon Picture Hunt',
   },
   {
     id: 'tfs-ut20-d-13',
     questionNumber: 13,
-    questionText: 'Write any 4 steps for folding a paper hat on page 112.',
+    questionText: 'Look at the picture. Write any 4 steps for folding a paper hat.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',
@@ -667,11 +709,14 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Paper Hat',
     sceneId: 'tfs-s5',
     textbookPage: '112',
+    imageUrl: imgTfsPaperHat,
+    imageAlt: 'Step-by-step paper hat folding illustration',
+    imageCaption: 'How to Fold a Paper Hat',
   },
   {
     id: 'tfs-ut20-d-14',
     questionNumber: 14,
-    questionText: 'Write 1 line each for all 4 season boxes on page 114.',
+    questionText: 'Write 1 short line or 2 words describing each of the 4 seasons (Summer, Winter, Spring, Monsoon).',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',

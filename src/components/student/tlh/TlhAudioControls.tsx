@@ -109,6 +109,7 @@ export function saveVoicePrefs(next: TlhVoicePreferences): void {
   } catch {
     // ignore storage quota errors
   }
+  resetVoiceSessionLocks();
   prefListeners.forEach((fn) => fn(next));
 }
 
@@ -309,8 +310,69 @@ let activeAbortController: AbortController | null = null;
 
 // Client-side decoded WAV cache for instant zero-latency replay!
 const clientBufferCache = new Map<string, AudioBuffer>();
+const clientBufferGainCache = new Map<string, number>();
 const clientBlobCache = new Map<string, Blob>();
 const MAX_CLIENT_CACHE = 40;
+
+// Consistent teaching pace constants (prevents erratic loud/slow/fast jumps)
+const NORMAL_DEVICE_RATE = 0.90;
+const SLOW_DEVICE_RATE = 0.78;
+const SLOW_NEURAL_RATE = 0.84;
+
+// Per-session voice locks so AI Teacher keeps the EXACT SAME voice & flow throughout a lesson
+const sessionSourceLock = new Map<string, 'server' | 'device'>();
+const sessionBrowserVoiceNameLock = new Map<string, string>();
+let sharedCompressor: DynamicsCompressorNode | null = null;
+
+function resetVoiceSessionLocks(): void {
+  sessionSourceLock.clear();
+  sessionBrowserVoiceNameLock.clear();
+}
+
+function getOrCreateCompressor(ctx: AudioContext): DynamicsCompressorNode {
+  if (!sharedCompressor || sharedCompressor.context !== ctx) {
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -12;
+    comp.knee.value = 18;
+    comp.ratio.value = 4;
+    comp.attack.value = 0.005;
+    comp.release.value = 0.14;
+    comp.connect(ctx.destination);
+    sharedCompressor = comp;
+  }
+  return sharedCompressor;
+}
+
+/**
+ * Computes a peak-safe RMS loudness normalization gain so every neural audio clip
+ * plays at the exact same calm, balanced classroom volume (never suddenly loud or quiet).
+ */
+function computeNormalizedGain(buffer: AudioBuffer): number {
+  try {
+    const data = buffer.getChannelData(0);
+    if (!data || data.length === 0) return 1;
+    let sumSq = 0;
+    let activeCount = 0;
+    let peak = 0;
+    const step = Math.max(1, Math.floor(data.length / 12000));
+    for (let i = 0; i < data.length; i += step) {
+      const sample = Math.abs(data[i]);
+      if (sample > peak) peak = sample;
+      if (sample > 0.015) {
+        sumSq += sample * sample;
+        activeCount += 1;
+      }
+    }
+    if (activeCount < 20 || peak < 0.001) return 1;
+    const rms = Math.sqrt(sumSq / activeCount);
+    const targetRms = 0.14;
+    const rawGain = targetRms / Math.max(0.03, rms);
+    const maxSafeGain = 0.94 / peak;
+    return Math.max(0.55, Math.min(1.9, Math.min(rawGain, maxSafeGain)));
+  } catch {
+    return 1;
+  }
+}
 
 function getAudioCtx(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -527,21 +589,32 @@ async function speakWithServerOrBrowser(params: {
   if (seq !== playbackSeq) return;
 
   const voiceSource = loadVoicePrefs().voiceSource || 'auto';
+  const lockKey = `${params.lang}|${params.gender}`;
+  const cooldownKey = 'smartlearn_tts_cooldown_until_v1';
+  let cooldownUntil = 0;
+  try {
+    cooldownUntil = Number(window.sessionStorage.getItem(cooldownKey) || '0');
+  } catch {
+    cooldownUntil = 0;
+  }
+  const serverCoolingDown = cooldownUntil > Date.now();
+
   const bvPrecheck = findBrowserVoice(params.lang, params.gender);
-  const preferDeviceFirst = voiceSource === 'device' && Boolean(bvPrecheck.voice && bvPrecheck.isNativeLang);
+  const hasLockedDeviceVoice = Boolean(bvPrecheck.voice && bvPrecheck.isNativeLang);
+  const lockedSource = sessionSourceLock.get(lockKey);
+
+  // Stay strictly on ONE consistent voice source per lesson (never alternate between Neural & Device!)
+  const preferDeviceFirst =
+    (voiceSource === 'device' && hasLockedDeviceVoice) ||
+    (voiceSource === 'auto' && hasLockedDeviceVoice && (serverCoolingDown || lockedSource === 'device'));
 
   const sv = preferDeviceFirst ? null : findServerVoice(status, params.lang, params.gender);
 
   if (sv) {
-    const cacheKey = `v3|${params.mode}|${sv.lang}|${sv.prebuiltVoiceName}|${params.speed}|${clean.slice(0, 1200)}`;
-    const cooldownKey = 'smartlearn_tts_cooldown_until_v1';
-    let cooldownUntil = 0;
-    try {
-      cooldownUntil = Number(window.sessionStorage.getItem(cooldownKey) || '0');
-    } catch {
-      cooldownUntil = 0;
-    }
-    const serverCoolingDown = cooldownUntil > Date.now();
+    // Always synthesize server neural audio at ONE consistent natural pace ('normal') so
+    // the exact same voice timbre, warmth, cadence, and loudness are used for every sentence.
+    // Explicit slow buttons smoothly slow down this same audio clip via pitch-preserved playbackRate.
+    const cacheKey = `v4|${params.mode}|${sv.lang}|${sv.prebuiltVoiceName}|normal|${clean.slice(0, 1200)}`;
     try {
       let arrayBuf: ArrayBuffer | null = null;
       let blob: Blob | null = clientBlobCache.get(cacheKey) || null;
@@ -556,7 +629,7 @@ async function speakWithServerOrBrowser(params: {
             text: clean.slice(0, 1200),
             lang: sv.lang,
             voiceName: sv.prebuiltVoiceName,
-            speed: params.speed,
+            speed: 'normal',
             mode: params.mode,
             cacheOnly: serverCoolingDown,
           }),
@@ -576,6 +649,9 @@ async function speakWithServerOrBrowser(params: {
           } catch {
             // ignore storage errors
           }
+          if (voiceSource === 'auto' && hasLockedDeviceVoice) {
+            sessionSourceLock.set(lockKey, 'device');
+          }
           throw new Error('TTS_FALLBACK_TO_DEVICE');
         }
         if (!resp.ok) {
@@ -591,7 +667,7 @@ async function speakWithServerOrBrowser(params: {
 
       if (seq !== playbackSeq) return;
 
-      // Primary path: Web Audio API AudioBufferSourceNode (most reliable after async fetch!)
+      // Primary path: Web Audio API with RMS loudness normalization + gentle compressor
       const ctx = getAudioCtx();
       if (ctx) {
         if (ctx.state === 'suspended') {
@@ -601,14 +677,21 @@ async function speakWithServerOrBrowser(params: {
         if (!audioBuf && arrayBuf) {
           audioBuf = await ctx.decodeAudioData(arrayBuf.slice(0));
           cacheSet(clientBufferCache, cacheKey, audioBuf);
+          cacheSet(clientBufferGainCache, cacheKey, computeNormalizedGain(audioBuf));
         }
         if (seq !== playbackSeq) return;
 
         if (audioBuf && ctx.state === 'running') {
+          sessionSourceLock.set(lockKey, 'server');
           const src = ctx.createBufferSource();
           src.buffer = audioBuf;
-          src.playbackRate.value = params.speed === 'slow' ? 0.88 : 1.0;
-          src.connect(ctx.destination);
+          src.playbackRate.value = params.speed === 'slow' ? SLOW_NEURAL_RATE : 1.0;
+
+          const gainNode = ctx.createGain();
+          gainNode.gain.value = clientBufferGainCache.get(cacheKey) ?? 1.0;
+          const compressor = getOrCreateCompressor(ctx);
+          src.connect(gainNode);
+          gainNode.connect(compressor);
           activeBufferSource = src;
 
           emitRuntime({ state: 'playing', error: '', activeLabel: `${langLabel} (${params.gender})` });
@@ -622,6 +705,11 @@ async function speakWithServerOrBrowser(params: {
           src.onended = () => {
             if (seq !== playbackSeq) return;
             clearWordTimer();
+            try {
+              gainNode.disconnect();
+            } catch {
+              // ignore
+            }
             activeBufferSource = null;
             params.onWordIndex?.(-1);
             emitRuntime({ state: 'idle', error: '', activeLabel: '' });
@@ -635,12 +723,19 @@ async function speakWithServerOrBrowser(params: {
 
       // Secondary path: Persistent unlocked HTMLAudioElement
       if (blob) {
+        sessionSourceLock.set(lockKey, 'server');
         const url = URL.createObjectURL(blob);
         activeAudioUrl = url;
         if (!sharedAudioEl) sharedAudioEl = new Audio();
         sharedAudioEl.src = url;
-        sharedAudioEl.playbackRate = params.speed === 'slow' ? 0.88 : 1.0;
-        sharedAudioEl.volume = 1;
+        const audioAny = sharedAudioEl as HTMLAudioElement & {
+          preservesPitch?: boolean;
+          webkitPreservesPitch?: boolean;
+        };
+        if (typeof audioAny.preservesPitch === 'boolean') audioAny.preservesPitch = true;
+        if (typeof audioAny.webkitPreservesPitch === 'boolean') audioAny.webkitPreservesPitch = true;
+        sharedAudioEl.playbackRate = params.speed === 'slow' ? SLOW_NEURAL_RATE : 1.0;
+        sharedAudioEl.volume = 0.96;
 
         sharedAudioEl.onloadedmetadata = () => {
           if (seq !== playbackSeq || !sharedAudioEl) return;
@@ -705,28 +800,38 @@ async function speakWithServerOrBrowser(params: {
     return;
   }
 
+  // Lock the exact Indian browser voice name so every sentence uses the SAME speaker
+  const allVoices = window.speechSynthesis.getVoices() || [];
+  const lockedVoiceName = sessionBrowserVoiceNameLock.get(lockKey);
+  const pinnedVoice =
+    (lockedVoiceName && allVoices.find((v) => v.name === lockedVoiceName)) || bv.voice;
+  sessionBrowserVoiceNameLock.set(lockKey, pinnedVoice.name);
+  if (voiceSource === 'auto') {
+    sessionSourceLock.set(lockKey, 'device');
+  }
+
   if (params.mode === 'poem') startPoemRhythm();
 
   const utter = new SpeechSynthesisUtterance(clean);
   const defaultLangTag =
     params.lang === 'en' ? 'en-IN' : params.lang === 'kn' ? 'kn-IN' : 'hi-IN';
   utter.lang = defaultLangTag;
-  utter.voice = bv.voice;
-  utter.rate =
-    params.rateOverride ??
-    (params.speed === 'slow' ? 0.72 : params.mode === 'poem' ? 0.88 : 0.94);
+  utter.voice = pinnedVoice;
+  utter.volume = 1.0;
+  // Single consistent teaching rate & gentle pitch (prevents erratic loud/slow/fast jumps)
+  utter.rate = params.speed === 'slow' ? SLOW_DEVICE_RATE : NORMAL_DEVICE_RATE;
   utter.pitch =
     params.mode === 'poem'
       ? params.gender === 'male'
         ? 0.94
-        : 1.14
+        : 1.05
       : bv.matchedGender
         ? params.gender === 'male'
-          ? 0.9
-          : 1.04
+          ? 0.92
+          : 1.02
         : params.gender === 'male'
-          ? 0.82
-          : 1.08;
+          ? 0.86
+          : 1.04;
 
   if (params.onWordIndex) {
     const words = clean.split(/\s+/).filter(Boolean);

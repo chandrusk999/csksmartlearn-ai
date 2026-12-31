@@ -539,115 +539,126 @@ export async function speakTextWithVoice(params: {
       cooldownUntil = 0;
     }
     const serverCoolingDown = cooldownUntil > Date.now();
-    try {
-      params.onStart?.();
-      const resp = await fetch('/api/tts/speak', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: cleanText.slice(0, 1200),
-          lang: safeLang,
-          voiceName: params.voice.prebuiltVoiceName || 'Kore',
-          speed: params.speed,
-          mode,
-          cacheOnly: serverCoolingDown,
-        }),
-      });
-      if (mySession !== playbackSessionCounter) {
-        return;
-      }
-      const contentType = (resp.headers.get('content-type') || '').toLowerCase();
-      if (resp.status === 429 || contentType.includes('application/json')) {
-        const data = (await resp.json().catch(() => ({}))) as {
-          fallbackToDevice?: boolean;
-          retryAfterSeconds?: number;
-          error?: string;
-          message?: string;
-        };
-        const retrySec = Math.max(60, Number(data.retryAfterSeconds || 1800));
-        try {
-          window.sessionStorage.setItem(cooldownKey, String(Date.now() + retrySec * 1000));
-        } catch {
-          // ignore storage errors
-        }
-        throw new Error(data.message || data.error || 'AI voice daily limit reached. Using device voice.');
-      }
-      if (!resp.ok) {
-        const err = await resp.json().catch(() => ({}));
-        throw new Error((err as { error?: string }).error || 'Server voice playback failed.');
-      }
-      const blob = await resp.blob();
-      if (mySession !== playbackSessionCounter) {
-        return;
-      }
-      const url = URL.createObjectURL(blob);
-      currentAudioUrl = url;
-      const audio = new Audio(url);
-      audio.playbackRate = params.speed === 'slow' ? 0.88 : 1.0;
-      audio.volume = volume;
-      currentAudioEl = audio;
-      audio.onended = () => {
-        if (mySession === playbackSessionCounter) {
-          params.onEnd?.();
-        }
-      };
-      audio.onerror = () => {
-        if (mySession === playbackSessionCounter) {
-          params.onError?.('Audio playback failed on this browser.');
-          params.onEnd?.();
-        }
-      };
-      await audio.play();
-      return;
-    } catch (err) {
-      if (mySession === playbackSessionCounter) {
-        // Only fall back to a STRICTLY verified Indian English (en-IN) or Kannada (kn-IN) browser voice
-        const fallbackPool =
-          typeof window !== 'undefined' && 'speechSynthesis' in window
-            ? window.speechSynthesis
-                .getVoices()
-                .filter((bv) => isStrictIndianBrowserVoice(bv, safeLang))
-            : [];
-        const targetGender = params.voice?.verifiedGender;
-        const scoreFallback = (bv: SpeechSynthesisVoice): number => {
-          const n = bv.name.toLowerCase();
-          let s = 0;
-          if (n.includes('natural') || n.includes('online') || n.includes('neural')) s += 4;
-          if (n.includes('neerja') || n.includes('prabhat') || n.includes('veena') || n.includes('rishi') || n.includes('heera') || n.includes('aditi')) s += 3;
-          if (targetGender && detectVerifiedGenderFromName(bv.name) === targetGender) s += 5;
-          return s;
-        };
-        const fallbackBrowserVoice =
-          fallbackPool.length > 0
-            ? [...fallbackPool].sort((a, b) => scoreFallback(b) - scoreFallback(a))[0]
-            : undefined;
-        if (fallbackBrowserVoice) {
-          const utter = new SpeechSynthesisUtterance(cleanText);
-          utter.lang = isKannadaLang(fallbackBrowserVoice.lang) ? 'kn-IN' : 'en-IN';
-          utter.voice = fallbackBrowserVoice;
-          utter.rate = params.speed === 'slow' ? 0.74 : 0.96;
-          utter.pitch = mode === 'poem' ? 1.08 : 1.0;
-          utter.volume = volume;
-          utter.onstart = () => {
-            if (mySession === playbackSessionCounter) params.onStart?.();
-          };
-          utter.onend = () => {
-            if (mySession === playbackSessionCounter) params.onEnd?.();
-          };
-          utter.onerror = () => {
-            if (mySession === playbackSessionCounter) {
-              params.onError?.('Indian voice playback could not start.');
-              params.onEnd?.();
-            }
-          };
-          window.speechSynthesis.speak(utter);
+    if (!serverCoolingDown) {
+      try {
+        params.onStart?.();
+        const resp = await fetch('/api/tts/speak', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: cleanText.slice(0, 1200),
+            lang: safeLang,
+            voiceName: params.voice.prebuiltVoiceName || 'Kore',
+            speed: 'normal',
+            mode,
+            cacheOnly: false,
+          }),
+        });
+        if (mySession !== playbackSessionCounter) {
           return;
         }
-        params.onError?.(err instanceof Error ? err.message : 'Unable to play Indian neural voice.');
-        params.onEnd?.();
+        const contentType = (resp.headers.get('content-type') || '').toLowerCase();
+        if (resp.status === 429 || contentType.includes('application/json')) {
+          const data = (await resp.json().catch(() => ({}))) as {
+            fallbackToDevice?: boolean;
+            retryAfterSeconds?: number;
+            error?: string;
+            message?: string;
+          };
+          const retrySec = Math.max(60, Number(data.retryAfterSeconds || 1800));
+          try {
+            window.sessionStorage.setItem(cooldownKey, String(Date.now() + retrySec * 1000));
+          } catch {
+            // ignore storage errors
+          }
+          throw new Error(data.message || data.error || 'AI voice daily limit reached. Using device voice.');
+        }
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({}));
+          throw new Error((err as { error?: string }).error || 'Server voice playback failed.');
+        }
+        const blob = await resp.blob();
+        if (mySession !== playbackSessionCounter) {
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        currentAudioUrl = url;
+        const audio = new Audio(url);
+        const audioAny = audio as HTMLAudioElement & {
+          preservesPitch?: boolean;
+          webkitPreservesPitch?: boolean;
+        };
+        if (typeof audioAny.preservesPitch === 'boolean') audioAny.preservesPitch = true;
+        if (typeof audioAny.webkitPreservesPitch === 'boolean') audioAny.webkitPreservesPitch = true;
+        audio.playbackRate = params.speed === 'slow' ? 0.84 : 1.0;
+        audio.volume = volume;
+        currentAudioEl = audio;
+        audio.onended = () => {
+          if (mySession === playbackSessionCounter) {
+            params.onEnd?.();
+          }
+        };
+        audio.onerror = () => {
+          if (mySession === playbackSessionCounter) {
+            params.onError?.('Audio playback failed on this browser.');
+            params.onEnd?.();
+          }
+        };
+        await audio.play();
+        return;
+      } catch (err) {
+        if (mySession !== playbackSessionCounter) return;
+        // Fall through to consistent Indian browser voice below
+        void err;
       }
-      return;
     }
+    if (mySession === playbackSessionCounter) {
+      // Only fall back to a STRICTLY verified Indian English (en-IN) or Kannada (kn-IN) browser voice
+      const fallbackPool =
+        typeof window !== 'undefined' && 'speechSynthesis' in window
+          ? window.speechSynthesis
+              .getVoices()
+              .filter((bv) => isStrictIndianBrowserVoice(bv, safeLang))
+          : [];
+      const targetGender = params.voice?.verifiedGender;
+      const scoreFallback = (bv: SpeechSynthesisVoice): number => {
+        const n = bv.name.toLowerCase();
+        let s = 0;
+        if (n.includes('natural') || n.includes('online') || n.includes('neural')) s += 4;
+        if (n.includes('neerja') || n.includes('prabhat') || n.includes('veena') || n.includes('rishi') || n.includes('heera') || n.includes('aditi')) s += 3;
+        if (targetGender && detectVerifiedGenderFromName(bv.name) === targetGender) s += 5;
+        return s;
+      };
+      const fallbackBrowserVoice =
+        fallbackPool.length > 0
+          ? [...fallbackPool].sort((a, b) => scoreFallback(b) - scoreFallback(a))[0]
+          : undefined;
+      if (fallbackBrowserVoice) {
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = isKannadaLang(fallbackBrowserVoice.lang) ? 'kn-IN' : 'en-IN';
+        utter.voice = fallbackBrowserVoice;
+        utter.rate = params.speed === 'slow' ? 0.78 : 0.90;
+        utter.pitch = mode === 'poem' ? 1.04 : 1.0;
+        utter.volume = volume;
+        utter.onstart = () => {
+          if (mySession === playbackSessionCounter) params.onStart?.();
+        };
+        utter.onend = () => {
+          if (mySession === playbackSessionCounter) params.onEnd?.();
+        };
+        utter.onerror = () => {
+          if (mySession === playbackSessionCounter) {
+            params.onError?.('Indian voice playback could not start.');
+            params.onEnd?.();
+          }
+        };
+        window.speechSynthesis.speak(utter);
+        return;
+      }
+      params.onError?.('Unable to play Indian neural voice right now.');
+      params.onEnd?.();
+    }
+    return;
   }
 
   // Genuine Browser Web Speech API playback — STRICTLY Indian English (en-IN) or Kannada (kn-IN) ONLY.

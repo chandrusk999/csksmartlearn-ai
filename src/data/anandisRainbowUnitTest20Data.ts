@@ -1,4 +1,6 @@
 import { AR_IMAGES } from './anandisRainbowClassroomData';
+import imgArFlag from '../assets/images/ar_bb_indian_flag_1798309745268.jpg';
+import imgArRiddles from '../assets/images/fwe_four_riddle_foods_1798310928267.jpg';
 import type { UT20Difficulty, UT20Paper, UT20Question } from './twoLittleHandsUnitTest20Data';
 
 export const AR_UT20_LESSON_META = {
@@ -29,7 +31,7 @@ const EASY_QUESTIONS: UT20Question[] = [
     textbookPage: '115',
     imageUrl: AR_IMAGES.anandiRainbow,
     imageAlt: 'Anandi looking at a rainbow out of her window',
-    imageCaption: 'Page 115 · Anandi’s Rainbow',
+    imageCaption: 'Anandi’s Rainbow',
     options: ['A bright rainbow', 'A red bus', 'A train', 'A kite'],
   },
   {
@@ -185,7 +187,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'ar-ut20-e-12',
     questionNumber: 12,
-    questionText: 'Which animal mask is printed on page 119?',
+    questionText: 'Which animal mask activity did you do in this lesson?',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'easy',
@@ -200,7 +202,7 @@ const EASY_QUESTIONS: UT20Question[] = [
   {
     id: 'ar-ut20-e-13',
     questionNumber: 13,
-    questionText: 'Name any two rainbow colours from page 116.',
+    questionText: 'Look at the rainbow picture. Name any two colours of the rainbow.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'easy',
@@ -210,6 +212,9 @@ const EASY_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Rainbow Colours',
     sceneId: 'ar-s2',
     textbookPage: '116',
+    imageUrl: AR_IMAGES.anandiRainbow,
+    imageAlt: 'Bright rainbow in the sky',
+    imageCaption: 'Rainbow in the Sky',
   },
   {
     id: 'ar-ut20-e-14',
@@ -301,7 +306,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     textbookPage: '116',
     imageUrl: AR_IMAGES.anandiPainting,
     imageAlt: 'Anandi painting flowers in the garden',
-    imageCaption: 'Page 116 · Painting the garden',
+    imageCaption: 'Painting the garden',
     options: ['Painting flowers with rainbow colours', 'Riding a bus', 'Sleeping at night', 'Swimming'],
   },
   {
@@ -366,7 +371,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'ar-ut20-a-08',
     questionNumber: 8,
-    questionText: 'Page 118 riddle answer #1: "My name is my colour."',
+    questionText: 'Solve the riddle: "My name is my colour."',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -381,7 +386,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'ar-ut20-a-09',
     questionNumber: 9,
-    questionText: 'Page 118 riddle answer #3: "If you cut me, I make you cry."',
+    questionText: 'Solve the riddle: "If you cut me, I make you cry."',
     questionType: 'mcq',
     marks: 1,
     difficulty: 'average',
@@ -425,7 +430,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'ar-ut20-a-12',
     questionNumber: 12,
-    questionText: 'Write any 4 colours of the rainbow from page 116.',
+    questionText: 'Look at the rainbow picture. Write any 4 colours of the rainbow.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'average',
@@ -435,6 +440,9 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Rainbow Colours',
     sceneId: 'ar-s2',
     textbookPage: '116',
+    imageUrl: AR_IMAGES.anandiRainbow,
+    imageAlt: 'Bright rainbow across a clear blue sky',
+    imageCaption: 'Seven Colours of the Rainbow',
   },
   {
     id: 'ar-ut20-a-13',
@@ -453,7 +461,7 @@ const AVERAGE_QUESTIONS: UT20Question[] = [
   {
     id: 'ar-ut20-a-14',
     questionNumber: 14,
-    questionText: 'Write 2 sentences about yourself from page 118.',
+    questionText: 'Write 2 simple sentences about yourself.',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'average',
@@ -586,7 +594,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'ar-ut20-d-08',
     questionNumber: 8,
-    questionText: 'Page 118 riddle answer #4: "I come in green or purple in a bunch."',
+    questionText: 'Solve the riddle: "I come in green or purple in a bunch."',
     questionType: 'fill_blank',
     marks: 1,
     difficulty: 'difficult',
@@ -642,7 +650,7 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
   {
     id: 'ar-ut20-d-12',
     questionNumber: 12,
-    questionText: 'Write 4 sentences introducing yourself (like page 118).',
+    questionText: 'Write 4 simple sentences introducing yourself (your name, age, school, and favourite colour).',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',
@@ -666,11 +674,14 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Indian Flag',
     sceneId: 'ar-s4',
     textbookPage: '118',
+    imageUrl: imgArFlag,
+    imageAlt: 'National flag of India with saffron, white, and green stripes and blue Ashoka Chakra',
+    imageCaption: 'The Indian Flag',
   },
   {
     id: 'ar-ut20-d-14',
     questionNumber: 14,
-    questionText: 'Write all 4 riddle answers from page 118.',
+    questionText: 'Look at the picture. Write the names of the 4 riddle foods shown (orange, coconut, onion, grapes).',
     questionType: 'short_sentence',
     marks: 2,
     difficulty: 'difficult',
@@ -680,6 +691,9 @@ const DIFFICULT_QUESTIONS: UT20Question[] = [
     lessonTopic: 'Riddles Recap',
     sceneId: 'ar-s4',
     textbookPage: '118',
+    imageUrl: imgArRiddles,
+    imageAlt: 'Four riddle food items: orange, coconut, onion, and grapes',
+    imageCaption: 'Four Riddle Foods',
   },
 ];
 
