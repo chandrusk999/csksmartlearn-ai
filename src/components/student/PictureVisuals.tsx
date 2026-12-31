@@ -64,7 +64,7 @@ const KEY_SYNONYMS: Array<[RegExp, string]> = [
   [/\bbanana\b|ಬಾಳೆ/i, 'banana'],
   [/\bcarrot\b|ಕ್ಯಾರೆಟ್|ಗಜ್ಜರಿ/i, 'carrot'],
   [/\bpeas?\b|ಬಟಾಣಿ/i, 'peas'],
-  [/\btomato\b|ಟೊಮೇಟೊ/i, 'tomato'],
+  [/\btomato\b|ಟೊಮೇಟೊ|ಟೊಮೆಟೊ/i, 'tomato'],
   [/\bidli\b|\bdosa\b|\bchapati\b|\bfood\b|\blunch\b|ಊಟ|ಅನ್ನ|ಇಡ್ಲಿ|ದೋಸೆ|ರೊಟ್ಟಿ|ಅಂಗಡಿ|ಹಣ್ಣು/i, 'lunch'],
   [/\brain\b|\bmonsoon\b|\bumbrella\b|ಮಳೆ|ಕೊಡೆ|ಛತ್ರಿ/i, 'umbrella'],
   [/\brainbow\b|\bcolours?\b|ಕಾಮನಬಿಲ್ಲು|ಬಣ್ಣ/i, 'rainbow'],

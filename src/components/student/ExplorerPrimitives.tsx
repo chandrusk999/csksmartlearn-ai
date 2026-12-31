@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Lock, Star } from 'lucide-react';
 import type {
@@ -291,37 +291,166 @@ export function ExplorerBadgesGrid({ badges }: { badges: ExplorerBadgeItem[] }) 
   );
 }
 
+let celebrationCycleIndex = 0;
+
 /**
- * Lightweight celebratory confetti burst for high game/test scores (respects prefers-reduced-motion via CSS).
+ * Lightweight joyful celebration overlay that rotates across varied animations
+ * (falling stars rain, center firecracker spark burst, and confetti + stars mix)
+ * whenever a child completes an activity or scores high.
  */
-export function ConfettiBurst({ active }: { active: boolean }) {
-  const pieces = useMemo(() => {
-    const colors = ['#FFC93C', '#7BD389', '#4FC3F7', '#0B3C7D', '#E4572E'];
-    return Array.from({ length: 36 }).map((_, i) => ({
+export function ConfettiBurst({
+  active,
+  variant,
+}: {
+  active: boolean;
+  variant?: 'stars_rain' | 'spark_burst' | 'confetti_mix';
+}) {
+  const [chosenVariant, setChosenVariant] = useState<'stars_rain' | 'spark_burst' | 'confetti_mix'>(
+    variant || 'stars_rain'
+  );
+
+  useEffect(() => {
+    if (!active) return;
+    if (variant) {
+      setChosenVariant(variant);
+      return;
+    }
+    const order: Array<'stars_rain' | 'spark_burst' | 'confetti_mix'> = [
+      'stars_rain',
+      'spark_burst',
+      'confetti_mix',
+    ];
+    setChosenVariant(order[celebrationCycleIndex % order.length]);
+    celebrationCycleIndex += 1;
+  }, [active, variant]);
+
+  const confettiPieces = useMemo(() => {
+    const colors = ['#FFC93C', '#7BD389', '#4FC3F7', '#0B3C7D', '#E4572E', '#EC4899'];
+    return Array.from({ length: 42 }).map((_, i) => ({
       id: i,
-      left: `${(i * 2.8) % 98}%`,
-      delay: `${((i * 17) % 10) * 0.08}s`,
+      left: `${(i * 2.4) % 97}%`,
+      delay: `${((i * 13) % 10) * 0.07}s`,
       color: colors[i % colors.length],
+      isStar: i % 4 === 0,
     }));
   }, []);
 
+  const starDrops = useMemo(() => {
+    const glyphs = ['⭐', '🌟', '✨', '💛', '⭐'];
+    return Array.from({ length: 28 }).map((_, i) => ({
+      id: i,
+      left: `${(i * 3.6 + 1) % 96}%`,
+      delay: `${((i * 11) % 9) * 0.09}s`,
+      size: i % 3 === 0 ? 'text-3xl' : i % 2 === 0 ? 'text-2xl' : 'text-xl',
+      glyph: glyphs[i % glyphs.length],
+    }));
+  }, []);
+
+  const sparkRays = useMemo(() => {
+    const colors = ['#FFC93C', '#FF5722', '#EC4899', '#22C55E', '#38BDF8', '#A855F7'];
+    const outer = Array.from({ length: 24 }).map((_, i) => ({
+      id: `o-${i}`,
+      angle: `${i * 15}deg`,
+      dist: `${140 + (i % 3) * 55}px`,
+      delay: `${(i % 4) * 0.05}s`,
+      color: colors[i % colors.length],
+      glyph: i % 3 === 0 ? '✨' : i % 2 === 0 ? '⭐' : '💥',
+    }));
+    return outer;
+  }, []);
+
   if (!active) return null;
+
   return (
     <div
       className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
       aria-hidden="true"
     >
-      {pieces.map((p) => (
-        <span
-          key={p.id}
-          className="sh-confetti-piece absolute -top-3 h-3.5 w-2.5 rounded-xs"
-          style={{
-            left: p.left,
-            backgroundColor: p.color,
-            animationDelay: p.delay,
-          }}
-        />
-      ))}
+      {chosenVariant === 'stars_rain' && (
+        <>
+          {starDrops.map((s) => (
+            <span
+              key={s.id}
+              className={`sh-star-rain absolute -top-10 ${s.size} drop-shadow-sm`}
+              style={{ left: s.left, animationDelay: s.delay }}
+            >
+              {s.glyph}
+            </span>
+          ))}
+          <div className="sh-celebrate-badge absolute left-1/2 top-1/2 rounded-full border-4 border-[#FFC93C] bg-[#0B3C7D]/95 px-6 py-3 text-center shadow-2xl">
+            <span className="sh-display text-lg font-extrabold text-[#FFC93C] sm:text-2xl">
+              🌟 Awesome! Great Job! 🌟
+            </span>
+          </div>
+        </>
+      )}
+
+      {chosenVariant === 'spark_burst' && (
+        <>
+          <span
+            className="sh-spark-ring absolute left-1/2 top-1/2 h-40 w-40 rounded-full border-4 border-[#FFC93C]"
+          />
+          <span
+            className="sh-spark-ring absolute left-1/2 top-1/2 h-28 w-28 rounded-full border-4 border-[#E4572E]"
+            style={{ animationDelay: '0.12s' }}
+          />
+          {sparkRays.map((r) => (
+            <span
+              key={r.id}
+              className="sh-spark-ray absolute left-1/2 top-1/2 flex items-center gap-1"
+              style={
+                {
+                  '--spark-angle': r.angle,
+                  '--spark-dist': r.dist,
+                  animationDelay: r.delay,
+                } as React.CSSProperties
+              }
+            >
+              <span
+                className="inline-block h-3.5 w-3.5 rounded-full shadow-md"
+                style={{ backgroundColor: r.color }}
+              />
+              <span className="text-xl">{r.glyph}</span>
+            </span>
+          ))}
+          <div className="sh-celebrate-badge absolute left-1/2 top-1/2 rounded-full border-4 border-white bg-gradient-to-r from-[#E4572E] via-[#F59E0B] to-[#EC4899] px-6 py-3 text-center shadow-2xl">
+            <span className="sh-display text-lg font-extrabold text-white sm:text-2xl">
+              🎉 Boom! Completed! 🎉
+            </span>
+          </div>
+        </>
+      )}
+
+      {chosenVariant === 'confetti_mix' && (
+        <>
+          {confettiPieces.map((p) =>
+            p.isStar ? (
+              <span
+                key={p.id}
+                className="sh-confetti-piece absolute -top-6 text-2xl"
+                style={{ left: p.left, animationDelay: p.delay }}
+              >
+                ⭐
+              </span>
+            ) : (
+              <span
+                key={p.id}
+                className="sh-confetti-piece absolute -top-3 h-4 w-2.5 rounded-xs"
+                style={{
+                  left: p.left,
+                  backgroundColor: p.color,
+                  animationDelay: p.delay,
+                }}
+              />
+            )
+          )}
+          <div className="sh-celebrate-badge absolute left-1/2 top-1/2 rounded-full border-4 border-[#7BD389] bg-[#14532D]/95 px-6 py-3 text-center shadow-2xl">
+            <span className="sh-display text-lg font-extrabold text-white sm:text-2xl">
+              🎊 Super Star! Keep Going! 🎊
+            </span>
+          </div>
+        </>
+      )}
     </div>
   );
 }

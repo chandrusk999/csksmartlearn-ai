@@ -17,6 +17,12 @@ export interface GrammarPairRow {
   many: string;
   manyKn: string;
   emoji: string;
+  oneEmoji?: string;
+  manyEmoji?: string;
+  oneCount?: number;
+  manyCount?: number;
+  oneDistance?: 'near' | 'far';
+  manyDistance?: 'near' | 'far';
 }
 
 export interface GrammarExampleLine {
@@ -37,6 +43,8 @@ export interface GrammarPracticeQuestion {
   promptEn: string;
   promptKn: string;
   emoji?: string;
+  emojiCount?: number;
+  distance?: 'near' | 'far';
   sentenceWithBlank?: string;
   options?: string[];
   wordsToOrder?: string[];
@@ -57,6 +65,7 @@ export interface GrammarGalaxyTopic {
   imageCaptionKn?: string;
   wordCards?: GrammarWordCard[];
   pairTable?: GrammarPairRow[];
+  pairTableHeaders?: [string, string];
   examples: GrammarExampleLine[];
   understandPoints: GrammarUnderstandItem[];
   practice: GrammarPracticeQuestion[];

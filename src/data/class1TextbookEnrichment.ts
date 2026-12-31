@@ -15,6 +15,10 @@ import imgButterfliesMonkeys from '../assets/images/c1_eng_butterflies_monkeys_1
 import imgCapSellerTree from '../assets/images/eng_cap_seller_tree_monkeys_1797560629876.jpg';
 import imgCapMonkeysStealing from '../assets/images/eng_cap_monkeys_stealing_1797561422739.jpg';
 import imgRatHatCat from '../assets/images/eng_rat_hat_cat_1797772618807.jpg';
+import imgFwpFiveMangoes from '../assets/images/fwp_bb_five_mangoes_1798309684952.jpg';
+import imgFwpMiniMarket from '../assets/images/fwp_bb_mini_market_1798309684617.jpg';
+import imgFwpBasketFruits from '../assets/images/fwp_open_basket_fruits_only_1798518558507.jpg';
+import imgFwpSingleBrinjals from '../assets/images/fwp_s7_single_brinjals.jpg';
 
 // Focused Kannada storybook illustrations (Class 1 Kannada — Savi Kannada 1 & 2)
 import imgKanVandaneHeroes from '../assets/images/kan_vandane_heroes_1797560629256.jpg';
@@ -231,10 +235,10 @@ export const CLASS_1_ENRICHMENT_BY_KEY: Record<string, LessonEnrichment> = {
   },
   'fun-with-pictures': {
     vocabulary: [
-      vEn('enr-fwp-v1', 'juicy', 'Full of sweet juice', 'ರಸಭರಿತವಾದ', 'Yellow mangoes are sweet and juicy.', 54, 'What does "juicy" describe?', ['Full of sweet juice', 'Dry like sand', 'Hard like stone', 'Very cold'], 'Full of sweet juice', 'Ripe mangoes and oranges are juicy fruits.'),
-      vEn('enr-fwp-v2', 'market', 'A busy place to buy fruits and vegetables', 'ಮಾರುಕಟ್ಟೆ', 'We buy fresh apples at the fruit market.', 55, 'Where do we buy fresh fruits and vegetables?', ['At the market', 'In the river', 'On the roof', 'In a nest'], 'At the market', 'Vendors sell fresh produce at the market.'),
-      vEn('enr-fwp-v3', 'basketful', 'As much as a basket can hold', 'ಬುಟ್ಟಿ ತುಂಬ', 'A basketful of red apples stood on the table.', 56, 'What does "basketful" mean?', ['A full basket', 'An empty box', 'One small seed', 'A broken plate'], 'A full basket', 'Basketful means the whole basket is filled.'),
-      vEn('enr-fwp-v4', 'brinjal', 'A purple vegetable', 'ಬದನೆಕಾಯಿ', 'Brinjal is a shiny purple vegetable.', 57, 'Which vegetable is usually purple?', ['Brinjal', 'Banana', 'Mango', 'Lemon'], 'Brinjal', 'Brinjals are glossy purple vegetables.'),
+      vEn('enr-fwp-v1', 'juicy', 'Full of sweet juice', 'ರಸಭರಿತವಾದ', 'Yellow mangoes are sweet and juicy.', 54, 'What does "juicy" describe?', ['Full of sweet juice', 'Dry like sand', 'Hard like stone', 'Very cold'], 'Full of sweet juice', 'Ripe mangoes and oranges are juicy fruits.', imgFwpFiveMangoes),
+      vEn('enr-fwp-v2', 'market', 'A busy place to buy fruits and vegetables', 'ಮಾರುಕಟ್ಟೆ', 'We buy fresh apples at the fruit market.', 55, 'Where do we buy fresh fruits and vegetables?', ['At the market', 'In the river', 'On the roof', 'In a nest'], 'At the market', 'Vendors sell fresh produce at the market.', imgFwpMiniMarket),
+      vEn('enr-fwp-v3', 'basketful', 'As much as a basket can hold', 'ಬುಟ್ಟಿ ತುಂಬ', 'A basketful of red apples stood on the table.', 56, 'What does "basketful" mean?', ['A full basket', 'An empty box', 'One small seed', 'A broken plate'], 'A full basket', 'Basketful means the whole basket is filled.', imgFwpBasketFruits),
+      vEn('enr-fwp-v4', 'brinjal', 'A purple vegetable', 'ಬದನೆಕಾಯಿ', 'Brinjal is a shiny purple vegetable.', 57, 'Which vegetable is usually purple?', ['Brinjal', 'Banana', 'Mango', 'Lemon'], 'Brinjal', 'Brinjals are glossy purple vegetables.', imgFwpSingleBrinjals),
     ],
     lbaItems: [
       lbaMcqItem('enr-fwp-lba1', 'curated-c1-eng-lba', 'EX-1', 'Colours & Fruits', 'What colour are ripe mangoes?', ['Yellow', 'Blue', 'Black', 'Purple'], 'Yellow', 'Ripe mangoes are bright yellow.', 'ಹಣ್ಣಾದ ಮಾವು ಹಳದಿ ಬಣ್ಣದಲ್ಲಿರುತ್ತದೆ.', 54),

@@ -22,6 +22,11 @@ export type QBQuestionType =
   | 'two_examples'
   | 'short_sentence';
 
+export interface QBMatchPair {
+  left: string;
+  right: string;
+}
+
 export interface Class1QBQuestion {
   id: string;
   classNumber: number;
@@ -36,6 +41,10 @@ export interface Class1QBQuestion {
   questionType: QBQuestionType;
   questionText: string;
   options?: string[];
+  imageUrl?: string;
+  imageCaption?: string;
+  matchHeaders?: [string, string];
+  matchPairs?: QBMatchPair[];
   correctAnswer: string;
   markingScheme?: string;
   teacherGuidance?: string;

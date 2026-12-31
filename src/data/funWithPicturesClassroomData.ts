@@ -1076,7 +1076,7 @@ export const FWP_SCENES: FwpSceneData[] = [
         label: 'Solve Pages 96–97 Dialogues (Single Picture Q&A)',
         teacherInstructionKn: 'ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಬಲಭಾಗದಲ್ಲಿ ಅದರ ಒಂದೇ ಬುಟ್ಟಿಯ ಚಿತ್ರ ಬರುತ್ತದೆ. ಹೌದಾದರೆ "Yes, they are", ಇಲ್ಲದಿದ್ದರೆ "No, they are not. These are ___" ಎಂದು ಹೇಳಿಸಿ!',
         explainScriptEn:
-          'Each question shows its own single basket in the Big Book! Point close and ask: "Are these…?" Say "Yes, they are." or "No, they are not. These are ___." Remember: THESE = near & many, THOSE = far & many, THIS = near & ONE (cabbage)!',
+          'Each plural question shows a basket full of MANY items in the Big Book! Point close and ask: "Are these…?" Say "Yes, they are." or "No, they are not. These are ___." Remember: THESE = near & many, THOSE = far & many, THIS = near & ONE (one single cabbage)!',
         englishContent: 'Many near: Are these…? → Yes, they are / No, they are not. | One near: Is this…? → Yes, it is!',
         action: 'Hold up 2 fingers for "Are these" and 1 finger for "Is this"!',
         expectedResponse: 'Yes, it is. This is a cabbage!',

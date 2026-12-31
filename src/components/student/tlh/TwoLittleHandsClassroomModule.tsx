@@ -18,6 +18,7 @@ import {
   Music,
   Pause,
   Play,
+  Presentation,
   RotateCcw,
   Settings2,
   Sparkles,
@@ -70,6 +71,11 @@ import { ensureMinE5Questions } from '../../../utils/ensureE5Questions';
 import { ExploreConceptActivity } from '../ExploreConceptActivity';
 import { WarmUpMindsetActivity } from '../WarmUpMindsetActivity';
 import { DualTeacherScriptCard } from '../DualTeacherScriptCard';
+import {
+  FullscreenTeachPointsModal,
+  type TeachPointsCustomActivity,
+  type TeachPointsSessionData,
+} from '../FullscreenTeachPointsModal';
 import { E5EvaluationPanel } from '../E5EvaluationPanel';
 import {
   buildDualStageScripts,
@@ -245,6 +251,7 @@ export function TwoLittleHandsClassroomModule({
   // Quick access panels & overlays
   const [voiceSettingsOpen, setVoiceSettingsOpen] = useState(false);
   const [bigBookOpen, setBigBookOpen] = useState(false);
+  const [teachPointsOpen, setTeachPointsOpen] = useState(false);
   const [aiPlayerOpen, setAiPlayerOpen] = useState(false);
   const [aiInitialStepIdx, setAiInitialStepIdx] = useState(0);
   const [scriptModalOpen, setScriptModalOpen] = useState(false);
@@ -495,6 +502,198 @@ export function TwoLittleHandsClassroomModule({
     }
   };
 
+  const renderFullscreenTeachPointsModal = () => {
+    const customActivities: TeachPointsCustomActivity[] = [
+      {
+        id: `${scene.id}:fs-e1-warmup`,
+        stage: 'engage',
+        kicker: `E1 Engage · ${sessionTheme.warmUpMindset.badge}`,
+        title: sessionTheme.warmUpMindset.title,
+        subtitle: 'Do this joyful warm-up activity with the whole class!',
+        render: ({ goToStage }) => (
+          <WarmUpMindsetActivity
+            key={`${scene.id}-fs-warmup`}
+            sessionId={scene.id}
+            plan={sessionTheme.warmUpMindset}
+            onComplete={() => updateSceneProg((c) => ({ ...c, warmUpDone: true }))}
+            onReadyForExplore={() => {
+              setCompletedStages((prev) => ({ ...prev, [`${scene.id}:engage`]: true }));
+              goToStage('explore');
+            }}
+          />
+        ),
+      },
+      {
+        id: `${scene.id}:fs-e2-explore`,
+        stage: 'explore',
+        kicker: `E2 Explore · ${EXPLORE_MODE_LABELS[sessionTheme.exploreMode].badge}`,
+        title: sessionTheme.isFirstSession
+          ? EXPLORE_MODE_LABELS[sessionTheme.exploreMode].headingS1
+          : EXPLORE_MODE_LABELS[sessionTheme.exploreMode].headingS2,
+        subtitle: 'Interactive discovery activity — solve together with the class!',
+        render: ({ goToStage }) => (
+          <ExploreConceptActivity
+            key={`${scene.id}-fs-explore`}
+            sessionId={scene.id}
+            sessionTitle={scene.title}
+            isFirstSession={sessionTheme.isFirstSession}
+            themePhrase={sessionTheme.themePhrase}
+            themePhraseKn={sessionTheme.themePhraseKn}
+            keyPoints={sessionTheme.keyPoints}
+            conceptImageUrl={sceneIdx === 0 ? imgTlhE2Explore : scene.coverImage}
+            conceptImageAlt={`Discover today's concept: ${sessionTheme.themePhrase}`}
+            keyWords={scene.keyWords}
+            conceptPrompt={sessionTheme.conceptPrompt}
+            exploreMode={sessionTheme.exploreMode}
+            riddleLines={sessionTheme.riddleLines}
+            oddWord={sessionTheme.oddWord}
+            memoryPairs={sessionTheme.memoryPairs}
+            sortConfig={sessionTheme.sortConfig}
+            scrambleConfig={sessionTheme.scrambleConfig}
+            interactionScriptEn={exploreDualScripts.interactText}
+            interactionScriptKn={exploreDualScripts.interactTextKn}
+            explainScriptEn={exploreDualScripts.explainText}
+            explainScriptKn={exploreDualScripts.explainTextKn}
+            distractorTopics={sessionTheme.distractorThemes}
+            onReadyForExplain={() => {
+              setCompletedStages((prev) => ({ ...prev, [`${scene.id}:explore`]: true }));
+              goToStage('explain');
+            }}
+          />
+        ),
+      },
+      {
+        id: `${scene.id}:fs-e4-activity`,
+        stage: 'elaborate',
+        kicker: 'E4 Elaborate · Classroom Activity',
+        title: `Classroom Activity — ${scene.title}`,
+        subtitle: 'Guide children to play, point, act, and speak together!',
+        render: () => (
+          <div className="space-y-3">
+            <DualTeacherScriptCard
+              heading="Activity & Pair Practice Script (Simple English + ಕನ್ನಡ)"
+              interactText="Watch me first! Take turns with your friend. One speaks, one listens. I will come and help you!"
+              interactTextKn="ಮೊದಲು ನನ್ನನ್ನು ನೋಡಿ! ನಿಮ್ಮ ಸ್ನೇಹಿತನ ಜೊತೆ ಸರದಿಯಲ್ಲಿ ಆಡಿ. ಒಬ್ಬರು ಹೇಳಿ, ಒಬ್ಬರು ಕೇಳಿ. ನಾನು ಬಂದು ಸಹಾಯ ಮಾಡುತ್ತೇನೆ!"
+              explainText={`Now let us play and practice ${sessionTheme.themePhrase}. Say each English word slowly with a smile!`}
+              explainTextKn={`ಈಗ ಆಟದ ಮೂಲಕ ${sessionTheme.themePhraseKn} ಅಭ್ಯಾಸ ಮಾಡೋಣ. ಪ್ರತಿಯೊಂದು ಇಂಗ್ಲಿಷ್ ಪದವನ್ನು ನಗುತ್ತಾ ನಿಧಾನವಾಗಿ ಹೇಳಿ!`}
+              compact
+            />
+            <TlhSceneActivities
+              scene={scene}
+              isTeacherMode
+              onActivityAttempt={(ok) =>
+                updateSceneProg((cur) => ({
+                  ...cur,
+                  attempts: cur.attempts + 1,
+                  correctCount: ok ? cur.correctCount + 1 : cur.correctCount,
+                  incorrectCount: ok ? cur.incorrectCount : cur.incorrectCount + 1,
+                }))
+              }
+            />
+          </div>
+        ),
+      },
+      ...(scene.listenItems.length > 0
+        ? [
+            {
+              id: `${scene.id}:fs-e4-listen`,
+              stage: 'elaborate' as FiveEStageId,
+              kicker: 'E4 Elaborate · Listen & Repeat',
+              title: 'Listen & Repeat Practice',
+              subtitle: 'Play each line and ask children to repeat aloud in chorus!',
+              render: () => (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {scene.listenItems.map((it) => (
+                    <div
+                      key={it.label}
+                      className="space-y-2 rounded-2xl border border-[#D9E6F5] bg-[#F7FBFF] p-3.5"
+                    >
+                      <p className="text-xs font-extrabold text-[#1B5FB0]">{it.label}</p>
+                      <TlhInteractiveReader
+                        text={it.text}
+                        size="sm"
+                        newWords={scene.keyWords}
+                      />
+                      <TlhAudioControls text={it.text} mode={plan.contentMode} compact />
+                    </div>
+                  ))}
+                </div>
+              ),
+            },
+          ]
+        : []),
+      {
+        id: `${scene.id}:fs-e5-eval`,
+        stage: 'evaluate',
+        kicker: 'E5 Evaluate · Quick Class Check',
+        title: `Interactive Evaluation (${evalQuestions.length})`,
+        subtitle: 'Read each question aloud and answer together with children!',
+        render: () => (
+          <div className="space-y-3">
+            <DualTeacherScriptCard
+              heading="Say Before Asking Questions (Simple English + ಕನ್ನಡ)"
+              interactText="Raise your hand quietly when you know! Do not worry about mistakes. Every try is good!"
+              interactTextKn="ಗೊತ್ತಾದಾಗ ಶಾಂತವಾಗಿ ಕೈ ಎತ್ತಿ! ತಪ್ಪಾದರೆ ಚಿಂತೆ ಬೇಡ. ಪ್ರತಿಯೊಂದು ಪ್ರಯತ್ನವೂ ಒಳ್ಳೆಯದು!"
+              explainText={`Let us check what we learned about ${sessionTheme.themePhrase}. Listen to the question. Answer in simple English!`}
+              explainTextKn={`ನಾವು ${sessionTheme.themePhraseKn} ಬಗ್ಗೆ ಏನು ಕಲಿತಿದ್ದೇವೆ ಎಂದು ನೋಡೋಣ. ಪ್ರಶ್ನೆ ಕೇಳಿ. ಸರಳ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಉತ್ತರ ಹೇಳಿ!`}
+              compact
+            />
+            <E5EvaluationPanel
+              key={`${scene.id}-fs-e5`}
+              sessionKey={scene.id}
+              questions={evalQuestions}
+              onAttempt={(_qId, ok) =>
+                updateSceneProg((cur) => ({
+                  ...cur,
+                  attempts: cur.attempts + 1,
+                  correctCount: ok ? cur.correctCount + 1 : cur.correctCount,
+                  incorrectCount: ok ? cur.incorrectCount : cur.incorrectCount + 1,
+                }))
+              }
+            />
+          </div>
+        ),
+      },
+    ];
+
+    return (
+      <FullscreenTeachPointsModal
+        open={teachPointsOpen}
+        session={{
+          id: scene.id,
+          sceneNumber: scene.sceneNumber,
+          title: scene.title,
+          titleKn: scene.titleKn,
+          pagesLabel: scene.pagesLabel,
+          coverImageUrl: scene.coverImage,
+          keyWords: scene.keyWords,
+          sightWords: scene.sightWords,
+          readingLines: scene.importantSentences,
+          objectives: scene.objectives,
+          warmUpPrompt: scene.warmUp?.prompt,
+          warmUpPromptKn: scene.warmUp?.promptKn,
+          warmUpAction: scene.warmUp?.actionCue,
+          teachingSteps: scene.teachingSteps,
+          bigBookSlides: scene.bigBookSlides,
+          checkQuestions: scene.checkQuestions,
+          revisionSummary: scene.revisionSummary,
+          revisionSummaryKn: scene.revisionSummaryKn,
+        } satisfies TeachPointsSessionData}
+        customActivities={customActivities}
+        initialStage={activeE}
+        chapterTitle="Two Little Hands"
+        onClose={() => setTeachPointsOpen(false)}
+        onStageChange={(st) => setActiveE(st)}
+        hasPrevSession={sceneIdx > 0}
+        hasNextSession={sceneIdx < TWO_LITTLE_HANDS_11_SCENES.length - 1}
+        onPrevSession={() => setSceneIdx((i) => Math.max(0, i - 1))}
+        onNextSession={() =>
+          setSceneIdx((i) => Math.min(TWO_LITTLE_HANDS_11_SCENES.length - 1, i + 1))
+        }
+      />
+    );
+  };
+
   /* ════════════════════ SESSION DASHBOARD VIEW ════════════════════ */
   if (viewMode === 'dashboard') {
     return (
@@ -590,14 +789,44 @@ export function TwoLittleHandsClassroomModule({
                       {prefs.explanationLang === 'hi' ? scPlan.titleHi : sc.titleKn}
                     </p>
                   </div>
-                  <p className="mt-2 text-[10px] font-extrabold uppercase tracking-wider text-[#1B5FB0]">
-                    {scPlan.contentMode === 'poem' ? 'Poem · 5E' : '5E Session'} · {sc.bigBookSlides.length} Big Book Slides
-                  </p>
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#1B5FB0]">
+                      {scPlan.contentMode === 'poem' ? 'Poem · 5E' : '5E Session'} · {sc.bigBookSlides.length} Big Book Slides
+                    </p>
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        stopEnglishSpeech();
+                        setSceneIdx(idx);
+                        setActiveE('engage');
+                        setTeachPointsOpen(true);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          stopEnglishSpeech();
+                          setSceneIdx(idx);
+                          setActiveE('engage');
+                          setTeachPointsOpen(true);
+                        }
+                      }}
+                      title="Open key teaching points fullscreen"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#0B3C7D] px-2 py-1 text-[10px] font-extrabold text-[#FFC93C] hover:bg-[#1B5FB0] cursor-pointer"
+                    >
+                      <Presentation className="h-3 w-3" />
+                      <span>Teach</span>
+                    </span>
+                  </div>
                 </div>
               </button>
             );
           })}
         </div>
+
+        {renderFullscreenTeachPointsModal()}
       </div>
     );
   }
@@ -706,6 +935,19 @@ export function TwoLittleHandsClassroomModule({
           >
             <Clock className="h-3 w-3 text-[#B45309]" />
             <span>{formatClock(remainingSeconds)}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              stopEnglishSpeech();
+              setTeachPointsOpen(true);
+            }}
+            className="inline-flex items-center gap-1 rounded-xl bg-[#0B3C7D] px-2.5 py-1.5 text-[11px] font-extrabold text-[#FFC93C] shadow-xs hover:bg-[#1B5FB0] cursor-pointer"
+            title="Show only key teaching points fullscreen for students"
+          >
+            <Presentation className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Teach Fullscreen</span>
           </button>
 
           {activeE === 'explain' && (
@@ -2196,6 +2438,9 @@ export function TwoLittleHandsClassroomModule({
         autoPlayOnOpen={false}
         onClose={() => setAiPlayerOpen(false)}
       />
+
+      {/* Fullscreen Key Teaching Points & Live E1–E5 Activities Presenter */}
+      {renderFullscreenTeachPointsModal()}
     </div>
   );
 }

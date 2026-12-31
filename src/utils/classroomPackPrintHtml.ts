@@ -101,29 +101,38 @@ function wrapA4Doc(title: string, bodyHtml: string): string {
   .page:last-child { page-break-after: auto; margin-bottom: 0; }
   .school-header {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    text-align: center;
-    border-bottom: 3px solid #0B3C7D;
-    padding-bottom: 9px;
-    margin-bottom: 10px;
-    gap: 5px;
+    justify-content: space-between;
+    border-bottom: 2.5px solid #0B3C7D;
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+    gap: 12px;
   }
   .school-brand {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     text-align: center;
-    gap: 5px;
+    gap: 12px;
     width: 100%;
   }
+  .school-brand-text {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+  .school-header-spacer {
+    width: 58px;
+    flex-shrink: 0;
+  }
   .school-emblem {
-    width: 72px;
-    height: 72px;
+    width: 58px;
+    height: 58px;
     border-radius: 999px;
     background: #072D5E;
-    border: 2.5px solid #F5CF6A;
-    padding: 10px;
+    border: 2px solid #F5CF6A;
+    padding: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -135,7 +144,7 @@ function wrapA4Doc(title: string, bodyHtml: string): string {
     border-radius: 999px;
     background: #FFFFFF;
     border: 1.5px solid #F5CF6A;
-    padding: 4px;
+    padding: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -147,18 +156,18 @@ function wrapA4Doc(title: string, bodyHtml: string): string {
     object-fit: contain;
   }
   .school-emblem-img {
-    width: 72px;
-    height: 72px;
+    width: 58px;
+    height: 58px;
     border-radius: 999px;
     object-fit: contain;
     flex-shrink: 0;
     display: block;
   }
-  .school-name { font-size: 17px; font-weight: 900; color: #0B3C7D; margin: 0; line-height: 1.2; text-transform: uppercase; }
-  .school-address { font-size: 11px; color: #334155; margin: 2px 0 0; font-weight: 700; line-height: 1.3; white-space: pre-line; }
-  .school-sub { font-size: 10.5px; color: #5B6B85; margin: 2px 0 0; font-weight: 600; }
-  .meta-right { text-align: center; font-size: 11px; color: #1B5FB0; font-weight: 800; }
-  .meta-sub { font-weight: 600; color: #5B6B85; font-size: 10px; margin-top: 2px; }
+  .school-name { font-size: 16px; font-weight: 900; color: #0B3C7D; margin: 0; line-height: 1.2; text-transform: uppercase; }
+  .school-address { font-size: 10.5px; color: #334155; margin: 2px 0 0; font-weight: 700; line-height: 1.28; white-space: pre-line; }
+  .school-sub { font-size: 10px; color: #5B6B85; margin: 2px 0 0; font-weight: 600; }
+  .meta-right { text-align: center; font-size: 10.5px; color: #1B5FB0; font-weight: 800; margin-top: 2px; }
+  .meta-sub { font-weight: 600; color: #5B6B85; font-size: 9.5px; }
   .student-strip {
     display: grid;
     grid-template-columns: 1.8fr 1fr 0.8fr 0.9fr;
@@ -409,14 +418,13 @@ function renderSchoolHeader(
   <div class="school-header">
     <div class="school-brand">
       ${logoHtml}
-      <div>
+      <div class="school-brand-text">
         <p class="school-name">${escapeHtml(school)}</p>
         ${schoolAddress ? `<p class="school-address">${escapeHtml(schoolAddress)}</p>` : ''}
         <p class="school-sub">${escapeHtml(pack.classLabel)} · ${escapeHtml(pack.subjectLabel)} · ${escapeHtml(lessonTitle)}</p>
+        <div class="meta-right">${escapeHtml(sectionLabel)}${prepared ? ` · <span class="meta-sub">Prepared by: ${escapeHtml(prepared)}</span>` : ''}</div>
       </div>
-    </div>
-    <div class="meta-right">
-      <div>${escapeHtml(sectionLabel)}${prepared ? ` · <span class="meta-sub">Prepared by: ${escapeHtml(prepared)}</span>` : ''}</div>
+      <div class="school-header-spacer" aria-hidden="true"></div>
     </div>
   </div>
   ${

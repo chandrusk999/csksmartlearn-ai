@@ -131,6 +131,89 @@
   .sh-confetti-piece {
     animation: sh-fall 2.6s linear forwards;
   }
+
+  @keyframes sh-star-drop {
+    0% {
+      transform: translateY(-10vh) scale(0.6) rotate(0deg);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(108vh) scale(1.15) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  .sh-star-rain {
+    animation: sh-star-drop 2.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  @keyframes sh-spark-out {
+    0% {
+      transform: translate(-50%, -50%) rotate(var(--spark-angle, 0deg)) translateY(0) scale(0.4);
+      opacity: 0;
+    }
+    18% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) rotate(var(--spark-angle, 0deg)) translateY(calc(var(--spark-dist, 180px) * -1)) scale(1.25);
+      opacity: 0;
+    }
+  }
+
+  .sh-spark-ray {
+    animation: sh-spark-out 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  @keyframes sh-ring-pop {
+    0% {
+      transform: translate(-50%, -50%) scale(0.15);
+      opacity: 0.95;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  .sh-spark-ring {
+    animation: sh-ring-pop 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  @keyframes sh-badge-pop {
+    0% {
+      transform: translate(-50%, -50%) scale(0.35);
+      opacity: 0;
+    }
+    25% {
+      transform: translate(-50%, -50%) scale(1.08);
+      opacity: 1;
+    }
+    75% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(0.92);
+      opacity: 0;
+    }
+  }
+
+  .sh-celebrate-badge {
+    animation: sh-badge-pop 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -146,11 +146,16 @@ xmlns="http://www.w3.org/TR/REC-html40">
   body { font-family: Arial, "Noto Sans Kannada", Calibri, sans-serif; color: #111; font-size: ${isOne ? '8pt' : '12pt'}; line-height: ${isOne ? '1.22' : '1.42'}; }
   table { border-collapse: collapse; width: 100%; }
   th, td { border: 0.75pt solid #475569; padding: ${isOne ? '2pt 4pt' : '4.5pt 6pt'}; text-align: left; vertical-align: middle; font-size: ${isOne ? '7.2pt' : '10.5pt'}; }
-  .header-box { padding: ${isOne ? '2pt 2pt 4pt' : '4pt 2pt 8pt'}; margin-bottom: ${isOne ? '5pt' : '10pt'}; text-align: center; }
-  .school-seal { width: ${isOne ? '42pt' : '54pt'}; height: ${isOne ? '42pt' : '54pt'}; display: block; margin: 0 auto 3pt; }
-  .school { font-size: ${isOne ? '11pt' : '14pt'}; font-weight: bold; text-align: center; margin: 0 0 1.5pt; letter-spacing: 0.4pt; text-transform: uppercase; color: #0B3C7D; }
-  .school-addr { font-size: ${isOne ? '7.5pt' : '9.5pt'}; font-weight: bold; text-align: center; margin: 0 0 3pt; color: #334155; }
-  .paper-title { font-size: ${isOne ? '8.5pt' : '10.5pt'}; font-weight: bold; text-align: center; margin: 0 0 4pt; color: #1e293b; }
+  .header-box { padding: ${isOne ? '2pt 2pt 4pt' : '3pt 2pt 6pt'}; margin-bottom: ${isOne ? '4pt' : '8pt'}; text-align: center; }
+  .hdr-tbl { width: 100%; border-collapse: collapse; border: none; margin-bottom: ${isOne ? '2pt' : '4pt'}; }
+  .hdr-tbl td { border: none; padding: 0; vertical-align: middle; }
+  .hdr-logo-cell { width: ${isOne ? '40pt' : '50pt'}; text-align: left; }
+  .hdr-text-cell { text-align: center; padding: 0 4pt; }
+  .hdr-spacer-cell { width: ${isOne ? '40pt' : '50pt'}; }
+  .school-seal { width: ${isOne ? '36pt' : '46pt'}; height: ${isOne ? '36pt' : '46pt'}; display: block; }
+  .school { font-size: ${isOne ? '10.5pt' : '13.5pt'}; font-weight: bold; text-align: center; margin: 0 0 1.5pt; letter-spacing: 0.4pt; text-transform: uppercase; color: #0B3C7D; }
+  .school-addr { font-size: ${isOne ? '7.2pt' : '9pt'}; font-weight: bold; text-align: center; margin: 0 0 2pt; color: #334155; }
+  .paper-title { font-size: ${isOne ? '8pt' : '10pt'}; font-weight: bold; text-align: center; margin: 0 0 2pt; color: #1e293b; }
   .meta-row td { border: none; border-top: 0.5pt solid #cbd5e1; padding: ${isOne ? '1.5pt 3pt' : '3pt 4pt'}; font-size: ${isOne ? '7.5pt' : '9.5pt'}; }
   .marks-box-tbl th, .marks-box-tbl td { border: 0.75pt solid #334155; padding: ${isOne ? '1.5pt 2pt' : '3.5pt 3pt'}; text-align: center; font-size: ${isOne ? '7pt' : '9pt'}; }
   .marks-box-tbl th { background: #f1f5f9; font-weight: bold; }
@@ -207,17 +212,33 @@ function buildExamPageCss(layout: ExamPageLayout): string {
   }
   .sheet-body { display: block; }
   .exam-header {
-    padding: ${isOne ? '2px 2px 5px' : '2px 2px 8px'};
-    margin-bottom: ${isOne ? '5px' : '10px'};
+    padding: ${isOne ? '2px 2px 4px' : '2px 2px 6px'};
+    margin-bottom: ${isOne ? '4px' : '8px'};
+  }
+  .exam-header-top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: ${isOne ? '8px' : '12px'};
+    margin-bottom: ${isOne ? '3px' : '5px'};
+  }
+  .exam-header-text {
+    flex: 1;
+    min-width: 0;
     text-align: center;
   }
+  .exam-header-spacer {
+    width: ${isOne ? '44px' : '56px'};
+    flex-shrink: 0;
+  }
   .exam-seal-img {
-    width: ${isOne ? '50px' : '66px'};
-    height: ${isOne ? '50px' : '66px'};
+    width: ${isOne ? '44px' : '56px'};
+    height: ${isOne ? '44px' : '56px'};
     border-radius: 999px;
     object-fit: contain;
     display: block;
-    margin: 0 auto 4px;
+    flex-shrink: 0;
   }
   .school-name {
     font-size: ${isOne ? '11.5pt' : '14.5pt'};
@@ -526,10 +547,15 @@ function renderSchoolHeaderHtml(
   const addr = (paper.schoolAddress || '').trim();
   return `
     <div class="exam-header">
-      <img class="exam-seal-img" src="${esc(sealSrc)}" alt="${esc(paper.schoolName)} seal" />
-      <div class="school-name">${esc(paper.schoolName)}</div>
-      ${addr ? `<div class="school-address">${esc(addr)}</div>` : ''}
-      <div class="paper-title">${esc(subtitleOverride || paper.title)}</div>
+      <div class="exam-header-top">
+        <img class="exam-seal-img" src="${esc(sealSrc)}" alt="${esc(paper.schoolName)} seal" />
+        <div class="exam-header-text">
+          <div class="school-name">${esc(paper.schoolName)}</div>
+          ${addr ? `<div class="school-address">${esc(addr)}</div>` : ''}
+          <div class="paper-title">${esc(subtitleOverride || paper.title)}</div>
+        </div>
+        <div class="exam-header-spacer" aria-hidden="true"></div>
+      </div>
       <table class="meta-grid">
         <tr>
           <td><strong>CLASS:</strong> ${esc(paper.className)}</td>
@@ -718,10 +744,17 @@ function buildStudentBodyHtml(
     ? ''
     : forWord
       ? `<div class="header-box">
-           <img class="school-seal" src="${esc(sealSrc)}" alt="${esc(paper.schoolName)} seal" />
-           <p class="school">${esc(paper.schoolName)}</p>
-           ${addr ? `<p class="school-addr">${esc(addr)}</p>` : ''}
-           <p class="paper-title">${esc(paper.title)}</p>
+           <table class="hdr-tbl">
+             <tr>
+               <td class="hdr-logo-cell"><img class="school-seal" src="${esc(sealSrc)}" alt="${esc(paper.schoolName)} seal" /></td>
+               <td class="hdr-text-cell">
+                 <p class="school">${esc(paper.schoolName)}</p>
+                 ${addr ? `<p class="school-addr">${esc(addr)}</p>` : ''}
+                 <p class="paper-title">${esc(paper.title)}</p>
+               </td>
+               <td class="hdr-spacer-cell"></td>
+             </tr>
+           </table>
            <table>
              <tr class="meta-row">
                <td><b>CLASS:</b> ${esc(paper.className)}</td>

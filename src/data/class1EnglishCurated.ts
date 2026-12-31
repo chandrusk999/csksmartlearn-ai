@@ -42,6 +42,12 @@ import imgCapThrowingCap from '../assets/images/cap_bb_throwing_cap_179812113756
 import imgCapHappyWalking from '../assets/images/cap_bb_happy_walking_1798121139154.jpg';
 import imgPtFiveMonkeys from '../assets/images/pt_bb_five_monkeys_1798121139699.jpg';
 import imgPtMonkeysBumpKnee from '../assets/images/pt_four_monkeys_bump_knee_1798342567075.jpg';
+import imgFwpVocabMango from '../assets/images/fwp_vocab_mango_1798685836298.jpg';
+import imgFwpVocabCarrot from '../assets/images/fwp_s7_single_carrots.jpg';
+import imgFwpVocabApple from '../assets/images/fwp_vocab_apple_1798685834540.jpg';
+import imgFwpVocabBanana from '../assets/images/fwp_vocab_banana_1798685837329.jpg';
+import imgFwpVocabPeas from '../assets/images/fwp_vocab_peas_1798685836971.jpg';
+import imgFwpVocabTomato from '../assets/images/fwp_s7_single_tomatoes.jpg';
 import type { Lesson, Unit } from '../types/models';
 import type {
   InteractiveGameConfig,
@@ -7086,6 +7092,7 @@ export const CLASS_1_ENGLISH_CURATED_LESSONS: CuratedLessonBlueprint[] = [
         kannadaMeaning: 'ಮಾವಿನಹಣ್ಣು',
         exampleFromSource: 'A sweet mango.',
         sourcePage: 55,
+        imageUrl: imgFwpVocabMango,
         practiceQuestion: {
           prompt: 'Which sweet fruit is called the king of fruits?',
           options: ['Mango', 'Carrot', 'Onion', 'Potato'],
@@ -7101,6 +7108,7 @@ export const CLASS_1_ENGLISH_CURATED_LESSONS: CuratedLessonBlueprint[] = [
         kannadaMeaning: 'ಕ್ಯಾರೆಟ್ (ಗಜ್ಜರಿ)',
         exampleFromSource: 'Crunchy orange carrots.',
         sourcePage: 57,
+        imageUrl: imgFwpVocabCarrot,
         practiceQuestion: {
           prompt: 'What colour is a carrot?',
           options: ['Orange', 'Blue', 'White', 'Black'],
@@ -7116,6 +7124,7 @@ export const CLASS_1_ENGLISH_CURATED_LESSONS: CuratedLessonBlueprint[] = [
         kannadaMeaning: 'ಸೇಬು',
         exampleFromSource: 'A crisp red apple.',
         sourcePage: 55,
+        imageUrl: imgFwpVocabApple,
         practiceQuestion: {
           prompt: 'Which fruit is crunchy and red?',
           options: ['Peas', 'Apple', 'Potato', 'Brinjal'],
@@ -7131,6 +7140,7 @@ export const CLASS_1_ENGLISH_CURATED_LESSONS: CuratedLessonBlueprint[] = [
         kannadaMeaning: 'ಬಾಳೆಹಣ್ಣು',
         exampleFromSource: 'A yellow banana.',
         sourcePage: 55,
+        imageUrl: imgFwpVocabBanana,
         practiceQuestion: {
           prompt: 'What colour is a ripe banana?',
           options: ['Purple', 'Black', 'Yellow', 'Blue'],
@@ -7146,6 +7156,7 @@ export const CLASS_1_ENGLISH_CURATED_LESSONS: CuratedLessonBlueprint[] = [
         kannadaMeaning: 'ಹಸಿರು ಬಟಾಣಿ',
         exampleFromSource: 'Green peas in a pod.',
         sourcePage: 57,
+        imageUrl: imgFwpVocabPeas,
         practiceQuestion: {
           prompt: 'What colour are fresh garden peas?',
           options: ['Orange', 'Green', 'Red', 'Purple'],
@@ -7161,6 +7172,7 @@ export const CLASS_1_ENGLISH_CURATED_LESSONS: CuratedLessonBlueprint[] = [
         kannadaMeaning: 'ಟೊಮೆಟೊ',
         exampleFromSource: 'Round red tomatoes.',
         sourcePage: 57,
+        imageUrl: imgFwpVocabTomato,
         practiceQuestion: {
           prompt: 'What colour is a ripe tomato?',
           options: ['White', 'Red', 'Blue', 'Brown'],

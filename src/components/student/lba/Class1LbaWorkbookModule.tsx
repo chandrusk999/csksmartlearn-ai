@@ -261,8 +261,25 @@ export function Class1LbaWorkbookModule({
           </div>
         )}
 
-        {/* Section-level Cropped Official Picture (Picture-only, no duplicate text) */}
-        {section.visualCrop && (
+        {/* Section-level High-Res Illustration (Full, uncropped) */}
+        {section.visualImageUrl ? (
+          <div className="overflow-hidden rounded-2xl border-2 border-[#C7DCFA] bg-white p-2 sm:p-3">
+            {section.visualCaption && (
+              <p className="mb-2 px-1 text-[11px] font-extrabold uppercase tracking-wider text-[#1B5FB0]">
+                {section.visualCaption}
+              </p>
+            )}
+            <div className="flex justify-center overflow-hidden rounded-xl bg-white p-1">
+              <img
+                src={section.visualImageUrl}
+                alt={section.visualCaption || section.title}
+                referrerPolicy="no-referrer"
+                className="h-auto w-full rounded-xl object-contain"
+                style={{ maxWidth: section.visualMaxWidth ? `${section.visualMaxWidth}px` : '560px' }}
+              />
+            </div>
+          </div>
+        ) : section.visualCrop ? (
           <div className="overflow-hidden rounded-2xl border-2 border-[#C7DCFA] bg-white p-2 sm:p-3">
             {section.visualCrop.caption && (
               <p className="mb-2 px-1 text-[11px] font-extrabold uppercase tracking-wider text-[#1B5FB0]">
@@ -285,7 +302,7 @@ export function Class1LbaWorkbookModule({
               />
             </div>
           </div>
-        )}
+        ) : null}
 
         {/* Section-level Reading Passage / Poem */}
         {section.passage && (

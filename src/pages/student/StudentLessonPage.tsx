@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import imgFwpSightMarigolds from '../../assets/images/fwp_s7_single_marigolds.jpg';
+import imgFwpSightOranges from '../../assets/images/fwp_s7_single_oranges.jpg';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -3900,6 +3902,49 @@ export function StudentLessonPage() {
                           </span>
                           “{simpleSentence}”
                         </div>
+                        {sw.word.trim().toLowerCase() === 'these' && (
+                          <div className="flex flex-wrap items-center gap-3 rounded-xl border-2 border-[#86EFAC] bg-[#F0FDF4] p-3">
+                            <span className="text-2xl" aria-hidden="true">👉</span>
+                            <img
+                              src={imgFwpSightMarigolds}
+                              alt="Many marigolds near you"
+                              className="h-20 w-20 shrink-0 rounded-xl border border-[#86EFAC] bg-white object-contain"
+                            />
+                            <div className="min-w-0">
+                              <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#15803D]">
+                                {isKannada ? 'ಹತ್ತಿರ · ಅನೇಕ → THESE' : 'Near · Many → THESE'}
+                              </p>
+                              <p className="text-xs font-bold text-[#0B3C7D]">
+                                {isKannada
+                                  ? 'ಹತ್ತಿರದಲ್ಲಿ ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ವಸ್ತುಗಳು ಇದ್ದಾಗ "these" ಬಳಸುತ್ತೇವೆ.'
+                                  : 'We use "these" for MORE than one thing near us.'}
+                              </p>
+                            </div>
+                          </div>
+                        )}
+                        {sw.word.trim().toLowerCase() === 'those' && (
+                          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[#FCD34D] bg-[#FFFBEB] p-3">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="text-2xl shrink-0" aria-hidden="true">👉</span>
+                              <span className="text-xs font-black tracking-widest text-[#92400E] shrink-0">····→</span>
+                              <div className="min-w-0">
+                                <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#92400E]">
+                                  {isKannada ? 'ದೂರ · ಅನೇಕ → THOSE' : 'Far · Many → THOSE'}
+                                </p>
+                                <p className="text-xs font-bold text-[#0B3C7D]">
+                                  {isKannada
+                                    ? 'ದೂರದಲ್ಲಿ ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ವಸ್ತುಗಳು ಇದ್ದಾಗ "those" ಬಳಸುತ್ತೇವೆ.'
+                                    : 'We use "those" for MORE than one thing far away.'}
+                                </p>
+                              </div>
+                            </div>
+                            <img
+                              src={imgFwpSightOranges}
+                              alt="Many oranges far away"
+                              className="h-14 w-14 shrink-0 rounded-xl border border-[#FCD34D] bg-white object-contain opacity-90"
+                            />
+                          </div>
+                        )}
                       </div>
                     );
                   })}
@@ -3926,6 +3971,9 @@ export function StudentLessonPage() {
                   item.exampleFromSource,
                   item.meaning
                 );
+                const hasRealVocabImg = Boolean(
+                  item.imageUrl && isStrictLessonVocabImage(item.imageUrl, pkg)
+                );
                 return (
                   <div
                     key={item.id}
@@ -3939,10 +3987,12 @@ export function StudentLessonPage() {
                           tone="sky"
                           completed={progress.vocabularyCompleted}
                         />
-                        <PictureBadge
-                          textHint={`${item.word} ${item.kannadaMeaning || ''} ${item.meaning || ''}`}
-                          size="lg"
-                        />
+                        {!hasRealVocabImg && (
+                          <PictureBadge
+                            textHint={`${item.word} ${item.kannadaMeaning || ''} ${item.meaning || ''}`}
+                            size="lg"
+                          />
+                        )}
                         <div>
                           <h4 className="sh-display text-2xl font-extrabold text-[#0B3C7D]">
                             {item.word}
@@ -3969,12 +4019,12 @@ export function StudentLessonPage() {
                       />
                     </div>
 
-                    {item.imageUrl && isStrictLessonVocabImage(item.imageUrl, pkg) && (
-                      <div className="rounded-2xl border border-[#D9E6F5] bg-white p-2.5">
+                    {hasRealVocabImg && item.imageUrl && (
+                      <div className="flex justify-center rounded-2xl border border-[#D9E6F5] bg-[#FAFCFF] p-3">
                         <SafeImage
                           src={item.imageUrl}
                           alt={item.word}
-                          className="mx-auto max-h-40 rounded-xl object-contain"
+                          className="mx-auto max-h-48 w-full max-w-[240px] rounded-xl object-contain"
                         />
                       </div>
                     )}

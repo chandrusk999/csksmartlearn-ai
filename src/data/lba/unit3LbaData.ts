@@ -1,4 +1,5 @@
 import type { LbaChapterWorkbook } from '../../types/lbaWorkbook';
+import imgLbaFruitBasketFull from '../../assets/images/lba_fruit_basket_full_1798687739624.jpg';
 
 export const FUN_WITH_PICTURES_LBA: LbaChapterWorkbook = {
   lessonKey: 'fun-with-pictures',
@@ -311,15 +312,9 @@ export const FUN_WITH_PICTURES_LBA: LbaChapterWorkbook = {
       passage: 'This is a basket of fruits.\nIt is full of different fruits.\nI can see red apples, yellow bananas, green grapes, orange oranges, and a pineapple.\nFruits are healthy. They give us vitamins and make us strong.\nI like to eat fruits every day.',
       pdfPage: 53,
       answerPdfPage: 98,
-      visualCrop: {
-        page: 53,
-        x: 0.48,
-        y: 0.15,
-        w: 0.41,
-        h: 0.30,
-        caption: 'A Fruit Basket — Look at the colourful fruits!',
-        maxWidth: 420,
-      },
+      visualImageUrl: imgLbaFruitBasketFull,
+      visualCaption: 'A Fruit Basket — Look at the colourful fruits!',
+      visualMaxWidth: 520,
       items: [
         { id: 'fwp-q56-1', qNo: '56.1', type: 'short_answer', prompt: 'What is this?', correctAnswer: 'This is a fruit basket.', acceptedAnswers: ['a fruit basket', 'fruit basket', 'basket of fruits', 'this is a fruit basket'], hint: 'Read the first line!', marks: 2 },
         { id: 'fwp-q56-2', qNo: '56.2', type: 'short_answer', prompt: 'Which fruits can you see in the basket?', correctAnswer: 'Apple, banana, grapes, orange, and pineapple.', hint: 'List all 5 colourful fruits in the basket!', marks: 2 },

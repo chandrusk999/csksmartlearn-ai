@@ -2,6 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Eraser, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import type { FwpActivityKind } from '../../../data/funWithPicturesClassroomData';
 import { speakEnglishText } from '../tlh/TlhAudioControls';
+import imgFwpOnions from '../../../assets/images/fwp_s7_single_onions.jpg';
+import imgFwpBrinjals from '../../../assets/images/fwp_s7_single_brinjals.jpg';
+import imgFwpTomatoes from '../../../assets/images/fwp_s7_single_tomatoes.jpg';
+import imgFwpCarrots from '../../../assets/images/fwp_s7_single_carrots.jpg';
+import imgFwpMarigolds from '../../../assets/images/fwp_marigolds_basket_1798686107345.jpg';
+import imgFwpPotatoes from '../../../assets/images/fwp_s7_single_potatoes.jpg';
+import imgFwpOranges from '../../../assets/images/fwp_s7_single_oranges.jpg';
+import imgFwpCauliflowers from '../../../assets/images/fwp_cauliflowers_basket_1798686170942.jpg';
+import imgFwpOneCabbage from '../../../assets/images/fwp_one_cabbage_1798686171823.jpg';
 
 interface Props {
   activityKind: FwpActivityKind;
@@ -587,12 +596,30 @@ function DrawColourWriteActivity() {
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     // Gentle fruit & veggie guide outlines
-    ctx.strokeStyle = '#CBD5E1';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#94A3B8';
+    ctx.lineWidth = 2.5;
     ctx.setLineDash([5, 4]);
+    // Proper plump apple outline with stem & leaf
     ctx.beginPath();
-    ctx.arc(130, 120, 48, 0, Math.PI * 2);
+    ctx.moveTo(130, 92);
+    ctx.bezierCurveTo(116, 76, 82, 88, 86, 124);
+    ctx.bezierCurveTo(88, 152, 114, 166, 125, 160);
+    ctx.quadraticCurveTo(130, 156, 135, 160);
+    ctx.bezierCurveTo(146, 166, 172, 152, 174, 124);
+    ctx.bezierCurveTo(178, 88, 144, 76, 130, 92);
+    ctx.closePath();
     ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(129, 92);
+    ctx.quadraticCurveTo(128, 76, 136, 66);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(131, 80);
+    ctx.bezierCurveTo(140, 62, 162, 62, 166, 78);
+    ctx.bezierCurveTo(154, 88, 140, 88, 131, 80);
+    ctx.closePath();
+    ctx.stroke();
+
     ctx.beginPath();
     ctx.ellipse(270, 120, 38, 52, 0.35, 0, Math.PI * 2);
     ctx.stroke();
@@ -605,7 +632,7 @@ function DrawColourWriteActivity() {
     ctx.setLineDash([]);
     ctx.fillStyle = '#94A3B8';
     ctx.font = 'bold 12px Arial, sans-serif';
-    ctx.fillText('Apple / Orange', 88, 192);
+    ctx.fillText('Apple', 112, 192);
     ctx.fillText('Mango / Brinjal', 226, 192);
     ctx.fillText('Carrot / Radish', 368, 192);
   };
@@ -761,15 +788,15 @@ function DrawColourWriteActivity() {
 // 7. Session 7: Are These…? / Is This…? — Yes & No Quiz (pp. 96–97)
 // ============================================================================
 const YES_NO_ITEMS = [
-  { emoji: '🧅', q: 'Are these onions?', ans: 'Yes', full: 'Yes, they are. These are onions.' },
-  { emoji: '🍆', q: 'Are these tomatoes?', ans: 'No', full: 'No, they are not. These are brinjals.' },
-  { emoji: '🍅', q: 'Are these potatoes?', ans: 'No', full: 'No, they are not. These are tomatoes.' },
-  { emoji: '🥕', q: 'Are these carrots?', ans: 'Yes', full: 'Yes, they are. These are carrots.' },
-  { emoji: '🌼', q: 'Are these roses?', ans: 'No', full: 'No, they are not. These are marigolds.' },
-  { emoji: '🥔', q: 'Are these pumpkins?', ans: 'No', full: 'No, they are not. These are potatoes.' },
-  { emoji: '🍊', q: 'Are these mangoes?', ans: 'No', full: 'No, they are not. These are oranges.' },
-  { emoji: '🥦', q: 'Are these cauliflower?', ans: 'Yes', full: 'Yes, they are. They are cauliflower.' },
-  { emoji: '🥬', q: 'Is this a cabbage?', ans: 'Yes', full: 'Yes, it is. This is a cabbage.' },
+  { imageUrl: imgFwpOnions, alt: 'Basket of many onions', plural: true, q: 'Are these onions?', ans: 'Yes', full: 'Yes, they are. These are onions.' },
+  { imageUrl: imgFwpBrinjals, alt: 'Basket of many brinjals', plural: true, q: 'Are these tomatoes?', ans: 'No', full: 'No, they are not. These are brinjals.' },
+  { imageUrl: imgFwpTomatoes, alt: 'Basket of many tomatoes', plural: true, q: 'Are these potatoes?', ans: 'No', full: 'No, they are not. These are tomatoes.' },
+  { imageUrl: imgFwpCarrots, alt: 'Basket of many carrots', plural: true, q: 'Are these carrots?', ans: 'Yes', full: 'Yes, they are. These are carrots.' },
+  { imageUrl: imgFwpMarigolds, alt: 'Basket of many bright orange and yellow marigolds', plural: true, q: 'Are these roses?', ans: 'No', full: 'No, they are not. These are marigolds.' },
+  { imageUrl: imgFwpPotatoes, alt: 'Basket of many potatoes', plural: true, q: 'Are these pumpkins?', ans: 'No', full: 'No, they are not. These are potatoes.' },
+  { imageUrl: imgFwpOranges, alt: 'Basket of many oranges', plural: true, q: 'Are these mangoes?', ans: 'No', full: 'No, they are not. These are oranges.' },
+  { imageUrl: imgFwpCauliflowers, alt: 'Basket of many cauliflowers', plural: true, q: 'Are these cauliflower?', ans: 'Yes', full: 'Yes, they are. These are cauliflower.' },
+  { imageUrl: imgFwpOneCabbage, alt: 'One single fresh green cabbage', plural: false, q: 'Is this a cabbage?', ans: 'Yes', full: 'Yes, it is. This is a cabbage.' },
 ];
 
 function AreTheseYesNoActivity() {
@@ -777,17 +804,67 @@ function AreTheseYesNoActivity() {
   const [pledged, setPledged] = useState(false);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
+      {/* Visual Guide: NEAR + MANY (THESE) vs FAR + MANY (THOSE) vs NEAR + ONE (THIS) */}
       <div className="grid gap-2.5 sm:grid-cols-2">
+        <div className="flex items-center gap-3 rounded-2xl border-2 border-[#86EFAC] bg-[#F0FDF4] p-3">
+          <span className="text-2xl shrink-0" aria-hidden="true">👉</span>
+          <img
+            src={imgFwpMarigolds}
+            alt="Marigolds basket near you"
+            className="h-16 w-16 shrink-0 rounded-xl border border-[#86EFAC] bg-white object-cover"
+          />
+          <div className="min-w-0">
+            <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#15803D]">
+              Near · Many → THESE
+            </p>
+            <p className="text-xs font-extrabold text-[#0B3C7D]">These are marigolds.</p>
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[#FCD34D] bg-[#FFFBEB] p-3">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="text-2xl shrink-0" aria-hidden="true">👉</span>
+            <span className="text-xs font-black tracking-widest text-[#92400E] shrink-0">····→</span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#92400E]">
+                Far · Many → THOSE
+              </p>
+              <p className="text-xs font-extrabold text-[#0B3C7D]">Those are oranges.</p>
+            </div>
+          </div>
+          <img
+            src={imgFwpOranges}
+            alt="Oranges basket far away"
+            className="h-11 w-11 shrink-0 rounded-lg border border-[#FCD34D] bg-white object-cover opacity-90"
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
         {YES_NO_ITEMS.map((item, idx) => {
           const val = picked[idx];
           const ok = val === item.ans;
           return (
-            <div key={idx} className="rounded-2xl border-2 border-[#D9E6F5] bg-white p-3 space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">{item.emoji}</span>
-                <p className="text-xs font-extrabold text-[#0B3C7D]">{item.q}</p>
+            <div key={idx} className="rounded-2xl border-2 border-[#D9E6F5] bg-white p-3 space-y-2.5">
+              <div className="relative overflow-hidden rounded-xl border border-[#D9E6F5] bg-[#FAFCFF] p-2">
+                <img
+                  src={item.imageUrl}
+                  alt={item.alt}
+                  className={`mx-auto rounded-lg object-contain ${
+                    item.plural ? 'h-28 w-full max-w-[180px]' : 'h-28 w-full max-w-[150px]'
+                  }`}
+                />
+                <span
+                  className={`absolute left-2 top-2 rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${
+                    item.plural
+                      ? 'bg-[#E3F6E7] text-[#14532D]'
+                      : 'bg-[#EEF6FF] text-[#0B3C7D]'
+                  }`}
+                >
+                  {item.plural ? '👉 Near · Many' : '☝️ Near · One'}
+                </span>
               </div>
+              <p className="text-sm font-extrabold text-[#0B3C7D]">{item.q}</p>
               <div className="flex gap-2">
                 {(['Yes', 'No'] as const).map((opt) => (
                   <button
@@ -796,7 +873,7 @@ function AreTheseYesNoActivity() {
                     onClick={() => {
                       setPicked((p) => ({ ...p, [idx]: opt }));
                     }}
-                    className={`rounded-xl border-2 px-3 py-1 text-xs font-extrabold ${
+                    className={`rounded-xl border-2 px-3.5 py-1.5 text-xs font-extrabold ${
                       val === opt && opt === item.ans
                         ? 'border-[#15803D] bg-[#E3F6E7] text-[#14532D]'
                         : val === opt && opt !== item.ans
@@ -808,7 +885,7 @@ function AreTheseYesNoActivity() {
                   </button>
                 ))}
               </div>
-              {ok && <p className="text-[11px] font-bold text-[#14532D]">{item.full}</p>}
+              {ok && <p className="text-xs font-bold text-[#14532D]">{item.full}</p>}
             </div>
           );
         })}

@@ -1125,6 +1125,61 @@ export function TwoLittleHandsQuestionBank({
                       {q.questionText}
                     </p>
 
+                    {/* Attached Question Image (high-resolution visual prompt) */}
+                    {q.imageUrl && (
+                      <div className="flex flex-col items-center rounded-2xl border border-[#D9E6F5] bg-[#FAFCFF] p-3">
+                        <img
+                          src={q.imageUrl}
+                          alt={q.imageCaption || q.questionText}
+                          className="max-h-52 w-full max-w-[300px] rounded-xl object-contain"
+                        />
+                        {q.imageCaption && (
+                          <p className="mt-1.5 text-center text-[11px] font-bold text-[#5B6B85]">
+                            {q.imageCaption}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Professional Match the Following Table (Column A <-> Column B) */}
+                    {q.matchPairs && q.matchPairs.length > 0 && (
+                      <div className="overflow-hidden rounded-xl border-2 border-[#B9D5F7] bg-white">
+                        <table className="w-full text-left text-xs sm:text-sm">
+                          <thead className="bg-[#0B3C7D] text-white">
+                            <tr>
+                              <th className="w-1/2 border-r border-white/20 px-3 py-2 font-extrabold">
+                                {q.matchHeaders?.[0] || 'Column A'}
+                              </th>
+                              <th className="w-1/2 px-3 py-2 font-extrabold">
+                                {q.matchHeaders?.[1] || 'Column B'}
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#D9E6F5]">
+                            {q.matchPairs.map((pair, pi) => (
+                              <tr key={`${q.id}-mp-${pi}`}>
+                                <td className="border-r border-[#D9E6F5] px-3 py-2.5 font-bold text-[#0B3C7D]">
+                                  <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#EEF5FF] text-[11px] font-extrabold text-[#0B3C7D]">
+                                    {pi + 1}
+                                  </span>
+                                  {pair.left}
+                                  <span className="float-right font-semibold text-[#64748B]">
+                                    ( ___ )
+                                  </span>
+                                </td>
+                                <td className="px-3 py-2.5 font-bold text-[#1D2B45]">
+                                  <span className="mr-2 font-extrabold text-[#15803D]">
+                                    {String.fromCharCode(97 + pi)})
+                                  </span>
+                                  {pair.right}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+
                     {/* ============================================================= */}
                     {/* INTERACTIVE SOLVE AREA                                        */}
                     {/* ============================================================= */}
@@ -1888,6 +1943,51 @@ export function TwoLittleHandsQuestionBank({
                           : `${q.marks} ${q.marks === 1 ? 'Mark' : 'Marks'}`}
                       </span>
                     </div>
+                    {q.imageUrl && (
+                      <div className="mt-2.5 flex flex-col items-center rounded-xl border border-[#D9E6F5] bg-[#FAFCFF] p-2.5">
+                        <img
+                          src={q.imageUrl}
+                          alt={q.imageCaption || q.questionText}
+                          className="max-h-40 w-full max-w-[240px] rounded-lg object-contain"
+                        />
+                        {q.imageCaption && (
+                          <span className="mt-1 text-[10px] font-bold text-[#5B6B85]">
+                            {q.imageCaption}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    {q.matchPairs && q.matchPairs.length > 0 && (
+                      <div className="mt-2.5 overflow-hidden rounded-lg border border-[#B9D5F7]">
+                        <table className="w-full text-left text-xs">
+                          <thead className="bg-[#EEF5FF] text-[#0B3C7D]">
+                            <tr>
+                              <th className="w-1/2 border-r border-[#B9D5F7] px-3 py-1.5 font-extrabold">
+                                {q.matchHeaders?.[0] || 'Column A'}
+                              </th>
+                              <th className="w-1/2 px-3 py-1.5 font-extrabold">
+                                {q.matchHeaders?.[1] || 'Column B'}
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#D9E6F5]">
+                            {q.matchPairs.map((pair, pi) => (
+                              <tr key={`gp-${q.id}-mp-${pi}`}>
+                                <td className="border-r border-[#D9E6F5] px-3 py-2 font-bold text-[#0B3C7D]">
+                                  {pi + 1}. {pair.left}
+                                  <span className="float-right font-semibold text-[#64748B]">
+                                    ( ___ )
+                                  </span>
+                                </td>
+                                <td className="px-3 py-2 font-bold text-[#1D2B45]">
+                                  {String.fromCharCode(97 + pi)}) {pair.right}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
                     {q.options && q.options.length > 0 && (
                       <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                         {q.options.map((opt, oi) => (

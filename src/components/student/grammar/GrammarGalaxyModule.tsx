@@ -633,7 +633,7 @@ export function GrammarGalaxyModule({
                 key={wc.word}
                 className="flex flex-col items-center rounded-xl border border-[#D9E6F5] bg-[#F4F9FF] p-2.5 text-center"
               >
-                <span className="text-2xl leading-none" role="img" aria-label={wc.word}>
+                <span className="whitespace-nowrap text-xl leading-tight sm:text-2xl" role="img" aria-label={wc.word}>
                   {wc.emoji}
                 </span>
                 <span className="sh-display mt-1.5 text-sm font-extrabold text-[#0B3C7D]">
@@ -655,32 +655,75 @@ export function GrammarGalaxyModule({
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#0B3C7D] text-white">
                 <tr>
-                  <th className="px-3 py-2 font-extrabold">One (ಒಂದು)</th>
-                  <th className="px-3 py-2 font-extrabold">Many (ಹಲವು)</th>
+                  <th className="px-3 py-2 font-extrabold">
+                    {selectedTopic.pairTableHeaders?.[0] || 'One (ಒಂದು)'}
+                  </th>
+                  <th className="px-3 py-2 font-extrabold">
+                    {selectedTopic.pairTableHeaders?.[1] || 'Many (ಹಲವು)'}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#D9E6F5] bg-white">
-                {selectedTopic.pairTable.map((row) => (
-                  <tr key={row.one}>
-                    <td className="px-3 py-2">
-                      <span className="mr-1.5 text-base">{row.emoji}</span>
-                      <span className="sh-display font-extrabold text-[#0B3C7D]">{row.one}</span>
-                      <span className="student-kn ml-1.5 text-xs font-semibold text-[#5B6B85]">
-                        ({row.oneKn})
-                      </span>
-                    </td>
-                    <td className="px-3 py-2">
-                      <span className="mr-1.5 text-base">
-                        {row.emoji}
-                        {row.emoji}
-                      </span>
-                      <span className="sh-display font-extrabold text-[#14532D]">{row.many}</span>
-                      <span className="student-kn ml-1.5 text-xs font-semibold text-[#5B6B85]">
-                        ({row.manyKn})
-                      </span>
-                    </td>
-                  </tr>
-                ))}
+                {selectedTopic.pairTable.map((row) => {
+                  const leftEmoji = row.oneEmoji || row.emoji;
+                  const rightEmoji = row.manyEmoji || row.emoji;
+                  const leftCount = row.oneCount ?? 1;
+                  const rightCount = row.manyCount ?? 2;
+                  const leftVisual = leftEmoji.repeat(Math.max(1, leftCount));
+                  const rightVisual = rightEmoji.repeat(Math.max(1, rightCount));
+                  return (
+                    <tr key={row.one}>
+                      <td className="px-3 py-2.5 align-top">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {row.oneDistance === 'near' && (
+                            <span className="inline-flex items-center gap-0.5 rounded-lg bg-[#E3F6E7] px-2 py-0.5 text-sm border border-[#86EFAC]">
+                              <span aria-hidden="true">👉</span>
+                              <span className="tracking-tight">{leftVisual}</span>
+                            </span>
+                          )}
+                          {row.oneDistance === 'far' && (
+                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FEF3C7] px-2 py-0.5 text-xs border border-[#FCD34D]">
+                              <span className="text-sm" aria-hidden="true">👉</span>
+                              <span className="font-bold text-[#92400E] tracking-widest">···</span>
+                              <span className="text-xs opacity-90">{leftVisual}</span>
+                            </span>
+                          )}
+                          {!row.oneDistance && (
+                            <span className="mr-0.5 text-base">{leftVisual}</span>
+                          )}
+                          <span className="sh-display font-extrabold text-[#0B3C7D]">{row.one}</span>
+                        </div>
+                        <span className="student-kn mt-0.5 block text-xs font-semibold text-[#5B6B85]">
+                          ({row.oneKn})
+                        </span>
+                      </td>
+                      <td className="px-3 py-2.5 align-top">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {row.manyDistance === 'near' && (
+                            <span className="inline-flex items-center gap-0.5 rounded-lg bg-[#E3F6E7] px-2 py-0.5 text-sm border border-[#86EFAC]">
+                              <span aria-hidden="true">👉</span>
+                              <span className="tracking-tight">{rightVisual}</span>
+                            </span>
+                          )}
+                          {row.manyDistance === 'far' && (
+                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FEF3C7] px-2 py-0.5 text-xs border border-[#FCD34D]">
+                              <span className="text-sm" aria-hidden="true">👉</span>
+                              <span className="font-bold text-[#92400E] tracking-widest">····→</span>
+                              <span className="text-[11px] opacity-90">{rightVisual}</span>
+                            </span>
+                          )}
+                          {!row.manyDistance && (
+                            <span className="mr-0.5 text-base">{rightVisual}</span>
+                          )}
+                          <span className="sh-display font-extrabold text-[#14532D]">{row.many}</span>
+                        </div>
+                        <span className="student-kn mt-0.5 block text-xs font-semibold text-[#5B6B85]">
+                          ({row.manyKn})
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -762,9 +805,42 @@ export function GrammarGalaxyModule({
           <div className="space-y-3 rounded-xl border border-[#D9E6F5] bg-[#F4F9FF] p-3.5 sm:p-4">
             <div className="flex flex-wrap items-start gap-2.5 sm:flex-nowrap">
               {currentQ.emoji && (
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[#D9E6F5] bg-white text-2xl">
-                  {currentQ.emoji}
-                </div>
+                currentQ.distance === 'far' ? (
+                  <div className="flex shrink-0 flex-col items-center justify-center rounded-xl border-2 border-[#FCD34D] bg-[#FFFBEB] px-3 py-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-xl" aria-hidden="true">👉</span>
+                      <span className="text-xs font-black tracking-widest text-[#92400E]">····→</span>
+                      <span className="text-base opacity-85">
+                        {currentQ.emoji.repeat(Math.max(1, currentQ.emojiCount ?? 1))}
+                      </span>
+                    </div>
+                    <span className="mt-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#92400E]">
+                      {isKannada ? 'ದೂರ (Far)' : 'Far Away'}
+                    </span>
+                  </div>
+                ) : currentQ.distance === 'near' ? (
+                  <div className="flex shrink-0 flex-col items-center justify-center rounded-xl border-2 border-[#86EFAC] bg-[#F0FDF4] px-3 py-2">
+                    <div className="flex items-center gap-1">
+                      <span className="text-xl" aria-hidden="true">👉</span>
+                      <span className="text-2xl">
+                        {currentQ.emoji.repeat(Math.max(1, currentQ.emojiCount ?? 1))}
+                      </span>
+                    </div>
+                    <span className="mt-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#14532D]">
+                      {isKannada
+                        ? (currentQ.emojiCount ?? 1) > 1
+                          ? 'ಹತ್ತಿರ · ಹಲವು'
+                          : 'ಹತ್ತಿರ · ಒಂದು'
+                        : (currentQ.emojiCount ?? 1) > 1
+                          ? 'Near · Many'
+                          : 'Near · One'}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="grid h-12 min-w-[3rem] shrink-0 place-items-center rounded-xl border border-[#D9E6F5] bg-white px-2 text-2xl">
+                    {currentQ.emoji.repeat(Math.max(1, currentQ.emojiCount ?? 1))}
+                  </div>
+                )
               )}
               <div className="flex-1 space-y-0.5">
                 <div className="flex items-start gap-2">

@@ -95,6 +95,9 @@ export interface LbaMainSection {
   pdfPage?: number;
   answerPdfPage?: number;
   visualCrop?: LbaVisualCrop;
+  visualImageUrl?: string;
+  visualCaption?: string;
+  visualMaxWidth?: number;
   items: LbaSubQuestion[];
 }
 

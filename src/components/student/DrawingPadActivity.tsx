@@ -109,15 +109,47 @@ function drawGuideTemplate(ctx: CanvasRenderingContext2D, width: number, height:
       ctx.stroke();
     });
   } else if (template === 'apple') {
+    // Classic smooth plump apple outline (ready to trace & colour)
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = '#94A3B8';
+    ctx.setLineDash([8, 6]);
     ctx.beginPath();
-    ctx.arc(cx - 24, cy + 14, 52, 0, Math.PI * 2);
+    // Top center dimple
+    ctx.moveTo(cx, cy - 38);
+    // Left lobe down to bottom dimple
+    ctx.bezierCurveTo(cx - 28, cy - 68, cx - 98, cy - 42, cx - 90, cy + 26);
+    ctx.bezierCurveTo(cx - 84, cy + 78, cx - 34, cy + 104, cx - 10, cy + 92);
+    ctx.quadraticCurveTo(cx, cy + 86, cx + 10, cy + 92);
+    // Right lobe back up to top center dimple
+    ctx.bezierCurveTo(cx + 34, cy + 104, cx + 84, cy + 78, cx + 90, cy + 26);
+    ctx.bezierCurveTo(cx + 98, cy - 42, cx + 28, cy - 68, cx, cy - 38);
+    ctx.closePath();
     ctx.stroke();
+
+    // Gently curved apple stem
+    ctx.setLineDash([6, 4]);
     ctx.beginPath();
-    ctx.arc(cx + 24, cy + 14, 52, 0, Math.PI * 2);
+    ctx.moveTo(cx - 2, cy - 36);
+    ctx.quadraticCurveTo(cx - 4, cy - 68, cx + 12, cy - 86);
+    ctx.lineWidth = 4;
     ctx.stroke();
+
+    // Softly curved leaf with central vein
+    ctx.lineWidth = 3;
+    ctx.setLineDash([6, 5]);
     ctx.beginPath();
-    ctx.moveTo(cx, cy - 35);
-    ctx.lineTo(cx + 4, cy - 72);
+    ctx.moveTo(cx + 2, cy - 58);
+    ctx.bezierCurveTo(cx + 16, cy - 92, cx + 58, cy - 96, cx + 70, cy - 64);
+    ctx.bezierCurveTo(cx + 46, cy - 44, cx + 18, cy - 44, cx + 2, cy - 58);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Leaf vein
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(cx + 8, cy - 60);
+    ctx.quadraticCurveTo(cx + 34, cy - 70, cx + 62, cy - 64);
     ctx.stroke();
   }
   ctx.restore();

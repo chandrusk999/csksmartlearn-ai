@@ -136,10 +136,10 @@ import imgFwpS7Onions from '../assets/images/fwp_s7_single_onions.jpg';
 import imgFwpS7Brinjals from '../assets/images/fwp_s7_single_brinjals.jpg';
 import imgFwpS7Tomatoes from '../assets/images/fwp_s7_single_tomatoes.jpg';
 import imgFwpS7Carrots from '../assets/images/fwp_s7_single_carrots.jpg';
-import imgFwpS7Marigolds from '../assets/images/fwp_s7_single_marigolds.jpg';
+import imgFwpS7Marigolds from '../assets/images/fwp_marigolds_basket_1798686107345.jpg';
 import imgFwpS7Potatoes from '../assets/images/fwp_s7_single_potatoes.jpg';
 import imgFwpS7Oranges from '../assets/images/fwp_s7_single_oranges.jpg';
-import imgFwpS7Cabbage from '../assets/images/fwp_s7_single_cabbage.jpg';
+import imgFwpS7Cabbage from '../assets/images/fwp_one_cabbage_1798686171823.jpg';
 
 // Exact line-matched illustrations for A Farm (snakes in field beside house + 5 individual birds)
 import imgFarmFieldSnakesHouse from '../assets/images/farm_field_snakes_house_1798525443889.jpg';
@@ -640,9 +640,9 @@ const LINE_VISUAL_RULES: Array<{
       imageUrl: imgFwpS7Marigolds,
       word: 'Marigolds',
       title: 'Are These Roses?',
-      question: 'Are these roses? Look closely at the single basket!',
+      question: 'Are these roses? Look closely at the many flowers near us!',
       explainScriptEn:
-        'Look at this ONE basket of flowers. Ask: "Are these roses?" Answer: "No, they are not. These are marigolds!" Simple rule: Use THESE when MANY things are NEAR you (you can touch them). Use THOSE when MANY things are FAR away from you (point far!).',
+        'Look at the basket filled with MANY orange and yellow flowers right near us. Ask: "Are these roses?" Answer: "No, they are not. These are marigolds!" Simple rule: Use THESE when MANY things are NEAR you. Use THOSE when MANY things are FAR away from you (point far!).',
       teacherInstructionKn:
         'ಈ ಬುಟ್ಟಿಯಲ್ಲಿ ಹತ್ತಿರದಲ್ಲಿ ಅನೇಕ ಚೆಂಡು ಹೂವುಗಳಿವೆ (marigolds). ಹತ್ತಿರದಲ್ಲಿ ಅನೇಕ ವಸ್ತುಗಳಿದ್ದರೆ THESE ಬಳಸುತ್ತೇವೆ; ದೂರದಲ್ಲಿ ಅನೇಕ ವಸ್ತುಗಳಿದ್ದರೆ THOSE ಬಳಸುತ್ತೇವೆ!',
     },
@@ -656,9 +656,9 @@ const LINE_VISUAL_RULES: Array<{
       title: 'Are These Onions?',
       question: 'Are these onions?',
       explainScriptEn:
-        'Look at this basket of onions! Because there are MANY onions right NEAR us, we ask: "Are these onions?" Answer: "Yes, they are. These are onions." Remember: THESE = near + many. THOSE = far + many!',
+        'Look at the many onions right NEAR us! Because there is MORE than one onion near us, we ask: "Are these onions?" Answer: "Yes, they are. These are onions." Remember: THESE = near + many. THOSE = far + many!',
       teacherInstructionKn:
-        'ಈ ಬುಟ್ಟಿಯಲ್ಲಿ ಅನೇಕ ಈರುಳ್ಳಿಗಳು ಹತ್ತಿರದಲ್ಲಿವೆ. ಆದ್ದರಿಂದ THESE ಬಳಸಿ: "Are these onions? Yes, they are." (ಹತ್ತಿರ + ಅನೇಕ = THESE, ದೂರ + ಅನೇಕ = THOSE).',
+        'ಇಲ್ಲಿ ಅನೇಕ ಈರುಳ್ಳಿಗಳು ಹತ್ತಿರದಲ್ಲಿವೆ. ಆದ್ದರಿಂದ THESE ಬಳಸಿ: "Are these onions? Yes, they are." (ಹತ್ತಿರ + ಅನೇಕ = THESE, ದೂರ + ಅನೇಕ = THOSE).',
     },
   },
   {
@@ -668,11 +668,11 @@ const LINE_VISUAL_RULES: Array<{
       imageUrl: imgFwpS7Brinjals,
       word: 'Brinjals',
       title: 'Are These Tomatoes?',
-      question: 'Are these tomatoes? Look carefully at the basket!',
+      question: 'Are these tomatoes? Look carefully at the many vegetables!',
       explainScriptEn:
-        'Look at the purple vegetables in the basket. Ask: "Are these tomatoes?" Children smile and say: "No, they are not. These are brinjals!" Why THESE? Because many brinjals are NEAR us! If they were far across the room, we would say THOSE!',
+        'Look at the MANY purple vegetables right near us. Ask: "Are these tomatoes?" Children smile and say: "No, they are not. These are brinjals!" Why THESE? Because many brinjals are NEAR us! If they were far across the room, we would say THOSE!',
       teacherInstructionKn:
-        'ಬುಟ್ಟಿಯಲ್ಲಿರುವ ನೇರಳೆ ತರಕಾರಿ ತೋರಿಸಿ "Are these tomatoes?" ಎಂದು ಕೇಳಿ. ಉತ್ತರ: "No, they are not. These are brinjals!" ಹತ್ತಿರದ ಅನೇಕ ವಸ್ತುಗಳಿಗೆ THESE, ದೂರದ ಅನೇಕ ವಸ್ತುಗಳಿಗೆ THOSE ಬಳಸಬೇಕು.',
+        'ಹತ್ತಿರದಲ್ಲಿರುವ ಅನೇಕ ನೇರಳೆ ತರಕಾರಿ ತೋರಿಸಿ "Are these tomatoes?" ಎಂದು ಕೇಳಿ. ಉತ್ತರ: "No, they are not. These are brinjals!" ಹತ್ತಿರದ ಅನೇಕ ವಸ್ತುಗಳಿಗೆ THESE, ದೂರದ ಅನೇಕ ವಸ್ತುಗಳಿಗೆ THOSE ಬಳಸಬೇಕು.',
     },
   },
   {
@@ -682,11 +682,11 @@ const LINE_VISUAL_RULES: Array<{
       imageUrl: imgFwpS7Tomatoes,
       word: 'Tomatoes',
       title: 'Are These Potatoes?',
-      question: 'Are these potatoes? Look at the red basket!',
+      question: 'Are these potatoes? Look at the many red vegetables near us!',
       explainScriptEn:
-        'Point to the basket of bright red tomatoes. Ask: "Are these potatoes?" Answer: "No, they are not. These are tomatoes!" Easy rule: Use THESE for MANY things NEAR us. Use THOSE for MANY things FAR away from us!',
+        'Point to the MANY bright red tomatoes near us. Ask: "Are these potatoes?" Answer: "No, they are not. These are tomatoes!" Easy rule: Use THESE for MANY things NEAR us. Use THOSE for MANY things FAR away from us!',
       teacherInstructionKn:
-        'ಕೆಂಪು ಟೊಮೇಟೊ ಬುಟ್ಟಿಯನ್ನು ತೋರಿಸಿ "Are these potatoes?" ಎಂದು ಕೇಳಿ. ಉತ್ತರ: "No, they are not. These are tomatoes!" ಹತ್ತಿರದ ಅನೇಕಕ್ಕೆ THESE, ದೂರದ ಅನೇಕಕ್ಕೆ THOSE.',
+        'ಹತ್ತಿರದಲ್ಲಿರುವ ಅನೇಕ ಕೆಂಪು ಟೊಮೇಟೊಗಳನ್ನು ತೋರಿಸಿ "Are these potatoes?" ಎಂದು ಕೇಳಿ. ಉತ್ತರ: "No, they are not. These are tomatoes!" ಹತ್ತಿರದ ಅನೇಕಕ್ಕೆ THESE, ದೂರದ ಅನೇಕಕ್ಕೆ THOSE.',
     },
   },
   {
@@ -698,9 +698,9 @@ const LINE_VISUAL_RULES: Array<{
       title: 'Are These Carrots?',
       question: 'Are these carrots?',
       explainScriptEn:
-        'Look at the single basket of orange carrots. Ask: "Are these carrots?" Answer: "Yes, they are. These are carrots!" Simple tip: THESE = more than one, NEAR you. THOSE = more than one, FAR from you!',
+        'Look at the MANY orange carrots near us. Ask: "Are these carrots?" Answer: "Yes, they are. These are carrots!" Simple tip: THESE = more than one, NEAR you. THOSE = more than one, FAR from you!',
       teacherInstructionKn:
-        'ಕಿತ್ತಳೆ ಕ್ಯಾರೆಟ್ ಬುಟ್ಟಿ ತೋರಿಸಿ: "Are these carrots? Yes, they are. These are carrots!" ಹತ್ತಿರ + ಅನೇಕ = THESE, ದೂರ + ಅನೇಕ = THOSE.',
+        'ಹತ್ತಿರದಲ್ಲಿರುವ ಅನೇಕ ಕಿತ್ತಳೆ ಕ್ಯಾರೆಟ್‌ಗಳನ್ನು ತೋರಿಸಿ: "Are these carrots? Yes, they are. These are carrots!" ಹತ್ತಿರ + ಅನೇಕ = THESE, ದೂರ + ಅನೇಕ = THOSE.',
     },
   },
   {
@@ -710,11 +710,11 @@ const LINE_VISUAL_RULES: Array<{
       imageUrl: imgFwpS7Potatoes,
       word: 'Potatoes',
       title: 'Are These Pumpkins?',
-      question: 'Are these pumpkins? Look closely at the basket!',
+      question: 'Are these pumpkins? Look closely at the many potatoes near us!',
       explainScriptEn:
-        'Show this single basket of brown potatoes. Ask: "Are these pumpkins?" Answer: "No, they are not. These are potatoes!" Simple English rule: Say THESE when you can reach/touch MANY things near you. Say THOSE when you point FAR away at many things!',
+        'Show the MANY brown potatoes right near us. Ask: "Are these pumpkins?" Answer: "No, they are not. These are potatoes!" Simple English rule: Say THESE when you can reach/touch MANY things near you. Say THOSE when you point FAR away at many things!',
       teacherInstructionKn:
-        'ಕಂದು ಆಲೂಗಡ್ಡೆ ಬುಟ್ಟಿ ತೋರಿಸಿ "Are these pumpkins?" ಎಂದು ಕೇಳಿ. ಉತ್ತರ: "No, they are not. These are potatoes!" ಹತ್ತಿರದ ಅನೇಕ ವಸ್ತುಗಳಿಗೆ THESE, ದೂರದ ಅನೇಕ ವಸ್ತುಗಳಿಗೆ THOSE.',
+        'ಹತ್ತಿರದಲ್ಲಿರುವ ಅನೇಕ ಕಂದು ಆಲೂಗಡ್ಡೆ ತೋರಿಸಿ "Are these pumpkins?" ಎಂದು ಕೇಳಿ. ಉತ್ತರ: "No, they are not. These are potatoes!" ಹತ್ತಿರದ ಅನೇಕ ವಸ್ತುಗಳಿಗೆ THESE, ದೂರದ ಅನೇಕ ವಸ್ತುಗಳಿಗೆ THOSE.',
     },
   },
   {
@@ -726,7 +726,7 @@ const LINE_VISUAL_RULES: Array<{
       title: 'Is This a Cabbage?',
       question: 'Is this a cabbage? (We ask "Is this" for ONE thing!)',
       explainScriptEn:
-        'Now notice the difference! When talking about just ONE thing near us, we say: "Is THIS a cabbage? Yes, it is. This is a cabbage!" Quick recap: THIS = one near · THESE = many near · THOSE = many far!',
+        'Now notice the difference! Here there is just ONE green cabbage near us, so we say: "Is THIS a cabbage? Yes, it is. This is a cabbage!" Quick recap: THIS = one near · THESE = many near · THOSE = many far!',
       teacherInstructionKn:
         'ಒಂದೇ ಎಲೆಕೋಸು (cabbage) ತೋರಿಸುವಾಗ "Is THIS a cabbage?" ಎಂದು ಕೇಳುತ್ತೇವೆ! ನೆನಪಿಡಿ: THIS = ಹತ್ತಿರದ ಒಂದು · THESE = ಹತ್ತಿರದ ಅನೇಕ · THOSE = ದೂರದ ಅನೇಕ.',
     },
@@ -738,11 +738,11 @@ const LINE_VISUAL_RULES: Array<{
       imageUrl: imgFwpS7Oranges,
       word: 'Oranges',
       title: 'Are These Mangoes?',
-      question: 'Are these mangoes? Look at the round fruit basket!',
+      question: 'Are these mangoes? Look at the many round oranges near us!',
       explainScriptEn:
-        'Look at the single basket of bright round oranges. Ask: "Are these mangoes?" Answer: "No, they are not. These are oranges!" Rule to remember: THESE = near + many. THOSE = far + many!',
+        'Look at the MANY bright round oranges right near us. Ask: "Are these mangoes?" Answer: "No, they are not. These are oranges!" Rule to remember: THESE = near + many. THOSE = far + many!',
       teacherInstructionKn:
-        'ಕಿತ್ತಳೆ ಹಣ್ಣಿನ ಬುಟ್ಟಿ ತೋರಿಸಿ "Are these mangoes?" ಎಂದು ಕೇಳಿ. ಉತ್ತರ: "No, they are not. These are oranges!" ಹತ್ತಿರ + ಅನೇಕ = THESE, ದೂರ + ಅನೇಕ = THOSE.',
+        'ಹತ್ತಿರದಲ್ಲಿರುವ ಅನೇಕ ಕಿತ್ತಳೆ ಹಣ್ಣುಗಳನ್ನು ತೋರಿಸಿ "Are these mangoes?" ಎಂದು ಕೇಳಿ. ಉತ್ತರ: "No, they are not. These are oranges!" ಹತ್ತಿರ + ಅನೇಕ = THESE, ದೂರ + ಅನೇಕ = THOSE.',
     },
   },
 

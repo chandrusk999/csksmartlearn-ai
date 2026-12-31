@@ -10,9 +10,31 @@ export default defineConfig(() => {
       tailwindcss(),
     ],
     resolve: {
+      dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(import.meta.dirname, '.'),
       },
+    },
+    optimizeDeps: {
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        'react-router-dom',
+        'lucide-react',
+        'motion/react',
+        'firebase/app',
+        'firebase/auth',
+        'firebase/firestore',
+        'firebase/storage',
+        'pdfjs-dist',
+        'html2canvas',
+        'html-to-image',
+        'jspdf',
+        'jszip',
+      ],
     },
     server: {
       // Allow Cloud Run / AI Studio preview hostnames in Vite 8+

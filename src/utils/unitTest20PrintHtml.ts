@@ -67,29 +67,29 @@ function wrapA4(title: string, bodyHtml: string): string {
   }
   .header-row {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     text-align: center;
-    gap: 6px;
+    gap: 12px;
     border-bottom: 2.5px solid #0B3C7D;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 9px;
   }
   .seal-img {
-    width: 68px;
-    height: 68px;
+    width: 58px;
+    height: 58px;
     border-radius: 999px;
     object-fit: contain;
     flex-shrink: 0;
   }
   .seal-fallback {
-    width: 66px;
-    height: 66px;
+    width: 56px;
+    height: 56px;
     border-radius: 999px;
     background: #072D5E;
     border: 2px solid #F5CF6A;
-    padding: 9px;
+    padding: 7px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -106,7 +106,8 @@ function wrapA4(title: string, bodyHtml: string): string {
     justify-content: center;
   }
   .seal-fallback-inner img { width: 100%; height: 100%; object-fit: contain; }
-  .header-text { text-align: center; width: 100%; }
+  .header-text { text-align: center; flex: 1; min-width: 0; }
+  .header-spacer { width: 58px; flex-shrink: 0; }
   .exam-kicker {
     font-size: 11px;
     font-weight: 800;
@@ -341,6 +342,7 @@ function renderHeaderHtml(paper: UT20Paper, meta: UT20PrintMeta, isAnswerKey: bo
       <p class="exam-kicker">${isAnswerKey ? 'TEACHER ANSWER KEY & MARKING SCHEME' : 'UNIT TEST'}</p>
       <p class="exam-subtitle">${escapeHtml(lm.classLabel)} · ${escapeHtml(lm.subject)} · ${escapeHtml(lm.textbook)} · ${escapeHtml(paper.label)}</p>
     </div>
+    <div class="header-spacer" aria-hidden="true"></div>
   </div>
   <table class="meta-grid">
     <tr>

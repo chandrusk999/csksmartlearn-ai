@@ -53,10 +53,13 @@ function renderQBSchoolHeaderHtml(
     : `<div class="qb-seal-fallback"><div class="qb-seal-fallback-inner"><img src="${escapeHtml(fallbackSealUrl)}" alt="Karnataka Emblem" onerror="this.onerror=null;this.src='/assets/aistudio/Seal_of_Karnataka_c0b42aca.png';" /></div></div>`;
   return `<div class="school-header">
     ${sealHtml}
-    <h1 class="school-name">${escapeHtml(school)}</h1>
-    ${addr ? `<div class="school-address">${escapeHtml(addr)}</div>` : ''}
-    <div class="paper-title">${escapeHtml(paperTitle)}</div>
-    <div class="lesson-line">${lessonLine}</div>
+    <div class="school-header-text">
+      <h1 class="school-name">${escapeHtml(school)}</h1>
+      ${addr ? `<div class="school-address">${escapeHtml(addr)}</div>` : ''}
+      <div class="paper-title">${escapeHtml(paperTitle)}</div>
+      <div class="lesson-line">${lessonLine}</div>
+    </div>
+    <div class="qb-header-spacer" aria-hidden="true"></div>
   </div>`;
 }
 
@@ -87,32 +90,42 @@ function wrapA4Shell(title: string, bodyHtml: string): string {
   }
   .school-header {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
+    justify-content: space-between;
     text-align: center;
     border-bottom: 2.5px solid #0B3C7D;
-    padding-bottom: 9px;
-    margin-bottom: 10px;
-    gap: 3px;
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+    gap: 12px;
+  }
+  .school-header-text {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+  .qb-header-spacer {
+    width: 56px;
+    flex-shrink: 0;
   }
   .qb-seal-img {
-    width: 66px;
-    height: 66px;
+    width: 56px;
+    height: 56px;
     border-radius: 999px;
     object-fit: contain;
-    margin-bottom: 3px;
+    flex-shrink: 0;
   }
   .qb-seal-fallback {
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
     border-radius: 999px;
     background: #072D5E;
     border: 2px solid #F5CF6A;
-    padding: 8px;
+    padding: 7px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 3px;
+    flex-shrink: 0;
   }
   .qb-seal-fallback-inner {
     width: 100%;
@@ -399,10 +412,37 @@ export function buildQuestionPaperHtml(
                 )
                 .join('')}</div>`
             : '';
+        const imgHtml = q.imageUrl
+          ? `<div style="margin:8px 0;text-align:center;padding:8px;border:1px solid #D9E6F5;border-radius:8px;background:#FAFCFF;">
+              <img src="${escapeHtml(q.imageUrl)}" alt="${escapeHtml(q.imageCaption || '')}" style="max-height:130px;max-width:220px;object-fit:contain;border-radius:6px;display:inline-block;" />
+              ${q.imageCaption ? `<div style="font-size:9px;color:#5B6B85;font-weight:700;margin-top:3px;">${escapeHtml(q.imageCaption)}</div>` : ''}
+            </div>`
+          : '';
+        const matchHtml =
+          q.matchPairs && q.matchPairs.length > 0
+            ? `<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:11px;border:1px solid #93B4DA;">
+                <thead>
+                  <tr style="background:#EEF5FF;color:#0B3C7D;">
+                    <th style="width:50%;border:1px solid #93B4DA;padding:5px 8px;text-align:left;">${escapeHtml(q.matchHeaders?.[0] || 'Column A')}</th>
+                    <th style="width:50%;border:1px solid #93B4DA;padding:5px 8px;text-align:left;">${escapeHtml(q.matchHeaders?.[1] || 'Column B')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${q.matchPairs
+                    .map(
+                      (p, pi) => `<tr>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;font-weight:600;color:#0B3C7D;">${pi + 1}. ${escapeHtml(p.left)} <span style="float:right;color:#64748B;">( ___ )</span></td>
+                        <td style="border:1px solid #CBD5E1;padding:6px 8px;font-weight:600;color:#1D2B45;">${String.fromCharCode(97 + pi)}) ${escapeHtml(p.right)}</td>
+                      </tr>`
+                    )
+                    .join('')}
+                </tbody>
+              </table>`
+            : '';
         const linesHtml =
           kind === 'oral'
             ? `<div class="meta-sub">Teacher observation: &nbsp; &#9744; Spoke clearly &nbsp;&nbsp; &#9744; Good try</div>`
-            : !optsHtml
+            : !optsHtml && !matchHtml
               ? kind === 'two'
                 ? `<div class="write-line"></div><div class="write-line"></div>`
                 : `<div class="write-line"></div>`
@@ -413,6 +453,8 @@ export function buildQuestionPaperHtml(
             <div class="q-text-wrap"><span class="q-num">${num}</span><span>${escapeHtml(q.questionText)}</span></div>
             <span class="q-marks">${escapeHtml(markText)}</span>
           </div>
+          ${imgHtml}
+          ${matchHtml}
           ${optsHtml}
           ${linesHtml}
         </div>`;
@@ -571,11 +613,40 @@ export function buildQuestionListPrintHtml(
               : ''
           }</div>`
         : '';
+      const imgHtml = q.imageUrl
+        ? `<div style="margin:8px 0;text-align:center;padding:8px;border:1px solid #D9E6F5;border-radius:8px;background:#FAFCFF;">
+            <img src="${escapeHtml(q.imageUrl)}" alt="${escapeHtml(q.imageCaption || '')}" style="max-height:130px;max-width:220px;object-fit:contain;border-radius:6px;display:inline-block;" />
+            ${q.imageCaption ? `<div style="font-size:9px;color:#5B6B85;font-weight:700;margin-top:3px;">${escapeHtml(q.imageCaption)}</div>` : ''}
+          </div>`
+        : '';
+      const matchHtml =
+        q.matchPairs && q.matchPairs.length > 0
+          ? `<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:11px;border:1px solid #93B4DA;">
+              <thead>
+                <tr style="background:#EEF5FF;color:#0B3C7D;">
+                  <th style="width:50%;border:1px solid #93B4DA;padding:5px 8px;text-align:left;">${escapeHtml(q.matchHeaders?.[0] || 'Column A')}</th>
+                  <th style="width:50%;border:1px solid #93B4DA;padding:5px 8px;text-align:left;">${escapeHtml(q.matchHeaders?.[1] || 'Column B')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${q.matchPairs
+                  .map(
+                    (p, pi) => `<tr>
+                      <td style="border:1px solid #CBD5E1;padding:6px 8px;font-weight:600;color:#0B3C7D;">${pi + 1}. ${escapeHtml(p.left)} <span style="float:right;color:#64748B;">( ___ )</span></td>
+                      <td style="border:1px solid #CBD5E1;padding:6px 8px;font-weight:600;color:#1D2B45;">${String.fromCharCode(97 + pi)}) ${escapeHtml(p.right)}</td>
+                    </tr>`
+                  )
+                  .join('')}
+              </tbody>
+            </table>`
+          : '';
       return `<div class="q-card">
         <div class="q-top">
           <div class="q-text-wrap"><span class="q-num">${idx + 1}</span><span>${escapeHtml(q.questionText)}</span></div>
           <span class="q-marks">${q.category === 'oral' ? 'Oral' : `${q.marks} ${q.marks === 1 ? 'Mark' : 'Marks'}`}</span>
         </div>
+        ${imgHtml}
+        ${matchHtml}
         ${opts}
         <div class="meta-sub">Session ${q.sessionNumber}: ${escapeHtml(q.sessionTitle)} · Page ${escapeHtml(q.textbookPage)} · ${escapeHtml(QB_TYPE_LABELS[q.questionType])}</div>
         ${ans}

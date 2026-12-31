@@ -237,10 +237,34 @@ export function Class1WritingPracticePanel({
     () => (lessonConfig ? lessonConfig.letterGroups : DEFAULT_ALPHA_GROUPS),
     [lessonConfig]
   );
-  const effectiveWords = useMemo(
-    () => (lessonConfig ? lessonConfig.words : CLASS_1_WRITING_WORDS),
-    [lessonConfig]
-  );
+  const effectiveWords = useMemo(() => {
+    const raw = lessonConfig ? lessonConfig.words : CLASS_1_WRITING_WORDS;
+    return raw.map((w) => {
+      if (w.lang !== 'en') return w;
+      const trimmedWord = w.word.trim();
+      const titleWord = trimmedWord
+        ? trimmedWord.charAt(0).toUpperCase() + trimmedWord.slice(1).toLowerCase()
+        : w.word;
+      let seenFirstChar = false;
+      const titlePattern = w.missingPattern.replace(/[A-Za-z]/g, (ch) => {
+        if (!seenFirstChar) {
+          seenFirstChar = true;
+          return ch.toUpperCase();
+        }
+        return ch.toLowerCase();
+      });
+      const blankIsFirst = w.missingPattern.trimStart().startsWith('_');
+      const normAnswer = blankIsFirst
+        ? w.missingAnswer.toUpperCase()
+        : w.missingAnswer.toLowerCase();
+      return {
+        ...w,
+        word: titleWord,
+        missingPattern: titlePattern,
+        missingAnswer: normAnswer,
+      };
+    });
+  }, [lessonConfig]);
   const effectiveSentences = useMemo(
     () => (lessonConfig ? lessonConfig.sentences : CLASS_1_WRITING_SENTENCES),
     [lessonConfig]
