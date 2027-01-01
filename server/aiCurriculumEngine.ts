@@ -3145,7 +3145,7 @@ ${String(body.lessonContentSummary || '').slice(0, 14000)}`;
 const ttsAudioCache = new Map<string, { wav: Buffer; createdAt: number }>();
 const ttsInFlight = new Map<string, Promise<Buffer>>();
 const ttsModelCooldownUntil = new Map<string, number>();
-const MAX_TTS_CACHE_ITEMS = 120;
+const MAX_TTS_CACHE_ITEMS = 28;
 const TTS_DISK_CACHE_DIR = path.resolve(process.cwd(), '.data', 'tts-cache');
 let ttsCacheDirReady = false;
 

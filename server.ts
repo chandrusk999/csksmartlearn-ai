@@ -1872,7 +1872,12 @@ async function startServer() {
   // ---------------------------------------------------------------------------
   // 3. VITE MIDDLEWARE (DEV) OR STATIC DIST SERVING (PROD)
   // ---------------------------------------------------------------------------
-  if (process.env.NODE_ENV !== 'production') {
+  const isProduction =
+    process.env.NODE_ENV === 'production' ||
+    process.env.RENDER === 'true' ||
+    Boolean(process.env.RENDER_EXTERNAL_URL);
+
+  if (!isProduction) {
     const disableHmr =
       process.env.DISABLE_HMR === 'true' ||
       Boolean(process.env.APP_URL || process.env.K_SERVICE);
@@ -1901,16 +1906,25 @@ async function startServer() {
     });
   } else {
     const distDir = path.resolve(ROOT_DIR, 'dist');
+    const indexHtml = path.join(distDir, 'index.html');
     app.use(express.static(distDir));
     app.get(/^(?!\/api\/).*/, (_req: Request, res: Response) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+      if (fs.existsSync(indexHtml)) {
+        res.sendFile(indexHtml);
+      } else {
+        res.status(503).send('App build is not ready yet. Please ensure "npm run build" completed.');
+      }
     });
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SMART LEARN AI server listening on http://0.0.0.0:${PORT}`);
+    console.log(`SMART LEARN AI server listening on http://0.0.0.0:${PORT} (prod=${isProduction})`);
   });
 }
+
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled promise rejection:', reason);
+});
 
 startServer().catch((err) => {
   console.error('Failed to start SMART LEARN AI server:', err);
